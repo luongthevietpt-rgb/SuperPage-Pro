@@ -1,0 +1,211 @@
+<div class="guide">
+<div class="toc" id="guide-toc">
+ <div class="h">Bắt đầu</div>
+ <a data-g="g-install">1. Cài đặt & cập nhật</a><a data-g="g-license">2. Kích hoạt bản quyền</a><a data-g="g-app">3. Tạo Facebook App</a>
+ <a data-g="g-token">4. Nạp Page bằng token</a><a data-g="g-ai">5. Khai báo AI (Gemini)</a>
+ <div class="h">Đăng bài</div>
+ <a data-g="g-post">6. Đăng bài lẻ</a><a data-g="g-bulkv">7. Chia video hàng loạt</a><a data-g="g-excel">8. Đăng bằng Excel</a>
+ <a data-g="g-queue">9. Lịch đăng & Reels</a><a data-g="g-safe">10. Đăng an toàn (chống spam)</a>
+ <div class="h">Fanpage</div>
+ <a data-g="g-profile">11. Hồ sơ Page hàng loạt</a><a data-g="g-aiimg">12. AI tạo ảnh hàng loạt</a><a data-g="g-proxy">13. Proxy</a><a data-g="g-cmt">14. Bình luận</a>
+ <div class="h">Theo dõi</div>
+ <a data-g="g-rt">15. Realtime 5 phút</a><a data-g="g-stats">16. Đo lường & Báo lỗi</a><a data-g="g-tele">17. Telegram</a>
+ <div class="h">Hệ thống</div>
+ <a data-g="g-data">18. Xoá App / token / Page</a><a data-g="g-update">19. Cập nhật tự động</a><a data-g="g-fix">20. Khắc phục sự cố</a>
+</div>
+<div class="doc">
+
+<h2 id="g-install">1. Cài đặt & cập nhật</h2>
+<ol>
+ <li>Bấm đúp <b>SuperPagePro_Setup_x.y.z.exe</b> → <b>Tiếp</b> → <b>Cài đặt</b> → <b>Hoàn tất</b>. Không cần quyền Admin.</li>
+ <li>Windows báo <i>"Windows protected your PC"</i> (do file chưa có chữ ký số) → bấm <b>More info</b> → <b>Run anyway</b>.</li>
+ <li>Tool cài vào <code>%LOCALAPPDATA%\Programs\SuperPagePro</code>, tạo lối tắt <b>SuperPage Pro</b> trên Desktop và Start Menu.</li>
+ <li>Dữ liệu (Page, token, lịch, bản quyền) nằm riêng ở <code>%LOCALAPPDATA%\SuperPage\data</code>. Cài bản mới đè lên hoặc gỡ cài đặt (chọn giữ dữ liệu) đều <b>không mất dữ liệu</b>.</li>
+</ol>
+<div class="note"><b>Đang dùng SuperPage bản cũ?</b> SuperPage Pro dùng chung thư mục dữ liệu nên mọi Page, token, lịch đăng, key bản quyền được giữ nguyên. Lần mở đầu tool tự sao lưu dữ liệu vào <code>data\backups</code> rồi mới nâng cấp. <b>Chỉ mở 1 trong 2 app</b> tại một thời điểm (tool tự chặn mở trùng để không đăng 2 lần). Sau khi dùng Pro ổn định, gỡ bản cũ qua Settings → Apps (chọn <b>giữ dữ liệu</b>).</div>
+<div class="warn">Máy Windows 10 cũ mở lên không thấy giao diện → cài <b>Microsoft Edge WebView2 Runtime</b> (miễn phí, từ trang của Microsoft) rồi mở lại.</div>
+
+<h2 id="g-license">2. Kích hoạt bản quyền</h2>
+<ol>
+ <li>Mở SuperPage Pro → màn hình <b>Kích hoạt bản quyền</b> → bấm <b>Copy</b> để sao chép <b>Mã máy</b>.</li>
+ <li>Bấm <b>Mua key qua Telegram</b> → chọn sản phẩm SuperPage → chọn gói → gửi Mã máy → thanh toán.</li>
+ <li>Bot gửi key dạng <code>SPAG.xxxxx.yyyy</code> → dán vào ô key → <b>Kích hoạt</b>.</li>
+</ol>
+<ul><li>1 key = 1 máy. Key SuperPage bản thường dùng được luôn cho bản Pro.</li>
+<li>Hết hạn: lịch đăng giữ nguyên, tool chỉ tạm dừng đăng. Gia hạn bằng cách bấm ô bản quyền ở góc trái dưới.</li>
+<li>Không chỉnh lùi đồng hồ máy – tool coi đó là gian lận và khoá tạm thời.</li></ul>
+
+<h2 id="g-app">3. Tạo Facebook App (làm 1 lần, miễn phí)</h2>
+<ol>
+ <li>Vào <code>developers.facebook.com</code> → <b>My Apps</b> → <b>Create App</b> → chọn loại <b>Business</b> (hoặc use case <i>"Quản lý mọi thứ trên Trang"</i>; cần Instagram thì thêm <i>"Quản lý tin nhắn và nội dung trên Instagram"</i>).</li>
+ <li>Vào <b>App settings → Basic</b>: copy <b>App ID</b> và <b>App Secret</b> → SuperPage Pro → <b>Cài đặt</b> → dán → <b>Lưu</b>.</li>
+ <li>App để chế độ <b>Development</b> vẫn dùng được cho các Page mà <b>chính bạn</b> (tài khoản tạo token) là quản trị viên.</li>
+</ol>
+<div class="tip">App ID + App Secret giúp tool đổi token sang <b>dài hạn (~60 ngày)</b>, kiểm tra hạn token mỗi ngày và báo trước 7 ngày khi sắp hết hạn. Các key được <b>mã hoá trong máy</b> (Windows DPAPI), giao diện chỉ hiện <code>••••abcd</code>.</div>
+
+<h2 id="g-token">4. Nạp Page bằng token</h2>
+<ol>
+ <li>Mở <code>developers.facebook.com/tools/explorer</code> → chọn App vừa tạo → <b>Get User Access Token</b>.</li>
+ <li>Tick đủ quyền sau rồi bấm <b>Generate Access Token</b> → đăng nhập → ở bước chọn Page chọn <b>tất cả Page</b>:
+  <table><tr><th>Quyền</th><th>Dùng để</th></tr>
+   <tr><td><code>pages_show_list</code></td><td>Liệt kê Page</td></tr>
+   <tr><td><code>pages_manage_posts</code></td><td>Đăng / sửa bài, video, Reels, Story</td></tr>
+   <tr><td><code>pages_read_engagement</code>, <code>pages_read_user_content</code></td><td>Đọc bài, lượt tương tác, bình luận</td></tr>
+   <tr><td><code>pages_manage_engagement</code></td><td>Trả lời / ẩn bình luận</td></tr>
+   <tr><td><code>pages_manage_metadata</code></td><td><b>Đổi ảnh đại diện, ảnh bìa, tiểu sử, mô tả</b> (Hồ sơ Page)</td></tr>
+   <tr><td><code>read_insights</code></td><td>Đo lường, Realtime lượt xem</td></tr>
+   <tr><td><code>business_management</code></td><td>Lấy Page trong BM, kiểm tra BM die</td></tr>
+   <tr><td><code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>instagram_manage_comments</code></td><td>Đăng & bình luận Instagram (tuỳ chọn)</td></tr></table></li>
+ <li>Copy token → SuperPage Pro → <b>Fanpage & token</b> → dán (nhiều tài khoản: mỗi token 1 dòng) → <b>Nạp Page</b>. Tool tự đổi sang token dài hạn và lấy token của từng Page + Instagram đã liên kết.</li>
+ <li>Gom Page thành nhóm: tick Page → <b>Gán nhóm</b>. Nhóm dùng để chọn nhanh khi đăng và để đo lường theo nhóm.</li>
+</ol>
+<div class="warn">Token User là chìa khoá tài khoản Facebook của bạn: không gửi cho ai, không dán vào web lạ. Token Facebook sẽ mất hiệu lực khi bạn <b>đổi mật khẩu</b>, bị <b>checkpoint</b> hoặc <b>gỡ quyền App</b> → nạp lại token mới là bài tự đăng tiếp.</div>
+
+<h2 id="g-ai">5. Khai báo AI (Gemini)</h2>
+<ol>
+ <li>Lấy Gemini API key tại <code>aistudio.google.com/apikey</code> → <b>Cài đặt → AI</b> → dán vào ô <b>Gemini API key</b> → <b>Lưu</b>.</li>
+ <li><b>Model viết bài</b> để mặc định. <b>Model tạo ảnh</b> mặc định <code>gemini-2.5-flash-image</code>; có thể đổi sang <code>imagen-4.0-generate-001</code> (Imagen) nếu tài khoản Google của bạn được dùng.</li>
+</ol>
+<div class="note">Viết chữ thường dùng được ở gói miễn phí. <b>Tạo ảnh</b> tuỳ tài khoản có thể cần bật thanh toán (billing) trên Google AI Studio / Google Cloud. Khi Google báo hết lượt (lỗi 429), tool tự chờ đúng thời gian Google yêu cầu rồi thử lại.</div>
+
+<h2 id="g-post">6. Đăng bài lẻ (mục Đăng bài)</h2>
+<ol>
+ <li>Chọn loại: chữ, ảnh, album, video, Reels, Story; chọn nơi đăng Facebook / Instagram.</li>
+ <li>Viết nội dung. Dùng <code>{a|b|c}</code> (spin) để mỗi Page nhận 1 bản khác nhau; biến <code>{page}</code> = tên Page. Có nút AI viết.</li>
+ <li>Chọn ảnh / video. Video được kiểm tra ngay: ✅ Đạt · ⚠️ Nên xem lại · ❌ Meta sẽ từ chối (kèm lý do).</li>
+ <li>Chọn Page → <b>Đăng ngay</b> hoặc <b>Hẹn giờ</b>. Đặt <b>cách nhau giữa các Page</b> 30–120 giây khi đăng nhiều Page.</li>
+</ol>
+<div class="tip">Video Reels chuẩn: MP4 H.264 + AAC, dọc 9:16, 1080×1920, 3–90 giây, 24–60 fps. Meta giới hạn 30 Reels / Page / 24 giờ – quá giới hạn tool tự dời.</div>
+
+<h2 id="g-bulkv">7. Chia video hàng loạt</h2>
+<p>Ví dụ 1000 video + 100 Page → mỗi Page đúng 10 video, mỗi video đăng đúng 1 lần.</p>
+<ol>
+ <li><b>Đặt chiến dịch</b>: tên + ghi chú. Có thể <b>Dùng lại cài đặt</b> của chiến dịch cũ.</li>
+ <li>Chọn thư mục video → <b>Quét</b> (tool đọc video tại chỗ, không sao chép).</li>
+ <li>Viết 1 caption chung, bật <b>Tự thêm hậu tố</b> để mỗi bài là 1 bản khác nhau. Caption riêng: đặt file <code>.txt</code> cùng tên cạnh video.</li>
+ <li>Chọn Page → chọn lịch (khuyên dùng <b>Cân bằng</b>: 2 giờ/video/Page, ≤ 8 video/Page/ngày, 07:00–23:00).</li>
+ <li><b>Xem trước kế hoạch</b> → <b>Tạo chiến dịch</b>. Theo dõi % đã đăng, Tạm dừng / Tiếp tục / Xếp lại / Huỷ, và <b>Sửa caption hàng loạt</b> (cả bài đã đăng).</li>
+</ol>
+
+<h2 id="g-excel">8. Đăng bằng Excel</h2>
+<ol>
+ <li>Mục <b>Đăng bằng Excel</b> → tick Page → <b>Xuất file mẫu</b> (lưu vào thư mục Downloads).</li>
+ <li>Điền 3 cột: <b>Tên Page</b> (đã điền sẵn) | <b>Nội dung đăng</b> | <b>Tên video</b> (VD <code>clip01.mp4</code>). Lưu file.</li>
+ <li>Trong tool chọn file + thư mục chứa video → chọn lịch → <b>Kiểm tra file & xem lịch</b> → <b>Bắt đầu đăng</b>.</li>
+</ol>
+
+<h2 id="g-queue">9. Lịch đăng & Reels</h2>
+<ul>
+ <li><b>Lịch đăng</b>: mọi bài chờ / đã đăng / lỗi. Bài lỗi: tick → <b>Đăng lại</b>. Bài bị bộ lọc an toàn dời sẽ ghi <i>"🛡 Dời tới …"</i>.</li>
+ <li><b>Reels</b>: theo dõi 5 bước Tải lên → Facebook nhận → Gửi xuất bản → Xử lý → Đã xuất bản. Tool <b>chỉ báo "Đã đăng" khi Facebook xác nhận</b> và không bao giờ tự đăng lại video đã gửi xuất bản → không đăng trùng.</li>
+ <li><b>Lịch chỉ chạy khi SuperPage Pro đang mở.</b> Muốn chạy 24/7: để máy luôn bật và tắt chế độ Sleep của Windows. Tắt máy rồi mở lại: bài quá giờ được giãn đều, không đăng dồn.</li>
+</ul>
+
+<h2 id="g-safe">10. Đăng an toàn (chống spam)</h2>
+<p>Bộ lọc chạy ngay <b>trước khi đăng từng bài</b> (mọi kiểu đăng). Bài vi phạm quy tắc <b>không bị huỷ</b>, chỉ được <b>dời</b> tới lúc an toàn gần nhất, cộng thêm thời gian ngẫu nhiên để nhịp đăng tự nhiên. Các quy tắc theo thứ tự kiểm tra:</p>
+<table><tr><th>Quy tắc</th><th>Mặc định (Cân bằng)</th><th>Ý nghĩa</th></tr>
+ <tr><td>Giờ nghỉ</td><td>01:00–05:30</td><td>Không đăng trong khung giờ này (người thật cũng ngủ).</td></tr>
+ <tr><td>Nghỉ sau khi bị chặn spam</td><td>12 giờ</td><td>Page dính lỗi 368 nghỉ hẳn N giờ; 3 ngày sau đó giới hạn/ngày giảm một nửa.</td></tr>
+ <tr><td>Cách nhau trên 1 Page</td><td>30 phút</td><td>Khoảng cách tối thiểu giữa 2 bài của cùng Page (Facebook và Instagram tính riêng).</td></tr>
+ <tr><td>Tối đa bài / ngày / Page</td><td>8</td><td>Page mới nạp (làm nóng 7 ngày) chỉ được một nửa.</td></tr>
+ <tr><td>Tối đa video + Reels / ngày</td><td>5</td><td>Video là loại bị soi kỹ nhất.</td></tr>
+ <tr><td>Tối đa bài có link / ngày</td><td>3</td><td>Link lặp lại nhiều là tín hiệu spam mạnh.</td></tr>
+ <tr><td>Giãn cách Page cùng tài khoản</td><td>60 giây</td><td>Các Page lấy từ cùng 1 token không đăng đồng loạt.</td></tr>
+ <tr><td>Ngẫu nhiên hoá</td><td>20%</td><td>Cộng thêm 0–20% vào mỗi khoảng dời.</td></tr>
+ <tr><td>Đổi ảnh đại diện/bìa</td><td>24 giờ</td><td>Mỗi Page đổi tối đa 1 lần / 24 giờ.</td></tr></table>
+<p>3 mức có sẵn: <b>🐢 Cẩn thận</b> (Page mới, Page từng bị hạn chế), <b>⚖️ Cân bằng</b> (khuyên dùng), <b>⚡ Nhanh</b> (Page khoẻ, nội dung đa dạng). Đổi từng số rồi bấm <b>Lưu quy tắc</b>. Bảng <b>Bài được dời gần đây</b> cho biết bài nào bị dời, vì sao, dời tới lúc nào.</p>
+<div class="warn">Không công cụ nào bảo đảm tuyệt đối không bị Facebook hạn chế. Ngoài tần suất, Facebook còn xét <b>nội dung</b> (trùng lặp, vi phạm bản quyền, câu kéo tương tác, link xấu) và <b>hạ tầng</b> (nhiều tài khoản chung 1 IP). Hãy kết hợp: spin/hậu tố/AI viết riêng, video không vi phạm bản quyền, proxy riêng cho từng token.</div>
+
+<h2 id="g-profile">11. Hồ sơ Page hàng loạt</h2>
+<p>Đổi <b>ảnh đại diện, ảnh bìa, tiểu sử, mô tả</b> cho nhiều Page. Cần quyền <code>pages_manage_metadata</code> (xem mục 4).</p>
+<ol>
+ <li>Mục <b>Hồ sơ Page</b> → chọn Page (có chọn theo nhóm).</li>
+ <li>Bật mục cần đổi (công tắc bên trái), mỗi mục chọn nguồn:
+  <ul>
+   <li><b>Ảnh của tôi</b>: chọn 1 hoặc nhiều ảnh. Nhiều ảnh → chia <i>lần lượt</i> (Page 1 ảnh 1, Page 2 ảnh 2…) hoặc <i>ngẫu nhiên</i>. Tool tự cắt đúng chuẩn: đại diện 720×720, bìa 1640×624, xoá thông tin EXIF. Kéo thanh <b>Giữ phần ảnh theo chiều dọc</b> nếu chủ thể ở trên/dưới.</li>
+   <li><b>Lô ảnh AI</b>: dùng lô đã tạo và duyệt ở mục AI tạo ảnh (mỗi Page nhận đúng ảnh tạo cho nó).</li>
+   <li><b>AI tạo riêng từng Page</b>: nhập mô tả có biến <code>{page}</code> <code>{category}</code> <code>{keyword}</code>, AI tạo ảnh lúc chạy.</li>
+   <li><b>Tiểu sử</b> (≤ 101 ký tự) và <b>Mô tả</b> (≤ 255 ký tự): tự viết với biến + spin, hoặc AI viết riêng cho từng Page. Bộ đếm ký tự báo khi vượt giới hạn; tool tự cắt gọn theo ranh giới từ.</li>
+  </ul></li>
+ <li>Bấm <b>Xem trước</b> để xem từng Page sẽ trông thế nào (ảnh bìa + ảnh đại diện + chữ). <b>Xem trước chữ AI</b> cho AI viết thử thật (tốn lượt AI).</li>
+ <li>Đặt thời gian <b>nghỉ giữa 2 Page</b> (mặc định 8–20 giây, ngẫu nhiên) → <b>Bắt đầu cập nhật</b>.</li>
+</ol>
+<p>Với mỗi Page, tool: đọc hồ sơ hiện tại → đổi (ảnh đổi ở chế độ <b>ẩn</b>: không tạo bài đăng, không báo người theo dõi) → <b>đọc lại để xác minh</b>. Kết quả từng mục: <b>✅ Đã xác minh trên Facebook</b>, <b>Facebook đã nhận</b> (chưa đọc lại được), <b>❌ lỗi</b> kèm lý do, <b>⏭ bỏ qua</b> (vd. đã đổi ảnh trong 24 giờ qua). Có thể <b>Dừng</b>, <b>Tiếp tục</b>, <b>Làm lại mục lỗi</b>; tắt app giữa chừng thì mở lại bấm Tiếp tục.</p>
+<div class="note">Một số Page (đặc biệt Page trải nghiệm mới, Page bị hạn chế, hoặc token không đủ quyền quản trị) có thể bị Facebook từ chối đổi một vài trường. Tool ghi rõ lỗi Facebook trả về cho từng Page để bạn xử lý.</div>
+
+<h2 id="g-aiimg">12. AI tạo ảnh hàng loạt</h2>
+<ol>
+ <li>Nhập <b>từ khoá</b> (VD <i>cà phê rang xay, quán vintage</i>), chọn loại ảnh (<b>đại diện 1:1</b>, <b>bìa</b>, <b>bài đăng 1:1 / 4:5</b>) và phong cách.</li>
+ <li>Chọn Page → mỗi Page được tạo <b>1–4 ảnh riêng</b>, mỗi ảnh một biến thể bố cục khác nhau (không trùng lặp giữa các Page). Bật <b>Gợi ý theo tên & lĩnh vực</b> để ảnh hợp từng Page. Không chọn Page → tạo N ảnh theo từ khoá.</li>
+ <li>Bấm <b>Tạo ảnh</b>. Ảnh hiện dần trong thư viện; tool chạy 2 ảnh cùng lúc và tự chờ khi Google báo hết lượt. Tối đa 500 ảnh / lô.</li>
+ <li>Duyệt: bỏ tick ảnh không ưng, bấm <b>↻</b> để tạo lại riêng ảnh đó, bấm ảnh để phóng to, <b>Mở thư mục</b> để lấy file.</li>
+ <li>Bấm <b>Áp dụng cho Page</b> → tool chuyển sang <b>Hồ sơ Page</b>, chọn sẵn lô ảnh + đúng các Page → Xem trước → Bắt đầu.</li>
+</ol>
+<p>Ảnh lưu ở <code>data\ai_images\lo_&lt;số lô&gt;</code>. Ảnh bài đăng dùng ở mục <b>Đăng bài</b> (chọn ảnh từ thư mục đó).</p>
+
+<h2 id="g-proxy">13. Proxy</h2>
+<ol>
+ <li>Mục <b>Proxy</b> → dán danh sách, mỗi dòng 1 proxy: <code>ip:port</code>, <code>ip:port:user:pass</code>, <code>user:pass@ip:port</code>, <code>socks5://user:pass@ip:port</code> → <b>Thêm & kiểm tra</b>.</li>
+ <li>Khuyên dùng: <b>Gắn proxy cho token</b> → tick token → <b>Chia proxy cho token</b>: mỗi tài khoản + toàn bộ Page của nó đi chung 1 IP, các tài khoản khác IP nhau.</li>
+ <li>Proxy chết → bài của Page đó được <b>giữ lại</b> (không đăng bằng mạng thật), tool kiểm tra lại mỗi 10 phút.</li>
+</ol>
+
+<h2 id="g-cmt">14. Bình luận</h2>
+<p>Gộp bình luận mọi Page về một chỗ, trả lời nhanh, tạo <b>luật tự trả lời theo từ khoá</b> (VD khách hỏi "giá" → trả lời mẫu), bật <b>tự động</b> để tool quét định kỳ.</p>
+
+<h2 id="g-rt">15. Realtime 5 phút</h2>
+<ul>
+ <li>Bật <b>Tự đo mỗi 5 phút</b> (mặc định bật). Mỗi lần đo, tool dùng <b>1 lệnh đọc / Page</b> lấy số follow và lượt xem + tương tác của 25 bài mới nhất, rồi tính phần <b>tăng thêm</b> so với lần đo trước.</li>
+ <li><b>Lần đo đầu tiên chỉ lấy mốc</b> → số liệu bắt đầu có từ lần đo thứ 2 (sau 5 phút).</li>
+ <li>Thẻ số: lượt xem 5 phút qua, 60 phút qua (so với 60 phút trước đó), tương tác 60 phút, follow tăng hôm nay, bài mới hôm nay. Biểu đồ theo khung 5 phút (xem 1 giờ – 7 ngày), di chuột để xem chi tiết. Bảng <b>Page nổi bật 60 phút qua</b>.</li>
+ <li>Lọc theo tất cả Page / nhóm / từng Page. Đổi chu kỳ đo 5–60 phút nếu có rất nhiều Page hoặc mạng yếu.</li>
+</ul>
+<div class="note">Lượt xem realtime lấy từ chỉ số <code>post_media_view</code> của từng bài (cần quyền <code>read_insights</code>). Bài cũ hơn 25 bài gần nhất không được tính. Số chính thức theo ngày xem ở mục <b>Đo lường</b>.</div>
+
+<h2 id="g-stats">16. Đo lường & Báo lỗi Fanpage</h2>
+<ul>
+ <li><b>Đo lường</b>: lượt xem, người xem, tương tác, follow ròng… theo ngày / tuần / tháng, cho tất cả / nhóm / từng Page. Facebook chốt số theo giờ Mỹ nên số "hôm nay" là <i>tạm tính</i>.</li>
+ <li><b>Báo lỗi Fanpage</b>: bấm <b>Kiểm tra ngay</b> → tool chỉ ra App nào, token nào (checkpoint, đổi mật khẩu, hết hạn…), BM nào hay Page nào die, kèm cách xử lý. Tự kiểm tra mỗi 2 giờ.</li>
+</ul>
+
+<h2 id="g-tele">17. Telegram</h2>
+<ol>
+ <li>Chat <code>@BotFather</code> → <code>/newbot</code> → lấy token bot → mục <b>Telegram</b> → dán → Lưu.</li>
+ <li>Nhắn <code>/id</code> cho bot để lấy Chat ID → điền vào ô <b>ID người được phép điều khiển</b> → Lưu → <b>Gửi thử</b>.</li>
+ <li>Bot báo cáo hằng ngày, báo khi Page/token die, khi có bản cập nhật; có bàn phím lệnh: báo cáo, danh sách Page, lịch chờ, đăng bài (phải xác nhận), kiểm tra token…</li>
+</ol>
+
+<h2 id="g-data">18. Xoá App / token / Page (xoá sạch)</h2>
+<ol>
+ <li>Mục <b>Quản lý & xoá dữ liệu</b> → chọn tab <b>Ứng dụng</b>, <b>Token</b> hoặc <b>Page</b> → tick mục cần xoá (ô tìm kiếm giúp lọc nhanh).</li>
+ <li>Chọn phạm vi:
+  <ul><li>Xoá <b>App</b>: kèm token của App, kèm Page + toàn bộ lịch sử của Page (tick/bỏ tick từng tuỳ chọn). App ID/Secret trong Cài đặt cũng bị xoá nếu trùng.</li>
+   <li>Xoá <b>token</b>: kèm (hoặc không) các Page lấy từ token.</li>
+   <li>Xoá <b>Page</b>: Page + bài đã lên lịch, lịch sử đăng, Reels, số liệu đo lường & realtime, hồ sơ, ảnh AI gắn với Page, luật bình luận.</li></ul></li>
+ <li>Tick <b>Xoá luôn các bản sao lưu cũ</b> nếu muốn không còn dấu vết (bản sao lưu vẫn chứa dữ liệu cũ).</li>
+ <li>Bấm <b>Xoá sạch</b> → đọc bảng tóm tắt → gõ <kbd>XOA</kbd> → <b>Xoá vĩnh viễn</b>.</li>
+</ol>
+<p>Sau khi xoá, tool ghi đè vùng dữ liệu đã xoá và thu gọn file dữ liệu để token cũ không thể khôi phục. <b>Chỉ xoá trong máy</b> – App / Page / bài đăng thật trên Facebook không bị ảnh hưởng. Muốn thu hồi hẳn quyền của App trên Facebook: vào <i>Cài đặt Facebook → Bảo mật → Ứng dụng và trang web</i> → gỡ App.</p>
+
+<h2 id="g-update">19. Cập nhật tự động</h2>
+<ul>
+ <li>Tool tự kiểm tra bản mới trên GitHub mỗi 6 giờ (bật/tắt ở mục <b>Cập nhật</b>). Có bản mới: thanh trên cùng hiện <b>⬆️ Có bản …</b>, Telegram cũng báo.</li>
+ <li>Bấm <b>Tải & cài bản mới</b> → tool tải file cài đặt từ GitHub, <b>kiểm tra mã SHA-256</b> (sai là huỷ, không cài) → bấm <b>Cài đặt & khởi động lại</b>. Tool tự đóng, cài im lặng rồi mở lại; dữ liệu giữ nguyên.</li>
+ <li>Nếu đang có bài tải lên dở, tool hỏi lại trước khi cài (bài dở được xử lý tiếp an toàn khi mở lại).</li>
+ <li>Cập nhật thủ công: tải <code>SuperPagePro_Setup_x.y.z.exe</code> ở trang Releases trên GitHub rồi chạy đè lên.</li>
+</ul>
+
+<h2 id="g-fix">20. Khắc phục sự cố</h2>
+<table><tr><th>Hiện tượng</th><th>Cách xử lý</th></tr>
+ <tr><td>Góc trái báo "🔴 Lịch đăng chưa chạy"</td><td>Đóng hẳn rồi mở lại app. Kiểm tra không có SuperPage bản cũ đang chạy song song.</td></tr>
+ <tr><td>Lỗi token / (#190)</td><td>Token hết hạn hoặc tài khoản đổi mật khẩu / checkpoint → tạo token mới, nạp lại ở mục Fanpage.</td></tr>
+ <tr><td>(#200) / (#10) thiếu quyền</td><td>Tạo lại token và tick đủ quyền ở mục 4, chọn tất cả Page.</td></tr>
+ <tr><td>(#368) bị chặn vì spam</td><td>Tool tự cho Page nghỉ. Giảm tần suất (mức Cẩn thận), đa dạng nội dung, dùng proxy riêng.</td></tr>
+ <tr><td>Đổi ảnh đại diện báo lỗi</td><td>Kiểm tra quyền <code>pages_manage_metadata</code> và bạn là quản trị viên đầy đủ của Page; thử ảnh JPG/PNG khác.</td></tr>
+ <tr><td>AI tạo ảnh báo hết lượt / 429</td><td>Tool tự thử lại; nếu vẫn lỗi: chờ, giảm số ảnh mỗi lô, hoặc bật billing trên Google AI Studio.</td></tr>
+ <tr><td>Realtime toàn 0</td><td>Đợi qua lần đo thứ 2. Kiểm tra quyền <code>read_insights</code>; xem dòng lỗi trong khung Ghi chú đo lường.</td></tr>
+ <tr><td>Bài bị dời liên tục</td><td>Xem bảng "Bài được dời gần đây" ở mục Đăng an toàn để biết quy tắc nào chặn, nới quy tắc đó.</td></tr>
+ <tr><td>Kiểm tra cập nhật báo lỗi</td><td>Kiểm tra mạng; GitHub giới hạn 60 lần hỏi / giờ cho mỗi IP – chờ rồi thử lại.</td></tr></table>
+<p>Cần hỗ trợ: mục <b>Nhật ký</b> → <b>🧯 Xuất file báo lỗi</b> (đã tự che token, mật khẩu) → gửi file cho người bán qua Telegram.</p>
+
+</div></div>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+ <defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA64D"/><stop offset="1" stop-color="#FF3D17"/></linearGradient>
+  <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8C28"/><stop offset="1" stop-color="#F0320F"/></linearGradient>
+  <clipPath id="c"><rect width="512" height="512" rx="116"/></clipPath>
+ </defs>
+ <rect width="512" height="512" rx="116" fill="url(#g)"/>
+ <ellipse cx="256" cy="-60" rx="376" ry="270" fill="#fff" opacity=".13" clip-path="url(#c)"/>
+ <rect x="150" y="120" width="220" height="272" rx="30" fill="#fff" opacity=".41" transform="rotate(-11 256 256)"/>
+ <rect x="146" y="132" width="220" height="272" rx="32" fill="#fff"/>
+ <rect x="176" y="178" width="70" height="12" rx="6" fill="#FF8C3C" opacity=".28"/>
+ <rect x="176" y="204" width="46" height="12" rx="6" fill="#FF8C3C" opacity=".28"/>
+ <polygon points="284,168 206,290 252,290 234,380 314,250 268,250 290,168" fill="url(#b)"/>
+ <rect x="292" y="368" width="186" height="90" rx="26" fill="#14100C" stroke="#fff" stroke-opacity=".9" stroke-width="7"/><text x="385" y="415" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI Black,Segoe UI,Arial Black,Arial,sans-serif" font-weight="900" font-size="58" fill="#fff">PRO</text>
+</svg>

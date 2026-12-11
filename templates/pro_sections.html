@@ -1,0 +1,137 @@
+<!-- ===================== SuperPage Pro: các màn hình mới ===================== -->
+
+<!-- ⚡ REALTIME 5 PHÚT -->
+<section class="pane" id="s-rt">
+ <h1>Realtime 5 phút</h1>
+ <p class="sub">Lượt xem, tương tác và follow của dàn Page theo từng khung <b>5 phút</b>. Tool tự đọc số liệu mỗi 5 phút (1 lệnh chỉ-đọc / Page) và tính phần <b>tăng thêm</b> so với lần đọc trước. Lần đọc đầu tiên chỉ lấy mốc.</p>
+ <div class="card"><div class="row" style="gap:12px">
+  <select id="rt-scope" class="fit" style="min-width:260px;width:auto" onchange="rtLoad()"></select>
+  <div class="seg fit" id="rt-hours"><button data-v="1">1 giờ</button><button data-v="3">3 giờ</button><button data-v="6" class="on">6 giờ</button><button data-v="12">12 giờ</button><button data-v="24">24 giờ</button><button data-v="72">3 ngày</button><button data-v="168">7 ngày</button></div>
+  <span></span>
+  <label class="fit" style="margin:0;color:var(--txt)"><input type="checkbox" id="rt-auto" onchange="rtSet()"> Tự đo mỗi</label>
+  <select id="rt-every" class="fit" style="width:auto" onchange="rtSet()"><option value="5">5 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">60 phút</option></select>
+  <button class="btn fit" onclick="rtRefresh(this)">↻ Đo ngay</button></div>
+  <div class="small mut" id="rt-status" style="margin-top:10px"></div></div>
+ <div class="sgrid" id="rt-kpi"></div>
+ <div class="card"><div class="row"><h2 style="margin:0" class="fit">Diễn biến theo thời gian</h2><span></span>
+   <div class="seg fit" id="rt-metric"><button data-v="views" class="on">Lượt xem</button><button data-v="eng">Tương tác</button><button data-v="fdelta">Follow</button><button data-v="new_posts">Bài mới</button></div></div>
+  <div class="chart" id="rt-chart" style="height:280px;margin-top:12px"></div></div>
+ <div class="grid g2">
+  <div class="card"><h2>Page nổi bật 60 phút qua</h2><div class="scroll" style="max-height:420px"><table><thead><tr><th>Page</th><th>Lượt xem</th><th>Tương tác</th><th>Follow</th></tr></thead><tbody id="rt-top"></tbody></table></div></div>
+  <div class="card"><h2>Ghi chú đo lường</h2>
+   <ul class="small" style="margin:0;padding-left:18px;line-height:1.8;color:var(--txt2)">
+    <li><b>Lượt xem</b> = phần tăng của chỉ số <code>post_media_view</code> trên 25 bài mới nhất mỗi Page (Facebook cập nhật gần thời gian thực).</li>
+    <li><b>Tương tác</b> = cảm xúc + bình luận + chia sẻ tăng thêm.</li>
+    <li><b>Follow</b> = chênh lệch số người theo dõi giữa 2 lần đọc (có thể âm).</li>
+    <li>Số chính thức theo ngày (Page Insights) vẫn xem ở mục <a style="cursor:pointer" onclick="goTab('stats')">Đo lường</a> – Facebook chốt theo giờ Mỹ nên trễ ~1 ngày.</li>
+    <li>Mỗi lượt đo dùng 1 lệnh đọc / Page → an toàn với giới hạn gọi API của Meta. Hàng trăm Page vẫn chạy tốt ở 5 phút.</li></ul>
+   <div id="rt-errs" style="margin-top:10px"></div></div>
+ </div>
+</section>
+
+<!-- 🛡 ĐĂNG AN TOÀN -->
+<section class="pane" id="s-safe">
+ <h1>Đăng an toàn – chống spam</h1>
+ <p class="sub">Bộ lọc chạy <b>ngay trước khi đăng từng bài</b>. Bài vi phạm quy tắc không bị huỷ mà được <b>dời</b> tới thời điểm an toàn gần nhất (cộng ngẫu nhiên để không thành nhịp máy móc). Áp dụng cho mọi kiểu đăng: Đăng bài, Chia video, Excel, AI tự động.</p>
+ <div class="banner" id="sf-banner"><label class="switch"><input type="checkbox" id="sf-on" onchange="sfToggle()"><span></span></label>
+  <div class="t"><b id="sf-title">Đăng an toàn đang BẬT</b><span class="small mut" id="sf-desc">Khuyên luôn bật khi chạy nhiều Page.</span></div>
+  <div class="seg" id="sf-preset"><button data-v="can_than">🐢 Cẩn thận</button><button data-v="can_bang">⚖️ Cân bằng</button><button data-v="nhanh">⚡ Nhanh</button></div></div>
+ <div class="grid g2">
+  <div class="card"><h2>Quy tắc</h2>
+   <div class="rule"><div><b>Giờ nghỉ (không đăng)</b><div class="mut">Dạng HH:MM-HH:MM. Để trống = không nghỉ. Mặc định 01:00-05:30.</div></div><input id="sf-safe_quiet" placeholder="01:00-05:30"></div>
+   <div class="rule"><div><b>Cách nhau tối thiểu trên cùng 1 Page</b><div class="mut">Phút giữa 2 bài liên tiếp của 1 Page (mỗi nền tảng tính riêng).</div></div><input id="sf-safe_page_gap_min" type="number" min="0"></div>
+   <div class="rule"><div><b>Giãn cách các Page cùng 1 tài khoản</b><div class="mut">Giây. Các Page lấy từ cùng 1 token không đăng đồng loạt.</div></div><input id="sf-safe_account_gap_sec" type="number" min="0"></div>
+   <div class="rule"><div><b>Tối đa bài / ngày / Page</b><div class="mut">Mọi loại bài. 0 = không giới hạn.</div></div><input id="sf-safe_max_day" type="number" min="0"></div>
+   <div class="rule"><div><b>Tối đa video + Reels / ngày / Page</b><div class="mut">Video là loại bị soi kỹ nhất.</div></div><input id="sf-safe_max_video_day" type="number" min="0"></div>
+   <div class="rule"><div><b>Tối đa bài có link / ngày / Page</b><div class="mut">Link lặp lại nhiều là tín hiệu spam mạnh.</div></div><input id="sf-safe_link_day" type="number" min="0"></div>
+   <div class="rule"><div><b>Làm nóng Page mới (ngày)</b><div class="mut">Page mới nạp: giới hạn / ngày giảm một nửa trong N ngày.</div></div><input id="sf-safe_warmup_days" type="number" min="0"></div>
+   <div class="rule"><div><b>Nghỉ sau khi bị chặn spam (giờ)</b><div class="mut">Sau lỗi 368: nghỉ N giờ, 3 ngày sau đó giới hạn giảm một nửa.</div></div><input id="sf-safe_spam_hours" type="number" min="0"></div>
+   <div class="rule"><div><b>Ngẫu nhiên hoá (%)</b><div class="mut">Cộng thêm 0–N% vào mỗi khoảng dời → nhịp tự nhiên.</div></div><input id="sf-safe_jitter_pct" type="number" min="0" max="60"></div>
+   <div class="rule"><div><b>Đổi ảnh đại diện/bìa tối đa 1 lần mỗi (giờ)</b><div class="mut">Áp dụng cho Hồ sơ Page hàng loạt.</div></div><input id="sf-safe_profile_gap_h" type="number" min="0"></div>
+   <div class="row" style="margin-top:14px"><span></span><button class="btn fit" onclick="sfSave(this)">💾 Lưu quy tắc</button></div>
+  </div>
+  <div>
+   <div class="card"><div class="row"><h2 style="margin:0" class="fit">Bài được dời gần đây</h2><span></span><button class="btn sec sm fit" onclick="sfLoad()">↻</button></div>
+    <div class="chips" id="sf-rules" style="margin:10px 0"></div>
+    <div class="scroll" style="max-height:360px"><table><thead><tr><th>Lúc</th><th>Page</th><th>Lý do</th><th>Dời tới</th></tr></thead><tbody id="sf-log"></tbody></table></div></div>
+   <div class="card"><h2>Vì sao Facebook đánh dấu spam?</h2>
+    <ol class="small" style="margin:0;padding-left:18px;line-height:1.75;color:var(--txt2)">
+     <li><b>Đăng dồn dập</b> – nhiều bài liền nhau trên 1 Page, hoặc nhiều Page cùng tài khoản đăng cùng lúc.</li>
+     <li><b>Nhịp máy móc</b> – cách đều tuyệt đối từng giây.</li>
+     <li><b>Trùng lặp hàng loạt</b> – cùng caption / ảnh / video / link trên nhiều Page → dùng spin, hậu tố, AI viết riêng.</li>
+     <li><b>Link lặp lại</b> – cùng 1 link (nhất là link rút gọn) xuất hiện nhiều lần trong ngày.</li>
+     <li><b>Page mới đăng ồ ạt</b> – chưa có lịch sử hoạt động.</li>
+     <li><b>Cố đăng tiếp sau khi bị chặn (lỗi 368)</b> → bị hạn chế lâu hơn.</li>
+     <li><b>Hạ tầng</b> – nhiều tài khoản chung 1 IP: gắn proxy riêng cho từng token ở mục <a style="cursor:pointer" onclick="goTab('proxy')">Proxy</a>.</li></ol>
+    <p class="small mut" style="margin:10px 0 0">Bộ lọc giúp giảm rủi ro, không thể đảm bảo tuyệt đối – Facebook có thể hạn chế vì nội dung (bản quyền, câu tương tác…), không chỉ vì tần suất.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 🎨 AI TẠO ẢNH HÀNG LOẠT -->
+<section class="pane" id="s-aiimg">
+ <h1>AI tạo ảnh hàng loạt</h1>
+ <p class="sub">Nhập <b>từ khoá</b> → Gemini tạo ảnh <b>riêng cho từng Page</b> (mỗi ảnh 1 biến thể khác nhau, không trùng lặp), đúng tỉ lệ và kích thước Facebook. Xong có thể chọn lọc rồi áp dụng làm ảnh đại diện / ảnh bìa chỉ với 1 nút.</p>
+ <div class="grid g2">
+  <div class="card"><h2><span class="num">1</span>Mô tả ảnh</h2>
+   <label>Từ khoá / chủ đề chính</label><input id="ai-kw" placeholder="VD: cà phê rang xay nguyên chất, quán cà phê vintage">
+   <label>Loại ảnh</label><div class="chips" id="ai-kind"><span class="chip on" data-v="avatar">Ảnh đại diện · 1:1</span><span class="chip" data-v="cover">Ảnh bìa · 1640×624</span><span class="chip" data-v="post">Bài đăng · 1:1</span><span class="chip" data-v="post45">Bài đăng · 4:5</span></div>
+   <label>Phong cách</label><div class="chips" id="ai-style"><span class="chip on" data-v="">Tự do</span><span class="chip" data-v="photo">Ảnh chụp thật</span><span class="chip" data-v="flat">Minh hoạ phẳng</span><span class="chip" data-v="3d">3D</span><span class="chip" data-v="minimal">Tối giản</span><span class="chip" data-v="vibrant">Rực rỡ</span><span class="chip" data-v="luxury">Sang trọng</span></div>
+   <label>Yêu cầu thêm (tuỳ chọn, nên viết tiếng Anh)</label><textarea id="ai-extra" style="min-height:60px" placeholder="VD: warm tones, wooden table, steam rising from cup"></textarea>
+   <div class="row"><div><label>Số ảnh / Page</label><select id="ai-per"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    <div><label>Không chọn Page → số ảnh muốn tạo</label><input id="ai-count" type="number" min="1" max="50" value="4"></div></div>
+   <label class="fit" style="color:var(--txt);margin-top:10px"><input type="checkbox" id="ai-usepage" checked> Gợi ý theo tên & lĩnh vực của từng Page (ảnh hợp với từng Page hơn)</label>
+   <div class="help small" style="margin-top:10px">Cần <b>Gemini API key</b> ở <a style="cursor:pointer" onclick="goTab('settings')">Cài đặt → AI</a> (model ảnh mặc định <code>gemini-2.5-flash-image</code>; có thể dùng <code>imagen-4.0-generate-001</code>). Tạo ảnh có thể cần bật thanh toán (billing) trên Google AI Studio – khi Google báo hết lượt, tool tự chờ rồi thử lại.</div>
+  </div>
+  <div class="card"><h2><span class="num">2</span>Chọn Page (tuỳ chọn)</h2><div id="pk-aiimg"></div>
+   <div class="row" style="margin-top:14px"><span class="small mut" id="ai-est"></span><button class="btn ai lg fit" onclick="aiCreate(this)">✨ Tạo ảnh</button></div></div>
+ </div>
+ <div class="card"><div class="row"><h2 style="margin:0" class="fit">Các lô ảnh</h2><span></span><button class="btn sec sm fit" onclick="aiLoad()">↻ Làm mới</button></div>
+  <div id="ai-batches" style="margin-top:12px"></div></div>
+ <div class="card" id="ai-galc" style="display:none"><div class="row"><h2 style="margin:0" class="fit" id="ai-galt">Ảnh</h2><span></span>
+   <button class="btn sec sm fit" onclick="aiOpen()">📂 Mở thư mục</button><button class="btn sm fit" id="ai-apply" onclick="aiApply()">🖼 Áp dụng cho Page</button></div>
+  <p class="small mut" style="margin:8px 0 12px">Bỏ tick ảnh không ưng → bấm ↻ để tạo lại riêng ảnh đó. Khi áp dụng, mỗi Page dùng đúng ảnh được tạo cho nó.</p>
+  <div class="gal" id="ai-gal"></div></div>
+</section>
+
+<!-- 🗂 QUẢN LÝ & XOÁ DỮ LIỆU -->
+<section class="pane" id="s-data">
+ <h1>Quản lý & xoá sạch dữ liệu</h1>
+ <p class="sub">Xoá <b>Ứng dụng (App)</b>, <b>token</b>, <b>Page</b> khỏi SuperPage Pro – xoá <b>sạch</b> khỏi dữ liệu của app: lịch & lịch sử đăng, Reels, số liệu đo lường, hồ sơ, ảnh AI gắn với Page, luật bình luận… Sau khi xoá, file dữ liệu được ghi đè & thu gọn để token cũ không thể khôi phục. <b>Chỉ xoá trong máy – không xoá gì trên Facebook.</b></p>
+ <div class="sgrid" id="dt-kpi"></div>
+ <div class="card">
+  <div class="tabs" id="dt-tabs"><button data-v="apps" class="on">🧩 Ứng dụng (App)</button><button data-v="tokens">🔑 Token tài khoản</button><button data-v="pages">📄 Page</button></div>
+  <div class="row" style="margin-bottom:10px"><input id="dt-q" placeholder="🔍 Tìm theo tên / ID…" oninput="dtRender()"><span class="small mut fit" id="dt-n"></span></div>
+  <div class="scroll" style="max-height:470px"><table><thead id="dt-head"></thead><tbody id="dt-body"></tbody></table></div>
+  <div class="card danger-zone" style="margin:16px 0 0;background:rgba(240,82,77,.04)"><h2>🧹 Xoá sạch mục đã chọn</h2>
+   <div class="row" id="dt-opts"></div>
+   <label class="fit" style="color:var(--txt);margin-top:8px"><input type="checkbox" id="dt-bak"> Xoá luôn <b>các bản sao lưu cũ</b> trong data\backups (vì bản sao lưu vẫn còn chứa dữ liệu vừa xoá). Bỏ tick nếu muốn còn đường khôi phục.</label>
+   <div class="row" style="margin-top:12px"><span class="small" id="dt-sel">Chưa chọn mục nào</span><button class="btn red fit" onclick="dtAsk()">🗑 Xoá sạch</button></div></div>
+ </div>
+</section>
+<div id="dt-modal" class="modal" style="display:none" onclick="if(event.target===this)this.style.display='none'"><div style="width:min(560px,94vw)">
+ <h2 style="margin-top:0;color:#ff9d98">Xác nhận xoá sạch</h2><div id="dt-sum" class="small" style="line-height:1.7"></div>
+ <label>Gõ <b>XOA</b> để xác nhận</label><input id="dt-confirm" autocomplete="off" placeholder="XOA">
+ <div class="row" style="margin-top:14px"><span></span><button class="btn sec fit" onclick="$('dt-modal').style.display='none'">Huỷ</button><button class="btn red fit" onclick="dtGo(this)">Xoá vĩnh viễn</button></div>
+</div></div>
+
+<!-- ⬆️ CẬP NHẬT -->
+<section class="pane" id="s-update">
+ <h1>Cập nhật phần mềm</h1>
+ <p class="sub">SuperPage Pro tự kiểm tra bản mới trên GitHub mỗi 6 giờ. Bản cập nhật được tải trực tiếp từ GitHub, <b>kiểm tra mã SHA-256</b> trước khi cài, cài im lặng rồi tự mở lại. Dữ liệu (Page, token, lịch, bản quyền) giữ nguyên.</p>
+ <div class="grid g2">
+  <div class="card hero"><h2>Phiên bản</h2>
+   <div class="kv"><div>Đang dùng</div><div><b id="up-cur">{{version}}</b></div><div>Mới nhất trên GitHub</div><div id="up-latest">–</div>
+    <div>Kiểm tra lần cuối</div><div id="up-checked">–</div><div>Kho phát hành</div><div id="up-repo" class="mono small"></div></div>
+   <div id="up-prog" style="margin-top:12px;display:none"><div class="prog"><div class="bar"><b id="up-bar" style="width:0"></b></div><span class="small" id="up-pct"></span></div></div>
+   <div class="row" style="margin-top:14px"><button class="btn sec fit" onclick="upCheck(this)">🔎 Kiểm tra ngay</button><button class="btn fit" id="up-go" style="display:none" onclick="upGo(this)">⬆️ Tải & cài bản mới</button><span></span></div>
+   <label class="fit" style="color:var(--txt);margin-top:12px"><input type="checkbox" id="up-auto" onchange="post('/api/update/settings',{auto:this.checked})"> Tự kiểm tra bản mới mỗi 6 giờ (chỉ báo, bạn bấm mới cài)</label></div>
+  <div class="card"><h2>Có gì mới</h2><div id="up-notes" class="small" style="white-space:pre-wrap;color:var(--txt2);max-height:340px;overflow:auto">–</div></div>
+ </div>
+</section>
+
+<!-- 📘 HƯỚNG DẪN -->
+<section class="pane" id="s-guide">
+ <h1>Hướng dẫn sử dụng</h1><p class="sub">Đọc theo thứ tự từ trên xuống cho lần đầu sử dụng. Bấm mục bên trái để nhảy nhanh.</p>
+ {% include "guide.html" %}
+</section>

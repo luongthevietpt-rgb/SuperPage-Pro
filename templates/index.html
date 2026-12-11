@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{app_name}}</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" type="image/png" href="/static/icon-256.png">
+<link rel="apple-touch-icon" href="/static/icon-256.png">
+<link rel="stylesheet" href="/static/pro.css?v={{version}}">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol><symbol id="i-rt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol><symbol id="i-stats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></symbol><symbol id="i-diag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol><symbol id="i-compose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol><symbol id="i-bulkv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol><symbol id="i-excel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol><symbol id="i-queue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-reels" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.5"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol><symbol id="i-aiauto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol><symbol id="i-safe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-pages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol><symbol id="i-bulk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 21v-1a5 5 0 0 1 10 0v1"/></symbol><symbol id="i-aiimg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-comments" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-proxy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></symbol><symbol id="i-data" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol><symbol id="i-tele" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-update" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M12 8v5l3 2"/></symbol><symbol id="i-guide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></symbol><symbol id="i-logs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6M12 19h8"/></symbol></svg>
+<nav>
+ <div class="brand"><img src="/static/logo-pro.svg" alt=""><div><b>SuperPage<i>PRO</i></b><small>Phiên bản {{version}}</small></div></div>
+ <div class="grp">Tổng quan</div>
+ <a data-t="dash" class="on"><svg class="ic"><use href="#i-dash"/></svg>Tổng quan</a>
+ <a data-t="rt"><svg class="ic"><use href="#i-rt"/></svg>Realtime 5 phút<span class="live" id="rtdot" style="margin:0 0 0 auto;display:none"></span></a>
+ <a data-t="stats"><svg class="ic"><use href="#i-stats"/></svg>Đo lường</a>
+ <a data-t="diag"><svg class="ic"><use href="#i-diag"/></svg>Báo lỗi Fanpage <span class="tag failed" id="dgbadge" style="display:none;margin-left:auto"></span></a>
+ <div class="grp">Đăng bài</div>
+ <a data-t="compose"><svg class="ic"><use href="#i-compose"/></svg>Đăng bài</a>
+ <a data-t="bulkv"><svg class="ic"><use href="#i-bulkv"/></svg>Chia video hàng loạt</a>
+ <a data-t="excel"><svg class="ic"><use href="#i-excel"/></svg>Đăng bằng Excel</a>
+ <a data-t="queue"><svg class="ic"><use href="#i-queue"/></svg>Lịch đăng</a>
+ <a data-t="reels"><svg class="ic"><use href="#i-reels"/></svg>Reels <span class="tag" id="reelbadge" style="display:none;margin-left:auto"></span></a>
+ <a data-t="aiauto"><svg class="ic"><use href="#i-aiauto"/></svg>AI tự động</a>
+ <a data-t="safe"><svg class="ic"><use href="#i-safe"/></svg>Đăng an toàn</a>
+ <div class="grp">Fanpage</div>
+ <a data-t="pages"><svg class="ic"><use href="#i-pages"/></svg>Fanpage & token</a>
+ <a data-t="bulk"><svg class="ic"><use href="#i-bulk"/></svg>Hồ sơ Page</a>
+ <a data-t="aiimg"><svg class="ic"><use href="#i-aiimg"/></svg>AI tạo ảnh hàng loạt</a>
+ <a data-t="comments"><svg class="ic"><use href="#i-comments"/></svg>Bình luận</a>
+ <a data-t="proxy"><svg class="ic"><use href="#i-proxy"/></svg>Proxy</a>
+ <div class="grp">Hệ thống</div>
+ <a data-t="data"><svg class="ic"><use href="#i-data"/></svg>Quản lý & xoá dữ liệu</a>
+ <a data-t="tele"><svg class="ic"><use href="#i-tele"/></svg>Telegram</a>
+ <a data-t="settings"><svg class="ic"><use href="#i-settings"/></svg>Cài đặt</a>
+ <a data-t="update"><svg class="ic"><use href="#i-update"/></svg>Cập nhật <span class="tag active" id="updbadge" style="display:none;margin-left:auto">Mới</span></a>
+ <a data-t="guide"><svg class="ic"><use href="#i-guide"/></svg>Hướng dẫn sử dụng</a>
+ <a data-t="logs"><svg class="ic"><use href="#i-logs"/></svg>Nhật ký</a>
+ <div class="sp"></div>
+ <div class="st" id="navst"></div>
+ <a id="licbadge" class="licbadge" onclick="showLicense('',true)" title="Bản quyền – bấm để gia hạn / nhập key mới"></a>
+</nav>
+<div class="shell">
+<header class="topbar"><div class="crumb"><span id="tb-grp">Tổng quan</span> / <b id="tb-title">Tổng quan</b></div><div class="sp"></div>
+ <span class="pill" id="tb-sched" title="Bộ lập lịch đăng bài"><span class="dot"></span><span>…</span></span>
+ <span class="pill" id="tb-safe" style="cursor:pointer" onclick="goTab('safe')" title="Đăng an toàn"><span class="dot"></span><span>Đăng an toàn</span></span>
+ <span class="pill" id="tb-rt" style="cursor:pointer" onclick="goTab('rt')" title="Realtime 5 phút"><span class="dot"></span><span>Realtime</span></span>
+ <span class="pill upd" id="tb-upd" style="display:none" onclick="goTab('update')"><span>⬆️ Có bản mới</span></span>
+</header>
+<main>
+
+
+<!-- DASH -->
+<section class="pane on" id="s-dash">
+ <h1>Tổng quan</h1><p class="sub">Thống kê dàn Page và hoạt động đăng bài.</p>
+ <div id="licwarn" class="card" style="display:none;border-color:var(--warn)"></div>
+ <div id="apiblock" class="card" style="display:none;border-color:var(--bad);background:rgba(248,81,73,.08)"></div>
+ <div id="health" class="card" style="display:none;border-color:var(--bad)"></div>
+ <div class="grid g4" style="margin-bottom:16px">
+  <div class="kpi"><div class="n" id="k-pages">0</div><div class="l">Fanpage (đang bật)</div></div>
+  <div class="kpi"><div class="n" id="k-ig">0</div><div class="l">Instagram liên kết</div></div>
+  <div class="kpi"><div class="n" id="k-sch">0</div><div class="l">Bài chờ đăng</div></div>
+  <div class="kpi"><div class="n" id="k-done">0</div><div class="l">Đã đăng / <span class="err" id="k-fail">0</span> lỗi</div></div>
+ </div>
+ <div class="card">
+  <div class="row"><h2 style="margin:0">Hiệu suất từng Page</h2>
+   <select id="rep-h" class="fit" style="width:140px"><option value="24">24 giờ qua</option><option value="72">3 ngày</option><option value="168">7 ngày</option></select>
+   <button class="btn" onclick="loadReport()">↻ Tải số liệu</button></div>
+  <table style="margin-top:10px"><thead><tr><th>Page</th><th>Follow</th><th>Bài mới</th><th>❤️ Cảm xúc</th><th>💬 Bình luận</th><th>🔁 Chia sẻ</th></tr></thead><tbody id="rep-tb"><tr><td colspan="6" class="mut">Bấm "Tải số liệu" để lấy thống kê mới nhất từ Facebook.</td></tr></tbody></table>
+ </div>
+</section>
+
+<!-- CHIA VIDEO HÀNG LOẠT -->
+<section class="pane" id="s-bulkv">
+ <h1>Chia video hàng loạt</h1><p class="sub">Ví dụ 1000 video + 100 Page → mỗi Page đúng 10 video, mỗi video chỉ đăng 1 lần. <b>SuperPage tự đăng theo lịch</b> (không dùng hẹn giờ của Facebook) – cần để SuperPage mở.</p>
+ <div class="card"><h2>🎯 Đặt chiến dịch</h2>
+  <div class="row"><div><label>Tên chiến dịch</label><input id="bv-name" maxlength="120" placeholder="VD: Nồi chiên 5L – đợt 1 (để trống: tool tự đặt theo tên thư mục)"></div>
+   <div><label>Ghi chú (sản phẩm, link affiliate, khách hàng…)</label><input id="bv-note" maxlength="500" placeholder="VD: Shopee – link aff tháng 11, KOC A"></div></div>
+  <div class="row" style="margin-top:8px"><div><label>Dùng lại cài đặt của chiến dịch cũ (caption, Page, lịch đăng…) – chỉ cần đổi thư mục video</label>
+   <select id="bv-reuse"><option value="">— Chiến dịch mới, tự cài đặt —</option></select></div>
+   <button class="btn sec fit" style="align-self:flex-end" onclick="bvReuse(this)">⧉ Điền cài đặt</button></div>
+  <div class="small mut" style="margin-top:6px">Mỗi chiến dịch có tiến độ riêng, tạm dừng / xếp lại lịch riêng và <b>sửa caption hàng loạt</b> riêng (kể cả bài đã đăng) – xem danh sách cuối trang.</div></div>
+ <div class="grid g2">
+ <div>
+  <div class="card"><h2><span class="num">1</span>Thư mục video</h2>
+   <div class="row"><input id="bv-folder" placeholder="VD: D:\Video\Lo_thang_11" onkeydown="if(event.key==='Enter')bvScan()"><button class="btn sec fit" onclick="bvPick(this)">📂 Chọn</button><button class="btn fit" onclick="bvScan(this)">🔎 Quét</button></div>
+   <label class="fit" style="margin-top:8px;color:var(--txt)"><input type="checkbox" id="bv-rec" checked> Quét cả thư mục con</label>
+   <div id="bv-scan" class="small mut" style="margin-top:6px">Video nằm sẵn trên máy, tool đọc trực tiếp – <b>không chép</b> sang thư mục khác (đỡ tốn ổ đĩa với hàng nghìn video).</div>
+   <div class="help" style="margin-top:10px">💡 <b>Caption riêng cho từng video:</b> đặt file <code>.txt</code> cùng tên cạnh video (VD <code>clip01.mp4</code> + <code>clip01.txt</code>). Video sắp xếp theo tên tự nhiên: clip2 trước clip10.</div>
+  </div>
+  <div class="card"><h2><span class="num">2</span>Nội dung</h2>
+   <div class="row"><div><label>Loại bài</label><div class="chips" id="bv-kind"><span class="chip on" data-v="reel">🎞 Reels</span><span class="chip" data-v="video">🎬 Video thường</span></div></div>
+    <div><label>Nền tảng</label><div class="chips" id="bv-plat"><span class="chip on" data-v="fb">Facebook</span><span class="chip" data-v="ig">Instagram</span></div></div></div>
+   <label>Caption chung cho <b>tất cả</b> video</label>
+   <textarea id="bv-cap" style="min-height:100px" placeholder="VD:&#10;Nồi chiên không dầu 5L siêu tiện cho cả nhà&#10;Giá chỉ 399k – freeship toàn quốc&#10;#giadung #noichienkhongdau"></textarea>
+   <div class="sfx">
+    <label class="fit" style="color:var(--txt);margin:0"><input type="checkbox" id="bv-sfx" checked> <b>Tự thêm hậu tố cuối mỗi dòng</b> – mỗi video 1 bản caption khác nhau, tránh bị coi là nội dung trùng/spam</label>
+    <div class="row" id="bv-sfxbox" style="margin-top:6px"><div><label>Bộ hậu tố (cách nhau dấu cách) – tool chọn ngẫu nhiên</label><input id="bv-pool"></div>
+     <div class="fit" style="width:120px"><label>Tối đa / dòng</label><select id="bv-sfxmax"><option value="1">1 ký tự</option><option value="2" selected>1–2 ký tự</option><option value="3">1–3 ký tự</option></select></div>
+     <button class="btn sec fit" style="align-self:flex-end" onclick="sfxDemo('bv-cap','bv-pool','bv-sfxmax','bv-sfxdemo',this)">👁 Xem thử</button></div>
+    <div id="bv-sfxdemo"></div>
+   </div>
+   <details class="small" style="margin-top:8px"><summary class="mut" style="cursor:pointer">Tuỳ chọn nâng cao: biến, spin, caption riêng</summary>
+    <div class="mut" style="margin-top:6px">Biến: <code>{ten_video}</code> tên file · <code>{page}</code> tên Page · <code>{stt}</code> số thứ tự video trên Page · <code>{caption}</code> nội dung file .txt cùng tên · spin <code>{a|b|c}</code></div>
+    <label class="fit" style="color:var(--txt)"><input type="checkbox" id="bv-side"> Video nào có file .txt cùng tên thì dùng caption riêng đó (vẫn thêm hậu tố)</label>
+    <div class="row" style="margin-top:6px"><input id="bv-ai-topic" placeholder="Chủ đề để AI viết caption (VD: review đồ gia dụng giá rẻ)"><button class="btn ai fit" onclick="bvAiCap(this)">✨ AI viết caption</button></div>
+   </details>
+   <label>Bình luận đầu tiên (mỗi dòng 1 câu, hỗ trợ spin) – tuỳ chọn</label>
+   <textarea id="bv-first" style="min-height:54px" placeholder="🛒 Link sản phẩm ở bio nhé {cả nhà|mọi người} ❤️"></textarea>
+  </div>
+  <div class="card"><h2><span class="num">3</span>Chọn Page</h2><div id="pk-bulkv"></div></div>
+ </div>
+ <div>
+  <div class="card"><h2><span class="num">4</span>Lịch đăng</h2>
+   <label>Mẫu nhanh</label>
+   <div class="chips" id="bv-preset"><span class="chip preset" data-v="safe">🛡 An toàn · 4 giờ/video · ≤4/ngày</span><span class="chip preset on" data-v="std">⚖️ Cân bằng · 2 giờ · ≤8/ngày</span><span class="chip preset" data-v="fast">⚡ Nhanh · 1 giờ · ≤14/ngày</span></div>
+   <div class="row"><div><label>Bắt đầu lúc</label><input type="datetime-local" id="bv-start"></div>
+    <div><label>Khoảng cách giữa 2 video trên 1 Page (phút)</label><input type="number" id="bv-gap" min="1" value="120"></div></div>
+   <div class="row"><div><label>Cộng ngẫu nhiên thêm 0 → X phút (tự nhiên hơn)</label><input type="number" id="bv-jit" min="0" value="10"></div>
+    <div><label>Tối đa video / Page / ngày (0 = không giới hạn)</label><input type="number" id="bv-perday" min="0" value="8"></div></div>
+   <div class="row"><div><label>Chỉ đăng từ</label><input type="time" id="bv-wf" value="07:00"></div><div><label>đến</label><input type="time" id="bv-wt" value="23:00"></div></div>
+   <label>Lệch giờ giữa các Page</label>
+   <div class="chips" id="bv-stag"><span class="chip on" data-v="auto">🎯 Rải đều tự động (khuyên dùng)</span><span class="chip" data-v="manual">Thủ công</span></div>
+   <div id="bv-stagbox" style="display:none"><label>Page sau đăng sau Page trước (giây)</label><input type="number" id="bv-stags" min="0" value="60"></div>
+   <div class="row" style="margin-top:10px;flex-wrap:wrap">
+    <label class="fit" style="color:var(--txt)"><input type="checkbox" id="bv-append" checked> Nối tiếp sau lịch đã có của Page</label>
+    <label class="fit" style="color:var(--txt)"><input type="checkbox" id="bv-skip" checked> Bỏ qua video lỗi định dạng (❌)</label>
+    <label class="fit" style="color:var(--txt)"><input type="checkbox" id="bv-shuf"> Trộn ngẫu nhiên thứ tự video</label></div>
+   <div class="help" id="bv-hint" style="margin-top:10px"></div>
+   <div class="row" style="margin-top:12px"><button class="btn" style="justify-content:center;padding:11px" onclick="bvPreview(this)">👁 Xem trước kế hoạch</button></div>
+  </div>
+  <div class="card hero" id="bv-prevcard" style="display:none"><h2><span class="num">5</span>Kế hoạch</h2><div id="bv-prev"></div>
+   <div class="row" style="margin-top:10px;align-items:center"><div class="small" id="bv-cname"></div><button class="btn fit" id="bv-create" onclick="bvCreate(this)" disabled>🚀 Tạo chiến dịch</button></div>
+  </div>
+ </div></div>
+ <div class="card"><div class="row" style="align-items:center"><h2 style="margin:0">Chiến dịch</h2><input id="bv-q" placeholder="🔍 Tìm theo tên / ghi chú" oninput="clearTimeout(BV.qt);BV.qt=setTimeout(bvLoad,300)"><span class="mut small fit" id="bv-upd"></span><button class="btn sec fit" onclick="bvLoad()">↻</button></div>
+  <div id="bv-list" style="margin-top:10px"></div></div>
+</section>
+
+<!-- ĐO LƯỜNG -->
+<section class="pane" id="s-stats">
+ <h1>Đo lường</h1><p class="sub">Số liệu từng Page, từng nhóm Page và toàn bộ Page theo ngày / tuần / tháng – tự cập nhật từ Facebook.</p>
+ <div class="stbar">
+  <select id="st-scope" onchange="stLoad()"></select>
+  <div class="chips" id="st-gran"><span class="chip on" data-v="day">Ngày</span><span class="chip" data-v="week">Tuần</span><span class="chip" data-v="month">Tháng</span></div>
+  <span style="flex:1"></span>
+  <span class="small mut" id="st-status"></span>
+  <button class="btn" onclick="stRefresh(this)">⟳ Cập nhật ngay</button>
+ </div>
+ <div id="st-warn"></div>
+ <div class="kgrid" id="st-kpi"></div>
+ <div class="card"><div class="row"><h2 style="margin:0" id="st-ctitle">Lượt xem</h2><span></span><span class="small mut fit" id="st-crange"></span></div>
+  <div class="chart" id="st-chart"><div class="tip"></div></div>
+  <p class="small mut" style="margin:6px 0 0">Bấm vào ô số liệu ở trên để đổi biểu đồ. Rê chuột lên cột để xem số chính xác.</p></div>
+ <div class="card"><div class="row"><h2 style="margin:0">Chi tiết <span class="mut small" id="st-cur"></span></h2>
+   <div class="chips fit" id="st-by"><span class="chip on" data-v="page">Theo Page</span><span class="chip" data-v="group">Theo nhóm</span></div>
+   <select id="st-sort" class="fit" style="width:230px" onchange="stSortPick(this.value)" title="Sắp xếp bảng">
+    <option value="engage:-1">💬 Tương tác nhiều nhất</option><option value="engage:1">💬 Tương tác ít nhất</option>
+    <option value="views:-1">👁 Lượt xem nhiều nhất</option><option value="reach:-1">👥 Người xem nhiều nhất</option>
+    <option value="video:-1">🎬 Xem video nhiều nhất</option><option value="interactions:-1">❤️ Cảm xúc + BL + Chia sẻ nhiều nhất</option>
+    <option value="followers:-1">⭐ Follow nhiều nhất</option><option value="net:-1">➕ Tăng follow nhiều nhất</option>
+    <option value="trend:-1">📈 Tăng trưởng lượt xem mạnh nhất</option><option value="trend:1">📉 Giảm lượt xem nhiều nhất</option>
+    <option value="posts:-1">📝 Đăng nhiều bài nhất</option>
+    <option value="last_post:-1">🕒 Đăng gần đây nhất</option><option value="last_post:1">💤 Lâu chưa đăng nhất</option>
+    <option value="next_post:1">⏭ Sắp đăng tiếp theo</option>
+    <option value="name:1">🔤 Tên A → Z</option><option value="name:-1">🔤 Tên Z → A</option></select>
+   <input id="st-q" class="fit" style="width:200px" placeholder="🔍 Lọc…" oninput="stTable()"></div>
+  <div class="scroll" style="max-height:520px;margin-top:10px"><table class="st"><thead id="st-th"></thead><tbody id="st-tb"></tbody></table></div>
+  <p class="small mut" style="margin:8px 0 0">Bấm vào 1 dòng để xem riêng Page/nhóm đó. Δ = so với kỳ trước. Muốn đo theo nhóm: vào <b>Fanpage</b> → tick Page → <b>Gán nhóm</b>.</p></div>
+ <div class="help small">ℹ️ Facebook chỉ chốt số liệu Page theo ngày giờ Mỹ (PT) – thường có vào chiều hôm sau (giờ VN). Vì vậy số <b>hôm nay</b> của Lượt xem, Tương tác, Follow ròng là <b>≈ tạm tính</b> từ số liệu từng bài (cập nhật mỗi lượt), Người xem & Xem video hiện ⏳ tới khi Facebook chốt; khi có số chính thức tool tự thay. Follow hiện tại, tương tác bài viết và số bài SuperPage đã đăng cập nhật ngay mỗi lượt. Page dưới 100 lượt thích có thể không có Insights.</div>
+</section>
+
+<!-- ĐĂNG BẰNG EXCEL -->
+<section class="pane" id="s-excel">
+ <h1>Đăng hàng loạt bằng Excel</h1><p class="sub">File chỉ cần 3 cột: <b>Tên Page · Nội dung đăng · Tên video</b>. Giờ đăng do tool tự chia: bấm <b>Bắt đầu</b> là tool tự đăng lần lượt, mỗi Page cách nhau đúng khoảng thời gian bạn chọn (không dùng hẹn giờ của Facebook).</p>
+ <div class="grid g2">
+ <div>
+  <div class="card"><h2><span class="num">1</span>Chọn Page & xuất file mẫu</h2>
+   <div id="pk-excel"></div>
+   <div class="row" style="margin-top:10px"><div class="fit" style="width:190px"><label style="margin-top:0">Tạo sẵn mấy dòng / Page</label><input type="number" id="xl-perpage" value="1" min="0" max="200"></div>
+    <button class="btn fit" style="align-self:flex-end" onclick="xlTemplate(this)">⬇️ Xuất file mẫu theo Page đã chọn</button></div>
+   <p class="small mut" style="margin:6px 0 0">File mẫu lưu vào thư mục <b>Downloads</b> của máy và tự mở bằng Excel. File có 3 cột, cột Tên Page điền sẵn. Bạn chỉ cần điền <b>Nội dung đăng</b> và <b>Tên video</b> (VD <code>clip01.mp4</code> hoặc <code>clip01</code>), rồi bấm Lưu.</p>
+  </div>
+  <div class="card"><h2><span class="num">2</span>File đã điền & thư mục video</h2>
+   <label>Chọn file Excel đã điền (.xlsx hoặc .csv)</label><input type="file" id="xl-file" accept=".xlsx,.xlsm,.csv" onchange="xlUpload(this)">
+   <div id="xl-fname" class="small mut" style="margin-top:4px"></div>
+   <label>Thư mục chứa video (tool tìm video theo tên, cả thư mục con)</label>
+   <div class="row"><input id="xl-base" placeholder="VD: D:\Video\Lo_thang_11"><button class="btn sec fit" onclick="xlPick(this)">📂 Chọn</button></div>
+   <label>Nội dung mặc định (dòng nào để trống Nội dung đăng)</label><textarea id="xl-cap" style="min-height:60px"></textarea>
+   <label class="fit" style="color:var(--txt);margin-top:6px"><input type="checkbox" id="xl-sfx" checked> Tự thêm hậu tố cuối mỗi dòng nội dung (chống trùng)</label>
+   <div class="row" style="margin-top:4px"><div><label>Loại bài</label><div class="chips" id="xl-kind"><span class="chip on" data-v="reel">🎞 Reels</span><span class="chip" data-v="video">🎬 Video</span></div></div>
+    <div><label>Nền tảng</label><div class="chips" id="xl-plat"><span class="chip on" data-v="fb">Facebook</span><span class="chip" data-v="ig">Instagram</span></div></div></div>
+  </div>
+ </div>
+ <div>
+  <div class="card"><h2><span class="num">3</span>Lịch đăng</h2>
+   <label>Bắt đầu</label>
+   <div class="chips" id="xl-smode"><span class="chip on" data-v="now">▶ Ngay khi bấm "Bắt đầu đăng"</span><span class="chip" data-v="at">🕗 Hẹn giờ bắt đầu</span></div>
+   <div id="xl-atbox" style="display:none"><label>Bắt đầu lúc</label><input type="datetime-local" id="xl-start"></div>
+   <label>Mỗi Page đăng 1 video mỗi</label>
+   <div class="chips" id="xl-gapc"><span class="chip" data-v="60">1 tiếng</span><span class="chip on" data-v="120">2 tiếng</span><span class="chip" data-v="180">3 tiếng</span><span class="chip" data-v="240">4 tiếng</span><span class="chip" data-v="x">Tuỳ chọn</span></div>
+   <div id="xl-gapbox" style="display:none"><label>Khoảng cách (phút)</label><input type="number" id="xl-gap" value="120" min="1"></div>
+   <label>Giữa các Page</label>
+   <div class="chips" id="xl-spread"><span class="chip on" data-v="even">🎯 Rải đều (khuyên dùng)</span><span class="chip" data-v="same">⏱ Các Page đăng cùng lúc</span></div>
+   <div class="help small" id="xl-hint" style="margin-top:10px"></div>
+   <details style="margin-top:8px"><summary class="small mut" style="cursor:pointer">Tuỳ chọn nâng cao (khung giờ, giới hạn/ngày…)</summary>
+    <div class="row"><div><label>Chỉ đăng từ</label><input type="time" id="xl-wf" value="07:00"></div><div><label>đến</label><input type="time" id="xl-wt" value="23:00"></div></div>
+    <div class="row"><div><label>Cộng ngẫu nhiên 0 → X phút</label><input type="number" id="xl-jit" value="0" min="0"></div>
+     <div><label>Tối đa video / Page / ngày (0 = không giới hạn)</label><input type="number" id="xl-perday" value="0" min="0"></div></div>
+    <label>Bình luận đầu mặc định (tuỳ chọn)</label><textarea id="xl-first" style="min-height:44px"></textarea>
+    <div class="row" style="margin-top:8px;flex-wrap:wrap">
+     <label class="fit" style="color:var(--txt)"><input type="checkbox" id="xl-skipinv" checked> Bỏ qua dòng lỗi</label>
+     <label class="fit" style="color:var(--txt)"><input type="checkbox" id="xl-skipbad" checked> Bỏ qua video lỗi định dạng (❌)</label>
+     <label class="fit" style="color:var(--txt)"><input type="checkbox" id="xl-append" checked> Nối tiếp sau lịch đã có của Page</label></div>
+   </details>
+   <button class="btn" style="justify-content:center;padding:11px;margin-top:12px" onclick="xlPreview(this)">🔎 Kiểm tra file & xem lịch</button>
+  </div>
+  <div class="card hero" id="xl-prevcard" style="display:none"><h2><span class="num">4</span>Kiểm tra & bắt đầu</h2><div id="xl-prev"></div>
+   <div class="row" style="margin-top:10px"><input id="xl-name" placeholder="Tên chiến dịch (tuỳ chọn)"><button class="btn fit" id="xl-create" onclick="xlCreate(this)" disabled>▶ Bắt đầu đăng</button></div></div>
+ </div></div>
+</section>
+
+<!-- PROXY -->
+<section class="pane" id="s-proxy">
+ <h1>Proxy</h1><p class="sub">Mỗi Page đi qua 1 proxy cố định – mọi lệnh đăng, tải video, đọc số liệu của Page đó đều dùng đúng proxy. Proxy chết thì bài của Page đó được <b>giữ lại</b>, không đăng bằng mạng thật.</p>
+ <div class="grid g2">
+  <div class="card"><h2>Thêm proxy</h2>
+   <textarea id="px-text" style="min-height:130px" placeholder="Mỗi dòng 1 proxy, ví dụ:&#10;103.1.2.3:8080&#10;103.1.2.3:8080:user:pass&#10;user:pass@103.1.2.3:8080&#10;socks5://user:pass@103.1.2.3:1080"></textarea>
+   <div class="small mut" style="margin-top:6px">Nhận mọi dạng hay gặp: <code>ip:port</code> · <code>ip:port:user:pass</code> · <code>user:pass@ip:port</code> · <code>ip:port@user:pass</code> · <code>ip port user pass</code> · có/không <code>http:// https:// socks5://</code>. Proxy cần mở được Facebook; proxy chỉ cho phép IP đăng ký (whitelist) thì thêm IP máy bạn ở trang nhà cung cấp.</div>
+   <div class="row" style="margin-top:8px"><button class="btn fit" onclick="pxAdd(this)">➕ Thêm & kiểm tra</button><span id="px-addmsg" class="small mut"></span></div>
+  </div>
+  <div class="card"><h2>Chia proxy cho Page</h2>
+   <div id="pk-proxy"></div>
+   <div class="chips" id="px-mode" style="margin-top:8px"><span class="chip on" data-v="even">⚖️ Chia đều lại cho các Page đã chọn</span><span class="chip" data-v="fill">➕ Chỉ gán cho Page chưa có proxy</span></div>
+   <label class="fit" style="color:var(--txt);margin-top:8px"><input type="checkbox" id="px-okonly" checked> Chỉ dùng proxy đang sống</label>
+   <div class="row" style="margin-top:10px"><button class="btn fit" onclick="pxAssign(this)">🔀 Chia proxy</button><button class="btn sec fit" onclick="pxUnassign()">Bỏ proxy khỏi Page đã chọn</button><span></span></div>
+   <div id="px-amsg" class="small" style="margin-top:6px"></div>
+  </div>
+ </div>
+ <div class="card"><div class="row" style="align-items:center"><h2 style="margin:0;white-space:nowrap" class="fit">🔑 Gắn proxy cho token (<span id="ac-n">0</span>)</h2><span class="small mut" id="ac-sum"></span><button class="btn sec fit" onclick="acSync(this)" title="Đọc lại danh sách Page của từng token (đi qua proxy của token)">🔄 Đồng bộ Page theo token</button></div>
+  <p class="small mut" style="margin:6px 0 10px">Mỗi token (tài khoản Facebook) đi qua 1 proxy cố định: lệnh nạp / đồng bộ Page bằng token đó <b>và tất cả Page của token đó</b> dùng chung proxy → Facebook thấy tài khoản và các Page của nó cùng 1 IP. Chia đều: số token / proxy chênh nhau tối đa 1.</p>
+  <div class="row" style="flex-wrap:wrap;gap:8px;align-items:center">
+   <div class="chips fit" id="ac-mode"><span class="chip on" data-v="even">⚖️ Chia đều lại cho token đã chọn</span><span class="chip" data-v="fill">➕ Chỉ gắn cho token chưa có proxy</span></div>
+   <label class="fit small" style="color:var(--txt)"><input type="checkbox" id="ac-okonly" checked> Chỉ dùng proxy đang sống</label>
+   <label class="fit small" style="color:var(--txt)" title="Bỏ tick: Page bạn đã tự gán proxy riêng (ở ô Chia proxy cho Page) được giữ nguyên"><input type="checkbox" id="ac-over" checked> Áp cho mọi Page của token (ghi đè proxy riêng của Page)</label>
+   <label class="fit small" style="color:var(--txt)" title="Token nạp mới được gắn proxy ít tải nhất TRƯỚC khi kết nối Facebook"><input type="checkbox" id="ac-auto" onchange="acAuto(this.checked)"> Tự gắn proxy cho token mới nạp</label></div>
+  <div class="row" style="margin-top:8px;justify-content:flex-end"><span class="small" id="ac-msg"></span><span></span>
+   <button class="btn fit" onclick="acAssign(this)">🔀 Chia proxy cho token</button><button class="btn sec fit" onclick="acAct('unassign')">Bỏ proxy</button><button class="btn red fit" onclick="acAct('delete',this)" title="Xoá token và toàn bộ Page của token">🗑 Xoá token + Page</button></div>
+  <div class="scroll" style="margin-top:10px;max-height:380px"><table><thead><tr><th style="width:30px"><input type="checkbox" onchange="document.querySelectorAll('.acchk').forEach(c=>c.checked=this.checked)"></th><th>Tài khoản / token</th><th>Số Page</th><th>Proxy</th><th>Trạng thái</th></tr></thead><tbody id="ac-tb"><tr><td colspan="5" class="mut">Chưa có token nào – nạp token ở mục Fanpage.</td></tr></tbody></table></div></div>
+ <div class="card"><div class="row"><h2 style="margin:0;white-space:nowrap" class="fit">Danh sách proxy (<span id="px-n">0</span>)</h2><span class="small mut fit" id="px-sum"></span><span></span></div>
+  <div class="row" style="margin-top:8px;justify-content:flex-end"><span></span>
+   <button class="btn sec fit" onclick="pxAct('check',[],this)">🩺 Kiểm tra tất cả</button><button class="btn sec fit" onclick="pxAct('check',pxSel(),this)">Kiểm tra mục đã chọn</button>
+   <button class="btn sec fit" onclick="pxAct('disable',pxSel())">⏸ Tắt</button><button class="btn sec fit" onclick="pxAct('enable',pxSel())">▶ Bật</button>
+   <button class="btn red fit" onclick="if(confirm('Xoá proxy đã chọn? Page đang dùng sẽ chuyển về chưa có proxy.'))pxAct('delete',pxSel())">🗑 Xoá</button><button class="btn red fit" onclick="if(confirm('Xoá mọi proxy đang lỗi?'))pxAct('delete_bad',[])">Xoá proxy lỗi</button></div>
+  <div class="scroll" style="max-height:480px;margin-top:10px"><table><thead><tr><th><input type="checkbox" onchange="document.querySelectorAll('.pxchk').forEach(c=>c.checked=this.checked)"></th><th>Proxy</th><th>Trạng thái</th><th>Tốc độ</th><th>IP ra ngoài</th><th>Số Page</th><th>Kiểm tra lúc</th></tr></thead><tbody id="px-tb"></tbody></table></div>
+  <p class="small mut" style="margin:8px 0 0">Tool tự kiểm tra proxy mỗi giờ (có proxy chết thì 10 phút/lần) và báo Telegram khi proxy chết / sống lại. Proxy SOCKS5 tự phân giải tên miền qua proxy.</p>
+ </div>
+</section>
+
+<!-- 🩺 BÁO LỖI FANPAGE -->
+<section class="pane" id="s-diag">
+ <h1>Báo lỗi Fanpage</h1><p class="sub">Khi Page không đăng được, tool chỉ ra <b>chính xác</b> nguyên nhân gốc: <b>Ứng dụng (App)</b> die, <b>token tài khoản</b> die (checkpoint, đổi mật khẩu, hết hạn…), <b>BM</b> die, hay lỗi riêng của <b>Page</b>. Chỉ đọc – không đăng hay sửa gì trên Facebook.</p>
+ <div class="card"><div class="row" style="align-items:center;flex-wrap:wrap;gap:10px">
+  <button class="btn fit" id="dg-run" onclick="dgRun(this)">🩺 Kiểm tra ngay</button>
+  <span class="small mut fit" id="dg-last"></span><span></span>
+  <label class="fit small" style="color:var(--txt)"><input type="checkbox" id="dg-auto" onchange="dgSet()"> Tự kiểm tra mỗi</label>
+  <select id="dg-every" class="fit" style="width:auto" onchange="dgSet()"><option value="1">1 giờ</option><option value="2">2 giờ</option><option value="4">4 giờ</option><option value="6">6 giờ</option><option value="12">12 giờ</option><option value="24">24 giờ</option></select>
+  <button class="btn sec fit" onclick="dgExport(this)">📥 Xuất Excel</button></div>
+  <div id="dg-prog" class="small" style="margin-top:8px;display:none"></div>
+  <p class="small mut" style="margin:8px 0 0">Có thứ gì <b>vừa die</b> → tool báo Telegram 1 tin tổng hợp. Khi đăng bài gặp lỗi token, tool tự chẩn đoán lại sau ~10 phút. Lỗi mạng/proxy lúc kiểm tra được ghi là <i>Chưa xác định</i> – không báo die nhầm.</p></div>
+ <div class="dgk" id="dg-kpi" style="margin:12px 0"></div>
+ <div class="card" id="dg-apps-c"><h2>🧩 Ứng dụng (App)</h2><div class="scroll" style="max-height:300px"><table><thead><tr><th>App</th><th>Trạng thái</th><th>Lý do</th><th>Token dùng App</th><th>Page</th></tr></thead><tbody id="dg-apps"></tbody></table></div></div>
+ <div class="card"><h2>🔑 Token tài khoản</h2><div class="scroll" style="max-height:380px"><table><thead><tr><th>Tài khoản / token</th><th>App</th><th>Trạng thái</th><th>Lý do & cách xử lý</th><th>Page (lỗi)</th></tr></thead><tbody id="dg-toks"></tbody></table></div></div>
+ <div class="card"><h2>🏢 BM (Business Manager)</h2><div class="scroll" style="max-height:300px"><table><thead><tr><th>BM</th><th>Trạng thái</th><th>Lý do</th><th>Page</th></tr></thead><tbody id="dg-bms"></tbody></table></div>
+  <p class="small mut" style="margin:6px 0 0">Page cá nhân (không thuộc BM nào) sẽ không có ở đây. Để xem được trạng thái BM, token cần quyền <code>business_management</code>.</p></div>
+ <div class="card"><div class="row" style="align-items:center"><h2 style="margin:0" class="fit">📄 Page đang lỗi (<span id="dg-pn">0</span>)</h2><span></span>
+  <div class="chips fit" id="dg-pf"><span class="chip on" data-v="">Tất cả</span><span class="chip" data-v="app">🧩 Do App</span><span class="chip" data-v="token">🔑 Do token</span><span class="chip" data-v="bm">🏢 Do BM</span><span class="chip" data-v="page">📄 Lỗi riêng Page</span><span class="chip" data-v="other">❓ Khác</span></div></div>
+  <div class="scroll" style="max-height:520px;margin-top:10px"><table><thead><tr><th>Page</th><th>Nguyên nhân gốc</th><th>Chi tiết</th><th>Token tài khoản</th><th>BM</th></tr></thead><tbody id="dg-pages"></tbody></table></div></div>
+</section>
+
+<!-- PAGES -->
+<section class="pane" id="s-pages">
+ <h1>Fanpage</h1><p class="sub">Không giới hạn số Page. Dán token tài khoản → tool tự lấy token của TẤT CẢ Page và Instagram đã liên kết.</p>
+ <div class="grid g2">
+ <div class="card"><h2>Nạp token hàng loạt</h2>
+  <div class="help"><b>Cách lấy token:</b><ol>
+   <li>Vào <b>developers.facebook.com/tools/explorer</b>, chọn App của bạn.</li>
+   <li>Bấm <i>Get User Access Token</i>, tick quyền: <code>pages_show_list, pages_manage_posts, pages_read_engagement, pages_manage_engagement, pages_manage_metadata, pages_read_user_content, read_insights, business_management, instagram_basic, instagram_content_publish, instagram_manage_comments</code>.</li>
+   <li>Copy token dán vào ô dưới (nhiều tài khoản: mỗi token 1 dòng).</li></ol>
+   Nhập App ID + App Secret ở <b>Cài đặt</b> để tool tự đổi sang token dài hạn (Page token không hết hạn).</div>
+  <label>Access token (mỗi dòng 1 token – token tài khoản hoặc token Page)</label>
+  <textarea id="tokens" placeholder="EAAG..."></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="importTokens(this)">⬇️ Nạp Page</button><button class="btn sec" onclick="refreshPages(this)">↻ Làm mới tất cả</button><button class="btn sec" onclick="checkTokens(this)">🔑 Kiểm tra token</button><span></span></div>
+  <div id="imp-msg" class="small" style="margin-top:8px;white-space:pre-wrap"></div>
+ </div>
+ <div class="card"><h2>Nhóm & trạng thái</h2>
+  <p class="mut small">Tick chọn Page ở bảng dưới rồi bấm thao tác. Page bị tắt sẽ không hiện khi đăng bài, không được quét bình luận và không có trong báo cáo.</p>
+  <div class="row"><input id="grpname" list="grplist" placeholder="Tên nhóm (VD: Điện thoại, Thời trang) – gõ hoặc chọn nhóm có sẵn"><datalist id="grplist"></datalist><button class="btn sec fit" onclick="pageAct('grp')">Gán nhóm</button><button class="btn sec fit" onclick="pageAct('ungrp')" title="Đưa Page đã chọn về 'Chưa gán nhóm'">Bỏ nhóm</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn sec" onclick="pageAct('on')">✅ Bật</button><button class="btn sec" onclick="pageAct('off')">⏸ Tắt</button><button class="btn red" onclick="pageAct('del')">🗑 Xoá khỏi tool</button><span></span></div>
+  <div class="small" style="margin-top:10px" id="psel-n">Chưa chọn Page nào</div>
+ </div></div>
+ <div class="card"><div class="row" style="align-items:center"><h2 style="margin:0;white-space:nowrap" class="fit">Danh sách Page (<span id="pcount">0</span>)</h2>
+   <select id="psort" class="fit" style="width:auto" onchange="renderPages()" title="Sắp xếp danh sách"><option value="grp">📁 Theo nhóm (chưa gán ở cuối)</option><option value="ungrp">❔ Chưa gán nhóm lên đầu</option><option value="name">🔤 Tên Page A→Z</option><option value="follow">👥 Follow nhiều nhất</option></select>
+   <input id="psearch" placeholder="🔍 Tìm page / nhóm…" oninput="renderPages()"></div>
+  <div class="row" style="margin-top:10px;align-items:center;gap:8px"><span class="small mut fit">Chọn nhanh:</span><div class="chips" id="pquick" style="flex:1"></div></div>
+  <label class="small fit" style="color:var(--txt);margin-top:6px;display:inline-block"><input type="checkbox" id="ponly" onchange="renderPages()"> Chỉ hiện các nhóm đang chọn nhanh</label>
+ <table style="margin-top:10px"><thead><tr><th><input type="checkbox" id="pall" title="Chọn / bỏ chọn tất cả Page đang hiện" onchange="pSelVisible(this.checked)"></th><th>Page</th><th>Nhóm</th><th>Follow</th><th>Instagram</th><th>Proxy</th><th>Token</th><th>Trạng thái</th></tr></thead><tbody id="ptb"></tbody></table></div>
+</section>
+
+<!-- COMPOSE -->
+<section class="pane" id="s-compose">
+ <h1>Đăng bài</h1><p class="sub">Đăng chữ, ảnh, album, video, Reels, Story lên nhiều Page Facebook & Instagram cùng lúc – ngay hoặc hẹn lịch.</p>
+ <div class="grid g2">
+ <div>
+  <div class="card"><h2>1. Nội dung</h2>
+   <label>Loại bài</label>
+   <div class="chips" id="kind">
+    <span class="chip on" data-v="text">📝 Bài viết</span><span class="chip" data-v="photo">🖼 Ảnh</span><span class="chip" data-v="album">🗂 Album</span>
+    <span class="chip" data-v="video">🎬 Video</span><span class="chip" data-v="reel">🎞 Reels</span><span class="chip" data-v="story">⭕ Story</span></div>
+   <label>Nền tảng</label>
+   <div class="chips" id="plat"><span class="chip on" data-v="fb">Facebook</span><span class="chip" data-v="ig">Instagram</span></div>
+   <label>Nội dung / caption <span class="mut">– hỗ trợ spin {Chào|Xin chào|Hi} để mỗi Page một bản khác nhau</span></label>
+   <textarea id="ctext" style="min-height:170px"></textarea>
+   <label class="fit" style="color:var(--txt);margin-top:6px"><input type="checkbox" id="csfx" checked> Tự thêm hậu tố ngẫu nhiên cuối mỗi dòng (mỗi Page 1 bản khác nhau, chống trùng) · <a style="cursor:pointer" onclick="sfxDemo('ctext',null,null,'csfxdemo',this)">xem thử</a></label>
+   <div id="csfxdemo"></div>
+   <div class="row" style="margin-top:8px"><input id="ai-topic" placeholder="Chủ đề cho AI viết (VD: iPhone 13 Pro Max cũ giá rẻ bảo hành 6 tháng)">
+    <select id="ai-style" class="fit" style="width:150px"><option value="ban_hang">Bán hàng</option><option value="chia_se">Chia sẻ</option><option value="hai_huoc">Hài hước</option><option value="chuyen_gia">Chuyên gia</option></select>
+    <button class="btn ai" onclick="aiWrite(this)">✨ AI viết</button></div>
+   <div id="linkbox"><label>Link đính kèm (tuỳ chọn, chỉ bài viết FB)</label><input id="clink" placeholder="https://..."></div>
+   <label>Ảnh / video</label>
+   <div class="row"><input type="file" id="cfiles" multiple accept="image/*,video/*" onchange="uploadFiles(this)">
+    <button class="btn ai fit" onclick="aiImage(this)">🎨 AI tạo ảnh từ nội dung</button></div>
+   <div class="thumbs" id="thumbs"></div>
+   <div id="vcheck"></div>
+   <label>Bình luận đầu tiên tự động (mỗi dòng 1 bình luận, tool tự bình luận dưới tên Page ngay sau khi đăng)</label>
+   <textarea id="cfirst" style="min-height:60px" placeholder="Inbox shop để nhận giá tốt nhất nhé ❤️"></textarea>
+  </div>
+ </div>
+ <div>
+  <div class="card"><h2>2. Chọn Page</h2><div id="pk-compose"></div></div>
+  <div class="card"><h2>3. Thời gian</h2>
+   <div class="chips" id="when"><span class="chip on" data-v="now">Đăng ngay</span><span class="chip" data-v="at">Hẹn giờ</span></div>
+   <div class="row"><div><label>Bắt đầu lúc</label><input type="datetime-local" id="cat"></div>
+    <div><label>Cách nhau giữa các Page (giây)</label><input type="number" id="cgap" min="0"></div></div>
+   <div id="vgapbox" style="display:none">
+    <label>Nhiều video – cách chia</label>
+    <div class="chips" id="vmode"><span class="chip on" data-v="split">✂️ Chia: mỗi video đăng 1 lần</span><span class="chip" data-v="rotate">🔄 Xoay vòng: Page nào cũng đăng đủ mọi video</span></div>
+    <p class="mut small" id="vmodehint"></p>
+    <label>Mỗi đợt cách nhau (phút)</label><input type="number" id="cvgap" min="1" value="60" oninput="vgapUI()">
+    <p class="small" style="margin:6px 0 0">💡 Từ vài chục video trở lên, dùng <a style="cursor:pointer" onclick="document.querySelector('nav a[data-t=bulkv]').click()">📦 Chia video hàng loạt</a>: đọc thẳng cả thư mục, khung giờ, giới hạn/ngày, tự giữ khoảng cách.</p></div>
+   <p class="mut small">VD 50 Page, cách 60 giây → bài trải đều trong 50 phút, tránh bị Facebook đánh dấu spam. Muốn rải 1 bài/giờ thì đặt 3600.</p>
+   <button class="btn" style="width:100%;justify-content:center;padding:11px" onclick="submitPost(this)">🚀 Đưa vào hàng đăng</button>
+  </div>
+ </div></div>
+</section>
+
+<!-- QUEUE -->
+<section class="pane" id="s-queue">
+ <h1>Lịch đăng</h1><p class="sub">Tất cả bài đang chờ, đã đăng và bị lỗi. Tool phải đang mở thì bài hẹn giờ mới được đăng.</p>
+ <div class="card">
+  <div class="row"><div class="chips fit" id="qf"><span class="chip on" data-v="">Tất cả</span><span class="chip" data-v="scheduled">Chờ đăng</span><span class="chip" data-v="done">Đã đăng</span><span class="chip" data-v="checking">Chờ FB xác nhận</span><span class="chip" data-v="unknown">Chưa xác định</span><span class="chip" data-v="paused">Tạm dừng</span><span class="chip" data-v="failed">Lỗi</span></div><span class="tag fit" id="qbulk" style="display:none;cursor:pointer" onclick="qBulk='';loadQueue()"></span>
+   <span></span><button class="btn sec" onclick="qAct('now')">⚡ Đăng ngay</button><button class="btn sec" onclick="qAct('retry')">↻ Đăng lại</button><button class="btn sec" onclick="qAct('cancel')">⏸ Huỷ</button><button class="btn red" onclick="qAct('delete')">🗑 Xoá</button><button class="btn sec" onclick="qAct('clear_done')">Dọn bài đã đăng</button></div>
+  <table style="margin-top:10px"><thead><tr><th><input type="checkbox" onchange="document.querySelectorAll('.qchk').forEach(c=>c.checked=this.checked)"></th><th>Thời gian</th><th>Page</th><th>Loại</th><th>Nội dung</th><th>Trạng thái</th></tr></thead><tbody id="qtb"></tbody></table>
+ </div>
+</section>
+
+<!-- REELS -->
+<section class="pane" id="s-reels">
+ <h1>Theo dõi đăng Reels</h1><p class="sub">Mỗi Reels Facebook được theo dõi từ lúc tải lên tới khi Facebook <b>xác nhận đã xuất bản</b>. Tool chỉ báo thành công khi có xác nhận thật từ Facebook, và <b>không bao giờ tự đăng lại</b> video đã gửi yêu cầu xuất bản.</p>
+ <div class="grid g4" style="margin-bottom:16px">
+  <div class="kpi"><div class="n" id="rk-act">0</div><div class="l">Đang tải lên / xử lý</div></div>
+  <div class="kpi"><div class="n" id="rk-unk" style="color:var(--warn)">0</div><div class="l">Chưa xác định (cần kiểm tra)</div></div>
+  <div class="kpi"><div class="n okc" id="rk-pub">0</div><div class="l">Đã xuất bản</div></div>
+  <div class="kpi"><div class="n err" id="rk-fail">0</div><div class="l">Thất bại</div></div>
+ </div>
+ <div class="card">
+  <div class="row"><div class="chips fit" id="rf"><span class="chip on" data-v="">Tất cả</span><span class="chip" data-v="active">Đang chạy</span><span class="chip" data-v="UNKNOWN">Chưa xác định</span><span class="chip" data-v="PUBLISHED">Đã xuất bản</span><span class="chip" data-v="FAILED">Thất bại</span></div><span></span><span class="mut small fit" id="r-upd"></span></div>
+  <p class="mut small" style="margin:8px 0 0">Các bước: <b>Tải lên</b> → <b>Facebook nhận video</b> → <b>Gửi yêu cầu xuất bản</b> → <b>Facebook xử lý</b> → <b>Đã xuất bản</b>. Đang chạy thì trang tự cập nhật mỗi 2 giây.</p>
+  <table style="margin-top:10px"><thead><tr><th>Video</th><th>Page</th><th style="width:30%">Tiến trình</th><th>Trạng thái</th><th></th></tr></thead><tbody id="rtbody"></tbody></table>
+ </div>
+</section>
+
+<div id="licov" class="licov" style="display:none"><div class="licbox">
+ <img src="/static/logo-pro-full.svg" alt="SuperPage Pro" style="width:300px;display:block;margin:0 auto 10px">
+ <h2 style="justify-content:center;text-align:center;display:block;margin:6px 0 2px" id="lic-title">Kích hoạt bản quyền</h2>
+ <p class="small mut" style="text-align:center;margin:0 0 10px" id="lic-sub">Mỗi key dùng cho đúng 1 máy tính.</p>
+ <div id="lic-msg" class="licmsg" style="display:none"></div>
+ <div class="licstep"><span class="num">1</span>Mã máy của bạn</div>
+ <div class="row"><code id="lic-mid" class="licmid">…</code><button class="btn sec fit" onclick="licCopy(this)">📋 Copy mã máy</button></div>
+ <div class="licstep"><span class="num">2</span>Mua key</div>
+ <button class="btn" style="width:100%;justify-content:center;padding:11px" onclick="licBot(this)">🛒 Mua key qua Telegram @mmoappstore_bot</button>
+ <p class="small mut" style="margin:6px 0 0">Trong bot: chọn <b>SuperPage</b> → chọn gói (1 tháng · 3 tháng · 1 năm · vĩnh viễn) → gửi <b>Mã máy</b> ở trên → chuyển khoản đúng số tiền và nội dung → bot tự gửi key trong 1–2 phút.</p>
+ <div class="licstep"><span class="num">3</span>Dán key vào đây</div>
+ <textarea id="lic-key" style="min-height:70px;font:12px Consolas,monospace" placeholder="SPAG.xxxxxxxx.yyyyyyyy"></textarea>
+ <div class="row" style="margin-top:10px"><button class="btn" style="justify-content:center;padding:11px;flex:1" onclick="licActivate(this)">🔓 Kích hoạt</button><button class="btn sec fit" id="lic-close" style="display:none" onclick="hideLicense()">Đóng</button></div>
+ <p class="small mut" style="margin:10px 0 0;text-align:center" id="lic-cur"></p>
+</div></div>
+<div id="rcmodal" class="modal" style="display:none" onclick="if(event.target===this)rcClose()"><div>
+ <div class="row" style="align-items:center"><h2 style="margin:0" id="rc-title">📝 Sửa caption hàng loạt</h2><button class="btn sec fit" onclick="rcClose()">✕</button></div>
+ <p class="small mut" style="margin:6px 0 10px">Sửa caption cho <b>cả chiến dịch</b>: bài đã đăng được sửa thẳng trên Facebook (giữ nguyên lượt xem, tương tác), bài chưa đăng được sửa trong lịch. Instagram không cho sửa caption qua API nên được bỏ qua.</p>
+ <label>Kiểu sửa</label>
+ <div class="chips" id="rc-mode"><span class="chip on" data-v="replace">✍️ Thay toàn bộ caption</span><span class="chip" data-v="find">🔁 Tìm &amp; thay (VD đổi link)</span><span class="chip" data-v="append">➕ Thêm dòng cuối</span></div>
+ <div id="rc-b-replace"><label>Caption mới – biến: {page} tên Page · {ten_video} · {stt} · spin {a|b}</label><textarea id="rc-cap" style="min-height:110px"></textarea>
+  <div class="sfx" style="margin-top:8px"><label class="fit" style="color:var(--txt);margin:0"><input type="checkbox" id="rc-sfx" checked> <b>Tự thêm hậu tố cuối mỗi dòng</b> – mỗi bài 1 bản khác nhau</label>
+   <div class="row" style="margin-top:6px"><div><label>Bộ hậu tố</label><input id="rc-pool"></div><div class="fit" style="width:120px"><label>Tối đa / dòng</label><select id="rc-sfxmax"><option value="1">1 ký tự</option><option value="2" selected>1–2 ký tự</option><option value="3">1–3 ký tự</option></select></div></div></div></div>
+ <div id="rc-b-find" style="display:none"><div class="row"><div><label>Tìm đoạn (phân biệt hoa/thường)</label><textarea id="rc-find" style="min-height:70px" placeholder="VD: https://s.shopee.vn/link-cu"></textarea></div>
+  <div><label>Thay bằng (để trống = xoá đoạn đó)</label><textarea id="rc-repl" style="min-height:70px" placeholder="VD: https://s.shopee.vn/link-moi"></textarea></div></div>
+  <div class="small mut">Bài đã đăng: tool đọc caption thật trên Facebook rồi mới thay, giữ nguyên phần còn lại (kể cả hậu tố). Bài không chứa đoạn này → bỏ qua.</div></div>
+ <div id="rc-b-append" style="display:none"><label>Dòng thêm vào cuối caption (biến {page} {ten_video} {stt})</label><textarea id="rc-app" style="min-height:70px" placeholder="VD: 🛒 Mua tại: https://s.shopee.vn/..."></textarea>
+  <div class="small mut">Bài đã có sẵn dòng này → bỏ qua (chạy lại nhiều lần không bị lặp).</div></div>
+ <div class="row" style="margin-top:10px"><label class="fit" style="color:var(--txt)"><input type="checkbox" id="rc-done" checked> Bài <b>đã đăng</b> (sửa trên Facebook)</label>
+  <label class="fit" style="color:var(--txt)"><input type="checkbox" id="rc-pend" checked> Bài <b>chưa đăng</b> (sửa trong lịch)</label><span></span>
+  <button class="btn sec fit" onclick="rcPreview(this)">👁 Xem trước</button><button class="btn fit" id="rc-go" onclick="rcStart(this)" disabled>🚀 Bắt đầu sửa</button></div>
+ <div id="rc-prev" style="margin-top:10px"></div>
+ <h3 style="margin:16px 0 6px">Lịch sử sửa caption của chiến dịch</h3><div id="rc-jobs"><p class="mut small">Chưa có.</p></div>
+</div></div>
+<div id="bvrn" class="modal" style="display:none" onclick="if(event.target===this)this.style.display='none'"><div style="width:min(520px,94vw)">
+ <h2 style="margin-top:0">✏️ Đổi tên chiến dịch</h2><input type="hidden" id="rn-id">
+ <label>Tên chiến dịch</label><input id="rn-name" maxlength="120"><label>Ghi chú</label><input id="rn-note" maxlength="500">
+ <div class="row" style="margin-top:12px"><span></span><button class="btn sec fit" onclick="$('bvrn').style.display='none'">Huỷ</button><button class="btn fit" onclick="bvRename(this)">💾 Lưu</button></div>
+</div></div>
+<div id="rmodal" class="modal" style="display:none" onclick="if(event.target===this)this.style.display='none'"><div id="rmodal-c"></div></div>
+
+<!-- AI AUTO -->
+<section class="pane" id="s-aiauto">
+ <h1>AI tự động đăng theo chủ đề</h1><p class="sub">Đến giờ đã đặt, AI tự viết bài (mỗi Page một bài khác nhau), tạo ảnh minh hoạ rồi đăng.</p>
+ <div class="grid g2">
+ <div class="card"><h2 id="cp-title">Tạo chiến dịch</h2><input type="hidden" id="cp-id">
+  <label>Tên chiến dịch</label><input id="cp-name" placeholder="VD: Mẹo dùng điện thoại mỗi ngày">
+  <label>Chủ đề / định hướng nội dung cho AI</label><textarea id="cp-topic" placeholder="VD: mẹo sử dụng iPhone, cách kiểm tra máy cũ, khuyến mãi tại cửa hàng điện thoại cũ Tiến Đạt…"></textarea>
+  <div class="row"><div><label>Phong cách</label><select id="cp-style"><option value="ban_hang">Bán hàng</option><option value="chia_se">Chia sẻ</option><option value="hai_huoc">Hài hước</option><option value="chuyen_gia">Chuyên gia</option></select></div>
+   <div><label>Nền tảng</label><select id="cp-plat"><option value="fb">Facebook</option><option value="ig">Instagram</option><option value="both">Cả hai</option></select></div></div>
+  <label>Giờ đăng mỗi ngày (cách nhau dấu phẩy)</label><input id="cp-times" value="08:00,12:00,20:00">
+  <div class="row" style="margin-top:10px"><label class="fit"><input type="checkbox" id="cp-img" checked> AI tạo ảnh kèm bài</label><label class="fit"><input type="checkbox" id="cp-active" checked> Đang chạy</label><span></span></div>
+  <label>Page áp dụng</label><div id="pk-cp"></div>
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="saveCampaign()">💾 Lưu chiến dịch</button><button class="btn sec" onclick="resetCampaign()">Tạo mới</button><span></span></div>
+ </div>
+ <div class="card"><h2>Chiến dịch</h2><div id="cp-list"></div></div>
+ </div>
+</section>
+
+<!-- COMMENTS -->
+<section class="pane" id="s-comments">
+ <h1>Bình luận</h1><p class="sub">Gộp bình luận mọi Page về một chỗ, tự trả lời theo từ khoá, tự ẩn bình luận xấu, rải bình luận vào bài (kể cả bài cũ).</p>
+ <div class="grid g2">
+ <div>
+  <div class="card"><div class="row"><h2 style="margin:0">Hộp bình luận chung</h2><select id="ib-n" class="fit" style="width:150px"><option value="3">3 bài gần nhất</option><option value="5" selected>5 bài gần nhất</option><option value="10">10 bài</option><option value="25">25 bài</option></select><button class="btn" onclick="loadInbox(this)">↻ Tải</button></div>
+   <input id="ib-q" placeholder="🔍 Lọc theo chữ / tên / page…" oninput="renderInbox()" style="margin-top:10px">
+   <div id="inbox" style="max-height:62vh;overflow:auto;margin-top:6px"><p class="mut">Bấm "Tải" để gom bình luận.</p></div></div>
+ </div>
+ <div>
+  <div class="card"><h2>Tự động trả lời / ẩn theo từ khoá</h2>
+   <div class="row"><label class="fit"><input type="checkbox" id="c-auto" onchange="saveSet({comment_auto:this.checked?'1':'0'})"> <b>Bật tự động</b></label>
+    <span class="mut small">Quét mỗi <input id="c-poll" style="width:60px;display:inline" onchange="saveSet({comment_poll_min:this.value})"> phút, <input id="c-scan" style="width:60px;display:inline" onchange="saveSet({comment_posts_scan:this.value})"> bài/Page</span>
+    <button class="btn sec" onclick="post('/api/comments/scan').then(()=>toast('Đang quét… xem Nhật ký'))">Quét ngay</button></div>
+   <p class="mut small">Chỉ xử lý bình luận mới đến sau khi bật. Từ khoá <code>*</code> = mọi bình luận. Nhiều câu trả lời ngăn bằng <code>||</code> (chọn ngẫu nhiên), <code>{name}</code> = tên khách.</p>
+   <input type="hidden" id="r-id">
+   <div class="row"><div><label>Từ khoá (cách nhau dấu phẩy)</label><input id="r-kw" placeholder="giá, bao nhiêu, ib, inbox"></div>
+    <div><label>Áp dụng cho</label><select id="r-page"></select></div></div>
+   <label>Câu trả lời (để trống nếu chỉ ẩn)</label><textarea id="r-reply" style="min-height:60px" placeholder="Chào {name}, shop đã inbox giá cho bạn rồi nhé ❤️||Dạ {name} check tin nhắn giúp shop nha"></textarea>
+   <div class="row" style="margin-top:8px"><label class="fit"><input type="checkbox" id="r-hide"> Ẩn bình luận này (VD: từ khoá chửi bậy, SĐT, link lạ)</label><span></span><button class="btn" onclick="saveRule()">💾 Lưu luật</button></div>
+   <table style="margin-top:10px"><thead><tr><th>Từ khoá</th><th>Page</th><th>Hành động</th><th>Lần</th><th></th></tr></thead><tbody id="rtb"></tbody></table>
+  </div>
+  <div class="card"><h2>Rải bình luận vào bài của Page</h2>
+   <p class="mut small">Page tự bình luận (dưới tên Page) vào các bài gần nhất của chính nó – kể cả bài cũ – để kéo tương tác, ghim thông tin liên hệ/khuyến mãi.</p>
+   <label>Bình luận (mỗi dòng 1 câu, chọn ngẫu nhiên, hỗ trợ spin)</label><textarea id="sd-c" placeholder="📞 Liên hệ 09xx để được tư vấn&#10;{Inbox|Nhắn tin} cho shop để nhận ưu đãi hôm nay nhé"></textarea>
+   <div class="row"><input id="sd-ctx" placeholder="Chủ đề để AI gợi ý bình luận"><button class="btn ai" onclick="aiComments(this)">✨ AI gợi ý</button></div>
+   <div class="row"><div><label>Số bài gần nhất / Page</label><input id="sd-n" type="number" value="5"></div><div><label>Bình luận / bài</label><input id="sd-per" type="number" value="1"></div><div><label>Nghỉ giữa 2 lần (giây)</label><input id="sd-d" type="number" value="10"></div></div>
+   <label class="fit" style="margin-top:8px"><input type="checkbox" id="sd-ig"> Cả bài Instagram</label>
+   <label>Page</label><div id="pk-seed"></div>
+   <button class="btn" style="margin-top:10px" onclick="seed(this)">💬 Bắt đầu rải</button>
+  </div>
+ </div></div>
+</section>
+
+<!-- HỒ SƠ PAGE (Pro) -->
+<section class="pane" id="s-bulk">
+ <h1>Hồ sơ Page hàng loạt</h1>
+ <p class="sub">Đổi <b>ảnh đại diện · ảnh bìa · tiểu sử · mô tả</b> cho nhiều Page. Ảnh được cắt đúng chuẩn Facebook (đại diện 720×720, bìa 1640×624), đổi ở chế độ ẩn – <b>không tạo bài đăng, không báo người theo dõi</b>. Sau mỗi thay đổi tool <b>đọc lại Page để xác minh</b>.</p>
+ <div class="grid g2">
+  <div>
+   <div class="card"><h2><span class="num">1</span>Chọn Page</h2><div id="pk-bulk"></div></div>
+   <div class="card"><h2><span class="num">2</span>Nội dung cập nhật</h2>
+    <div class="field-card" id="pf-avatar"><div class="hd"><label class="switch"><input type="checkbox" data-f="avatar"><span></span></label><div><b>Ảnh đại diện</b><div class="mut">Vuông, hiển thị tròn · tool xuất 720×720</div></div></div>
+     <div class="bd"></div></div>
+    <div class="field-card" id="pf-cover"><div class="hd"><label class="switch"><input type="checkbox" data-f="cover"><span></span></label><div><b>Ảnh bìa</b><div class="mut">Tool xuất 1640×624 · chủ thể nên ở giữa</div></div></div>
+     <div class="bd"></div></div>
+    <div class="field-card" id="pf-about"><div class="hd"><label class="switch"><input type="checkbox" data-f="about"><span></span></label><div><b>Tiểu sử (Giới thiệu)</b><div class="mut">Dòng ngắn dưới tên Page · tối đa 101 ký tự</div></div></div>
+     <div class="bd"></div></div>
+    <div class="field-card" id="pf-description"><div class="hd"><label class="switch"><input type="checkbox" data-f="description"><span></span></label><div><b>Mô tả chi tiết</b><div class="mut">Phần Thông tin của Page · tối đa 255 ký tự</div></div></div>
+     <div class="bd"></div></div>
+   </div>
+  </div>
+  <div>
+   <div class="card"><h2><span class="num">3</span>Xem trước & chạy</h2>
+    <div class="row"><div><label>Nghỉ giữa 2 Page (giây) – từ</label><input id="pf-dmin" type="number" min="3" value="8"></div><div><label>đến</label><input id="pf-dmax" type="number" min="3" value="20"></div></div>
+    <label class="fit" style="color:var(--txt);margin-top:10px"><input type="checkbox" id="pf-force"> Bỏ qua giới hạn "đổi ảnh tối đa 1 lần / 24 giờ" (không khuyến khích)</label>
+    <div class="row" style="margin-top:12px"><button class="btn sec fit" onclick="pfPlan(this,false)">👁 Xem trước</button><button class="btn ai fit" onclick="pfPlan(this,true)" title="AI viết thử chữ cho từng Page (tốn lượt AI)">✨ Xem trước chữ AI</button><span></span><button class="btn lg fit" onclick="pfStart(this)">🚀 Bắt đầu cập nhật</button></div>
+    <ul class="warnlist" id="pf-warn"></ul>
+    <div class="preview-grid" id="pf-preview" style="margin-top:10px"></div></div>
+   <div class="card"><div class="row"><h2 style="margin:0" class="fit">Tiến trình & lịch sử</h2><span></span><button class="btn sec sm fit" onclick="pfJobs()">↻</button></div><div id="pf-jobs" style="margin-top:10px"></div></div>
+  </div>
+ </div>
+</section>
+<div id="pf-modal" class="modal" style="display:none" onclick="if(event.target===this)this.style.display='none'"><div><div id="pf-modal-c"></div></div></div>
+
+<!-- TELEGRAM -->
+<section class="pane" id="s-tele">
+ <h1>Bot Telegram</h1><p class="sub">Ra lệnh cho SuperPage từ điện thoại và nhận báo cáo tương tác tự động.</p>
+ <div class="grid g2">
+ <div class="card"><h2>Kết nối</h2>
+  <div class="help"><ol><li>Mở Telegram, chat với <b>@BotFather</b> → gõ <code>/newbot</code> → đặt tên → nhận <b>token</b>.</li>
+   <li>Dán token vào ô dưới, bấm Lưu.</li><li>Nhắn <code>/id</code> cho bot của bạn → bot trả về Chat ID → dán vào ô "Chat ID được phép".</li></ol></div>
+  <label>Bot token</label><input id="tg-token" data-secret data-sk="tg_token" type="password" autocomplete="off">
+  <label>ID người được phép điều khiển (nhiều ID cách nhau dấu phẩy – nhắn /id cho bot để lấy)</label><input id="tg-chat">
+  <div class="row"><div><label>Gửi báo cáo hằng ngày lúc</label><input id="tg-time" placeholder="21:30"></div>
+   <div><label>Báo khi đăng lỗi</label><select id="tg-notify"><option value="1">Có</option><option value="0">Không</option></select></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="saveTg()">💾 Lưu</button><button class="btn sec" onclick="saveTg().then(()=>post('/api/telegram/test')).then(()=>toast('Đã gửi tin thử'))">Gửi tin thử</button><button class="btn sec" onclick="post('/api/telegram/report').then(()=>toast('Đang gửi báo cáo…'))">Gửi báo cáo ngay</button><span></span></div>
+ </div>
+ <div class="card"><h2>Lệnh điều khiển</h2><pre class="small" style="white-space:pre-wrap;color:#e9dccf">/baocao – báo cáo tương tác 24h tất cả Page
+/baocao7 – báo cáo 7 ngày
+/pages – danh sách Page
+/lich – bài đang chờ đăng
+/dang &lt;nội dung&gt; – đăng lên tất cả Page (gõ /xacnhan để chắc chắn)
+/ai &lt;chủ đề&gt; – AI viết bài (xem trước)
+/aidang &lt;chủ đề&gt; – AI viết + tạo ảnh + đăng tất cả Page (cần /xacnhan)
+/token – kiểm tra hạn token
+/binhluan – quét & trả lời bình luận ngay
+/batauto, /tatauto – bật/tắt tự trả lời bình luận
+/id – xem Chat ID</pre></div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="pane" id="s-settings">
+ <h1>Cài đặt</h1><p class="sub">Mọi dữ liệu, token và khoá API chỉ lưu trên máy bạn (thư mục data).</p>
+ <div class="grid g2">
+ <div class="card"><h2>Facebook App</h2>
+  <label>App ID</label><input data-k="app_id"><label>App Secret</label><input data-k="app_secret" type="password" data-secret autocomplete="off">
+  <label>Phiên bản Graph API</label>
+  <div class="row"><span class="tag fit" id="gv-cur" style="font-size:13px">…</span><span class="mut small" id="gv-curnote"></span></div>
+  <div class="row" style="margin-top:6px"><select id="gv-sel" onchange="gvShow()"></select>
+   <button class="btn sec fit" onclick="gvTest(this)">🧪 Kiểm tra</button><button class="btn fit" id="gv-sw" onclick="gvSwitch(this)" disabled>Chuyển sang</button></div>
+  <div class="small mut" id="gv-note" style="margin-top:4px"></div>
+  <div class="gvr" id="gv-res" style="margin-top:6px"></div>
+  <div class="row" style="margin-top:6px" id="gv-rb"></div>
+  <label>Mặc định cách nhau giữa các Page khi đăng (giây)</label><input data-k="delay_between_pages" type="number">
+  <label>Số video tải lên song song (1–8, mặc định 3 – mạng yếu đặt 1–2; mở lại SuperPage để áp dụng)</label><input data-k="parallel_uploads" type="number" min="1" max="8">
+  <div class="row"><div><label>Đo lường: tự cập nhật số liệu</label><select data-k="stats_auto"><option value="1">Bật</option><option value="0">Tắt</option></select></div>
+   <div><label>Mỗi bao nhiêu phút (tối thiểu 5, khuyên 15–30)</label><input data-k="stats_poll_min" type="number" min="5"></div></div>
+ </div>
+ <div class="card"><h2>AI</h2>
+  <label>Nhà cung cấp</label><select data-k="ai_provider"><option value="gemini">Google Gemini (có gói miễn phí)</option><option value="openai">OpenAI / API tương thích</option></select>
+  <label>Gemini API key – lấy tại aistudio.google.com/apikey</label><input data-k="gemini_key" type="password" data-secret autocomplete="off">
+  <div class="row"><div><label>Model viết bài</label><input data-k="gemini_model"></div><div><label>Model tạo ảnh</label><input data-k="gemini_image_model"></div></div>
+  <label>OpenAI API key</label><input data-k="openai_key" type="password" data-secret autocomplete="off">
+  <div class="row"><div><label>Base URL</label><input data-k="openai_base"></div><div><label>Model viết</label><input data-k="openai_model"></div><div><label>Model ảnh</label><input data-k="openai_image_model"></div></div>
+ </div></div>
+ <button class="btn" onclick="saveSettings()">💾 Lưu cài đặt</button> <button class="btn sec" onclick="post('/api/open',{})">📂 Mở thư mục dữ liệu</button>
+</section>
+
+<!-- LOGS -->
+<section class="pane" id="s-logs"><h1>Nhật ký</h1><p class="sub">Mọi hoạt động của tool theo thời gian thực.</p>
+ <div class="row" style="margin-bottom:10px"><div class="chips fit" id="logf"><span class="chip on" data-v="all" onclick="logFilter(false)">Tất cả</span><span class="chip" data-v="err" onclick="logFilter(true)">❌ Chỉ lỗi</span></div><span></span>
+  <button class="btn fit" onclick="exportErrors(this)">🧯 Xuất file báo lỗi (gửi Claude)</button><button class="btn sec fit" onclick="post('/api/open',{})">📂 Thư mục dữ liệu</button></div>
+ <div id="log"></div></section>
+{% include "pro_sections.html" %}
+</main>
+</div>
+
+<script src="/static/pro.js?v={{version}}"></script>
+<script>
+const TDT="{{ session_token }}";const H={'X-TDUP-Token':TDT};
+const $=id=>document.getElementById(id);
+let ST={settings:{},pages:[],rules:[],campaigns:[],counts:{}},FILES=[],BKFILES=[],INBOX=[],logN=0,qFilter='';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function post(u,d){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json',...H},body:JSON.stringify(d||{})});const j=await r.json();if(j.need_license){showLicense(j.error);throw j.error}if(j.error){toast(j.error,1);throw j.error}return j}
+async function get(u){const j=await (await fetch(u,{headers:H})).json();if(j.need_license){showLicense(j.error);throw j.error}if(j.error){toast(j.error,1);throw j.error}return j}
+function toast(m,e){const t=document.createElement('div');t.className='toast'+(e?' e':'');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),e?7000:3500)}
+async function busy(b,fn){if(b){b.disabled=true;var o=b.innerHTML;b.innerHTML='⏳ '+o}try{return await fn()}finally{if(b){b.disabled=false;b.innerHTML=o}}}
+function chips(id,multi,cb){const el=$(id);el.onclick=e=>{const c=e.target.closest('.chip');if(!c)return;if(multi){c.classList.toggle('on');if(!el.querySelector('.on'))c.classList.add('on')}else{el.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on')}cb&&cb()}}
+const chipVal=id=>[...$(id).querySelectorAll('.chip.on')].map(c=>c.dataset.v);
+document.querySelectorAll('nav a[data-t]').forEach(a=>a.onclick=()=>{document.querySelector('main').scrollTop=0;document.querySelectorAll('nav a').forEach(x=>x.classList.remove('on'));a.classList.add('on');document.querySelectorAll(".pane").forEach(s=>s.classList.remove('on'));$('s-'+a.dataset.t).classList.add('on');if(a.dataset.t==='queue')loadQueue();if(a.dataset.t==='reels')loadReels();if(a.dataset.t==='bulkv'){bvLoad();bvHint()}if(a.dataset.t==='stats'){stScopes();stLoad()}if(a.dataset.t==='proxy'){pxLoad();acLoad()}if(a.dataset.t==='diag')dgLoad();if(a.dataset.t==='excel')xlHint();});
+
+/* ---------- page picker ---------- */
+function picker(id,sel){const el=$(id);const pages=ST.pages.filter(p=>p.enabled);const groups=[...new Set(pages.map(p=>p.grp).filter(Boolean))];
+ const prev=new Set(sel||picked(id));
+ el.innerHTML=`<div class="row" style="margin-bottom:6px"><input placeholder="🔍 Tìm…" oninput="filterPk('${id}',this.value)"><select class="fit" style="width:160px" onchange="grpPk('${id}',this.value)"><option value="">Chọn theo nhóm…</option><option value="*">Tất cả</option>${groups.map(g=>`<option>${esc(g)}</option>`).join('')}<option value="-">Bỏ chọn hết</option></select><span class="fit mut small" id="${id}-n"></span></div>
+ <div class="picker">${pages.map(p=>`<label class="it" data-n="${esc((p.name+' '+(p.grp||'')).toLowerCase())}"><input type="checkbox" value="${p.id}" ${prev.has(p.id)?'checked':''} onchange="cntPk('${id}')"><img src="${esc(p.picture||'')}" onerror="this.style.visibility='hidden'"><span style="flex:1">${esc(p.name)}</span>${p.ig_id?'<span class="tag ig">IG</span>':''}${p.grp?`<span class="tag">${esc(p.grp)}</span>`:''}</label>`).join('')||'<p class="mut" style="padding:10px">Chưa có Page – vào mục Fanpage để nạp.</p>'}</div>`;cntPk(id)}
+const picked=id=>[...$(id).querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value);
+function cntPk(id){$(id+'-n')&&($(id+'-n').textContent=picked(id).length+' đã chọn');if(id==='pk-compose'&&typeof vgapUI==='function'&&$('vmode'))vgapUI();if(id==='pk-bulkv'&&typeof bvStale==='function')bvStale();if(id==='pk-excel'&&typeof xlStale==='function'&&$('xl-create'))xlStale()}
+function filterPk(id,q){q=q.toLowerCase();$(id).querySelectorAll('.it').forEach(i=>i.style.display=i.dataset.n.includes(q)?'':'none')}
+function grpPk(id,g){$(id).querySelectorAll('.it').forEach(i=>{const p=ST.pages.find(x=>x.id===i.querySelector('input').value);i.querySelector('input').checked=g==='*'?true:g==='-'?false:(p.grp===g||i.querySelector('input').checked)});cntPk(id)}
+
+/* ---------- state ---------- */
+async function load(){ST=await get('/api/state');const s=ST.settings;
+ document.querySelectorAll('[data-k]').forEach(i=>i.value=i.hasAttribute('data-secret')?'':(s[i.dataset.k]??''));
+ document.querySelectorAll('[data-secret]').forEach(secretUI);
+ $('c-auto').checked=s.comment_auto==='1';$('c-poll').value=s.comment_poll_min;$('c-scan').value=s.comment_posts_scan;
+ $('tg-chat').value=s.tg_chat_ids;$('tg-time').value=s.tg_report_time;$('tg-notify').value=s.tg_notify;
+ if(!$('cgap').value)$('cgap').value=s.delay_between_pages;
+ renderPages();if($('st-scope'))stScopes();['pk-compose','pk-cp','pk-seed','pk-bulk','pk-bulkv','pk-proxy','pk-excel','pk-aiimg'].forEach(id=>picker(id));if(window.proAfterLoad)proAfterLoad();renderRules();renderCampaigns();kpis();health();apiBlockBanner();dgBadge()}
+function kpis(){const en=ST.pages.filter(p=>p.enabled);$('k-pages').textContent=en.length;$('k-ig').textContent=en.filter(p=>p.ig_id).length;
+ $('k-sch').textContent=ST.counts.scheduled||0;$('k-done').textContent=ST.counts.done||0;$('k-fail').textContent=ST.counts.failed||0;
+ const lt=+ST.settings.last_tick||0,age=Date.now()/1000-lt;
+ $('navst').innerHTML=`${ST.settings.api_blocked?'⛔ Facebook chặn API – đã tạm dừng':lt&&age<90?'🟢 Lịch đăng đang chạy':'🔴 Lịch đăng chưa chạy'}<br>${en.length} Page · ${ST.counts.scheduled||0} chờ đăng<br>${ST.settings.tg_token?'📨 Telegram bật':''} ${ST.settings.comment_auto==='1'?'· 💬 Auto BL':''}`}
+setInterval(async()=>{if(!LIC||!LIC.ok)return;const s=await get('/api/state');ST.counts=s.counts;ST.settings.last_tick=s.settings.last_tick;if(ST.settings.api_blocked!==s.settings.api_blocked){ST.settings.api_blocked=s.settings.api_blocked;ST.settings.api_blocked_msg=s.settings.api_blocked_msg;apiBlockBanner()}kpis();if($('s-queue').classList.contains('on'))loadQueue();if($('s-bulkv').classList.contains('on'))bvLoad()},15000);
+
+/* ---------- secrets: không bao giờ nhận giá trị thật từ server ---------- */
+function secretUI(i){const k=i.dataset.k||i.dataset.sk,m=ST.settings[k]||'';i.value='';
+ i.placeholder=m?`Đã lưu (${m}) – để trống để giữ nguyên, nhập mới để thay`:'Chưa nhập';
+ let b=i.nextElementSibling;if(!b||!b.classList.contains('clr')){b=document.createElement('a');b.className='clr small';b.style.cssText='cursor:pointer;color:var(--bad);display:inline-block;margin-top:3px';b.textContent='🗑 Xoá key đã lưu';
+  b.onclick=async()=>{if(!confirm('Xoá giá trị đã lưu?'))return;await post('/api/settings',{clear:[k]});toast('Đã xoá');load()};i.after(b)}
+ b.style.display=m?'':'none'}
+
+/* ---------- pages: sắp xếp theo nhóm + chọn nhanh theo nhóm ---------- */
+const PSEL=new Set(), PQ=new Set();          // PSEL: id Page đang tick · PQ: nhóm đang bật ở "Chọn nhanh"
+const UNG='__chua_gan_nhom__';                // khoá đại diện "Chưa gán nhóm"
+const gkey=p=>(p.grp||'').trim()||UNG, gname=k=>k===UNG?'Chưa gán nhóm':k;
+function pGroups(){const m=new Map();ST.pages.forEach(p=>{const k=gkey(p);m.set(k,(m.get(k)||0)+1)});
+ return [...m.entries()].sort((a,b)=>a[0]===UNG?1:b[0]===UNG?-1:a[0].localeCompare(b[0],'vi',{numeric:true}))}
+function renderPQuick(){const gs=pGroups();const ids=new Set(ST.pages.map(p=>p.id));[...PSEL].forEach(i=>{if(!ids.has(i))PSEL.delete(i)});
+ const named=gs.filter(g=>g[0]!==UNG),un=gs.find(g=>g[0]===UNG);
+ $('pquick').innerHTML=`<span class="chip ${PSEL.size&&PSEL.size===ST.pages.length?'on':''}" onclick="pQuick('*')">✅ Tất cả (${ST.pages.length})</span>`
+  +named.map(([k,n])=>`<span class="chip ${PQ.has(k)?'on':''}" onclick="pQuick(${esc(JSON.stringify(k))})" title="Bấm để chọn / bỏ chọn cả nhóm">📁 ${esc(k)} (${n})</span>`).join('')
+  +(un?`<span class="chip ${PQ.has(UNG)?'on':''}" onclick="pQuick(UNG)" title="Page chưa gán nhóm">❔ Chưa gán nhóm (${un[1]})</span>`:'')
+  +`<span class="chip" onclick="pQuick('')">✖ Bỏ chọn</span>`;
+ $('grplist').innerHTML=named.map(([k])=>`<option value="${esc(k)}">`).join('');
+ const n=PSEL.size,byg=new Map();ST.pages.filter(p=>PSEL.has(p.id)).forEach(p=>{const k=gkey(p);byg.set(k,(byg.get(k)||0)+1)});
+ $('psel-n').innerHTML=n?`Đã chọn <b>${n}</b> Page: ${[...byg.entries()].map(([k,c])=>`${esc(gname(k))} (${c})`).join(' · ')}`:'<span class="mut">Chưa chọn Page nào – tick ở bảng dưới hoặc dùng "Chọn nhanh"</span>'}
+function pQuick(k){if(k==='*'){const all=PSEL.size===ST.pages.length;PSEL.clear();PQ.clear();if(!all){ST.pages.forEach(p=>PSEL.add(p.id));pGroups().forEach(([g])=>PQ.add(g))}}
+ else if(k===''){PSEL.clear();PQ.clear()}
+ else{const on=!PQ.has(k);on?PQ.add(k):PQ.delete(k);ST.pages.filter(p=>gkey(p)===k).forEach(p=>on?PSEL.add(p.id):PSEL.delete(p.id))}
+ renderPages()}
+function pTick(id,on){on?PSEL.add(id):PSEL.delete(id);pSyncQ();renderPQuick();pAllBox()}
+function pGrpTick(k,on){ST.pages.filter(p=>gkey(p)===k).forEach(p=>on?PSEL.add(p.id):PSEL.delete(p.id));pSyncQ();renderPages()}
+function pSyncQ(){PQ.clear();pGroups().forEach(([k])=>{const ps=ST.pages.filter(p=>gkey(p)===k);if(ps.length&&ps.every(p=>PSEL.has(p.id)))PQ.add(k)})}
+function pSelVisible(on){document.querySelectorAll('.pchk').forEach(c=>on?PSEL.add(c.value):PSEL.delete(c.value));pSyncQ();renderPages()}
+function pAllBox(){const v=[...document.querySelectorAll('.pchk')];$('pall').checked=v.length>0&&v.every(c=>c.checked)}
+function pRow(p){return `<tr><td><input type="checkbox" class="pchk" value="${p.id}" ${PSEL.has(p.id)?'checked':''} onchange="pTick(this.value,this.checked)"></td><td><div class="row" style="gap:8px"><img class="av fit" src="${esc(p.picture||'')}"><div><a href="https://facebook.com/${p.id}" target="_blank" style="color:var(--txt)">${esc(p.name)}</a><div class="mut small">${esc(p.category||'')} · ${p.id}</div></div></div></td><td>${p.grp?esc(p.grp):'<span class="mut small">— chưa gán</span>'}</td><td>${(p.followers||0).toLocaleString('vi')}</td><td>${p.ig_username?'<span class="tag ig">@'+esc(p.ig_username)+'</span>':'<span class="mut small">—</span>'}</td><td>${proxyCell(p)}</td><td>${tokenCell(p)}</td><td>${p.enabled?'<span class="tag done">Bật</span>':'<span class="tag">Tắt</span>'}</td></tr>`}
+function renderPages(){const q=($('psearch').value||'').toLowerCase(),mode=$('psort').value,only=$('ponly').checked&&PQ.size;
+ let rows=ST.pages.filter(p=>(p.name+' '+(p.grp||'')+' '+(p.ig_username||'')).toLowerCase().includes(q)&&(!only||PQ.has(gkey(p))));
+ $('pcount').textContent=ST.pages.length;renderPQuick();
+ const byName=(a,b)=>(a.name||'').localeCompare(b.name||'','vi',{numeric:true});
+ if(mode==='name'||mode==='follow'){rows.sort(mode==='name'?byName:(a,b)=>(b.followers||0)-(a.followers||0)||byName(a,b));
+  $('ptb').innerHTML=rows.map(pRow).join('')||'<tr><td colspan="8" class="mut">Không có Page nào.</td></tr>';pAllBox();return}
+ const order=pGroups().map(g=>g[0]);if(mode==='ungrp'&&order.includes(UNG))order.unshift(order.splice(order.indexOf(UNG),1)[0]);
+ const html=order.map(k=>{const ps=rows.filter(p=>gkey(p)===k).sort(byName);if(!ps.length)return'';const all=ps.every(p=>PSEL.has(p.id));
+  return `<tr class="grprow"><td><input type="checkbox" ${all?'checked':''} onchange="pGrpTick(${esc(JSON.stringify(k))},this.checked)" title="Chọn cả nhóm"></td><td colspan="7"><b>${k===UNG?'❔':'📁'} ${esc(gname(k))}</b> <span class="mut small">· ${ps.length} Page${ps.filter(p=>PSEL.has(p.id)).length?` · đã chọn ${ps.filter(p=>PSEL.has(p.id)).length}`:''}</span></td></tr>`+ps.map(pRow).join('')}).join('');
+ $('ptb').innerHTML=html||'<tr><td colspan="8" class="mut">Không có Page nào.</td></tr>';pAllBox()}
+function tokenCell(p){const now=Date.now()/1000;let h='';
+ if(p.status==='token_error')h='<span class="tag failed">🔑 Token lỗi</span>';
+ else if(p.status==='blocked'&&p.paused_until>now)h=`<span class="tag scheduled">⛔ Tạm chặn tới ${fmt(p.paused_until)}</span>`;
+ else if(p.dg_status==='dead')h='<span class="tag failed">🩺 Lỗi</span>';
+ else h='<span class="tag done">OK</span>';
+ if(p.token_expires)h+=`<div class="small ${p.token_expires-now<7*86400?'err':'mut'}">hạn ${new Date(p.token_expires*1000).toLocaleDateString('vi')}</div>`;
+ if(p.status_msg)h+=`<div class="small err" title="${esc(p.status_msg)}">${esc(p.status_msg.slice(0,60))}</div>`;
+ if(p.dg_status==='dead'||p.dg_status==='warn')h+=`<div class="small ${p.dg_status==='dead'?'err':''}" style="cursor:pointer;${p.dg_status==='warn'?'color:var(--warn)':''}" title="${esc(p.dg_reason||'')}" onclick="goTab('diag')">🩺 ${esc(DGC[p.dg_cause]||'')}: ${esc((p.dg_reason||'').slice(0,50))}</div>`;return h}
+function apiBlockBanner(){const el=$('apiblock');if(!el)return;const b=ST.settings.api_blocked;el.style.display=b?'':'none';if(!b)return;
+ el.innerHTML=`<h2>⛔ Facebook đang chặn quyền gọi API</h2><div class="small">${esc(ST.settings.api_blocked_msg||'')}</div>
+ <p class="small">SuperPage đã <b>tạm dừng toàn bộ đăng bài và quét bình luận</b> từ ${fmt(+b)} để không làm nặng thêm. Bài đã hẹn được giữ lại. Xem lý do ở <b>developers.facebook.com → App → Alerts</b> và <b>Business Suite → Chất lượng tài khoản</b>. Tool tự thử lại mỗi giờ.</p>
+ <button class="btn sec" onclick="recheckApi(this)">↻ Kiểm tra lại ngay</button>`}
+async function recheckApi(b){await busy(b,async()=>{const r=await post('/api/api_recheck');toast(r.blocked?'Facebook vẫn đang chặn API':'✅ Đã mở lại – tiếp tục đăng bài',r.blocked);load()})}
+function health(){const now=Date.now()/1000,bad=ST.pages.filter(p=>p.enabled&&p.status==='token_error'),blk=ST.pages.filter(p=>p.enabled&&p.status==='blocked'&&p.paused_until>now),soon=ST.pages.filter(p=>p.enabled&&p.token_expires&&p.token_expires-now<7*86400);
+ const el=$('health');if(!bad.length&&!blk.length&&!soon.length){el.style.display='none';return}el.style.display='';
+ el.innerHTML=`<h2>⚠️ Cần xử lý</h2>${bad.length?`<div>🔑 <b>${bad.length} Page token lỗi</b> (bài hẹn của các Page này đang chờ, không mất): ${bad.map(p=>esc(p.name)).join(', ')}</div>`:''}${blk.length?`<div>⛔ <b>${blk.length} Page đang bị tạm chặn</b>: ${blk.map(p=>esc(p.name)).join(', ')}</div>`:''}${soon.length?`<div>⏰ <b>${soon.length} Page token sắp hết hạn</b>: ${soon.map(p=>esc(p.name)).join(', ')}</div>`:''}<p class="small mut">Vào mục Fanpage → dán token mới hoặc bấm "Làm mới tất cả".</p>`}
+async function checkTokens(b){await busy(b,async()=>{const r=await post('/api/pages/check_tokens');$('imp-msg').textContent=`Đã kiểm tra ${r.pages.length} Page: ${r.bad} lỗi, ${r.soon} sắp hết hạn.\n`+r.pages.filter(x=>x.msg).map(x=>'• '+x.name+': '+x.msg).join('\n');await load()})}
+async function importTokens(b){await busy(b,async()=>{const r=await post('/api/pages/import',{tokens:$('tokens').value});$('imp-msg').textContent=r.msgs.join('\n');$('tokens').value='';await load()})}
+async function refreshPages(b){await busy(b,async()=>{const r=await post('/api/pages/refresh');$('imp-msg').textContent=r.msgs.join('\n');await load()})}
+async function pageAct(a){const ids=[...PSEL];if(!ids.length)return toast('Chưa chọn Page nào',1);
+ if(a==='del'){if(!confirm(`Xoá ${ids.length} Page khỏi tool? (Không ảnh hưởng Page trên Facebook)`))return;await post('/api/pages/delete',{ids});ids.forEach(i=>PSEL.delete(i))}
+ else if(a==='grp'){const g=$('grpname').value.trim();if(!g)return toast('Nhập tên nhóm (hoặc bấm "Bỏ nhóm")',1);await post('/api/pages/update',{ids,grp:g});toast(`Đã gán ${ids.length} Page vào nhóm "${g}"`)}
+ else if(a==='ungrp'){await post('/api/pages/update',{ids,grp:''});toast(`Đã đưa ${ids.length} Page về "Chưa gán nhóm"`)}
+ else await post('/api/pages/update',{ids,enabled:a==='on'});PQ.clear();await load();pSyncQ();renderPages()}
+
+/* ---------- compose ---------- */
+chips('kind',0,()=>{$('linkbox').style.display=chipVal('kind')[0]==='text'?'':'none';vgapUI();vcheck()});chips('plat',1,()=>vcheck());chips('vmode',0,vgapUI);chips('when',0);
+chips('qf',0,()=>{qFilter=chipVal('qf')[0];loadQueue()});
+function thumb(f,i,arr,box,rerender){const v=/\.(mp4|mov|m4v|webm|mkv|avi)$/i.test(f.path);return `<div title="${esc(f.name)}">${v?'🎬<br>'+esc(f.name.slice(0,18)):`<img src="/api/file?t=${TDT}&path=${encodeURIComponent(f.path)}">`}<b onclick="${arr}.splice(${i},1);${rerender}()">✕</b></div>`}
+function renderThumbs(){$('thumbs').innerHTML=FILES.map((f,i)=>thumb(f,i,'FILES','thumbs','renderThumbs')).join('');vgapUI();vcheck()}
+/* ---------- Kiểm tra video trước khi đăng ---------- */
+let vcSeq=0;
+async function vcheck(){const box=$('vcheck'),kind=chipVal('kind')[0],plats=chipVal('plat'),vids=FILES.filter(f=>/\.(mp4|mov|m4v|webm|mkv|avi|flv|wmv|3gp)$/i.test(f.path));
+ if(!vids.length||kind==='text'){box.innerHTML='';return}
+ const seq=++vcSeq;box.innerHTML='<div class="small mut" style="margin-top:6px">🔎 Đang kiểm tra video…</div>';
+ let r;try{r=await post('/api/videocheck',{files:vids.map(f=>f.path),platforms:plats,kind})}catch(e){box.innerHTML='';return}
+ if(seq!==vcSeq)return;const nm=p=>(FILES.find(f=>f.path===p)||{}).name||p.split(/[\\/]/).pop();
+ const ic={ok:'✅',warn:'⚠️',error:'❌'},lb={ok:'Đạt yêu cầu',warn:'Đăng được, nên xem lại',error:'Meta sẽ từ chối – cần sửa video'};
+ box.innerHTML=r.items.map(v=>`<div class="vc ${v.level}"><b>${ic[v.level]} ${esc(nm(v.path))}</b> <span class="small">— ${lb[v.level]}</span>
+  <div class="spec">${esc(v.summary)}</div>${v.issues.length?'<ul>'+v.issues.map(i=>`<li class="${i.level}">${i.level==='error'?'❌':'⚠️'} <b>${esc(i.platform)}:</b> ${esc(i.msg)}</li>`).join('')+'</ul>':''}</div>`).join('')
+  +(r.items.some(v=>v.level==='error')?'<div class="small mut" style="margin-top:6px">Gợi ý sửa nhanh: dùng CapCut → Xuất → MP4, 1080p, 30fps (tool không đổi được nội dung video).</div>':'')}
+function renderBk(){$('bk-thumbs').innerHTML=BKFILES.map((f,i)=>thumb(f,i,'BKFILES','bk-thumbs','renderBk')).join('')}
+async function up(input){const fd=new FormData();[...input.files].forEach(f=>fd.append('files',f));toast('Đang tải file lên…');const r=await (await fetch('/api/upload',{method:'POST',headers:H,body:fd})).json();input.value='';return r.files}
+async function uploadFiles(i){FILES.push(...await up(i));renderThumbs()}
+async function uploadBulk(i){BKFILES.push(...await up(i));renderBk()}
+async function aiWrite(b){const topic=$('ai-topic').value.trim()||$('ctext').value.trim();if(!topic)return toast('Nhập chủ đề cho AI',1);
+ await busy(b,async()=>{const r=await post('/api/ai/write',{topic,style:$('ai-style').value});$('ctext').value=r.text})}
+async function aiImage(b){const t=$('ctext').value.trim()||$('ai-topic').value.trim();if(!t)return toast('Viết nội dung hoặc chủ đề trước',1);
+ await busy(b,async()=>{const r=await post('/api/ai/image',{from_text:t});FILES.push({path:r.path,name:'AI.png'});renderThumbs();toast('Đã tạo ảnh: '+r.prompt)})}
+async function submitPost(b){const kind=chipVal('kind')[0],plats=chipVal('plat'),when=chipVal('when')[0];let at=null;
+ if(when==='at'){if(!$('cat').value)return toast('Chọn thời gian hẹn',1);at=Math.floor(new Date($('cat').value).getTime()/1000)}
+ if(plats.includes('ig')&&kind==='text')return toast('Instagram không đăng được bài chỉ có chữ – chọn loại Ảnh/Album/Reels',1);
+ await busy(b,async()=>{const body={page_ids:picked('pk-compose'),platforms:plats,kind,text:$('ctext').value,link:$('clink').value,files:FILES.map(f=>f.path),first_comments:$('cfirst').value,suffix:$('csfx').checked,at,gap:$('cgap').value,video_gap_min:$('cvgap').value,video_mode:chipVal('vmode')[0]};
+  let r=await post('/api/post',body);
+  if(r.need_confirm){const msg=`⚠️ Cần xem lại trước khi xếp lịch:\n\n• ${r.warnings.join('\n• ')}\n\n${r.n} bài, từ ${fmt(r.first)} đến ${fmt(r.last)}.\n\nBấm OK để vẫn xếp lịch, Cancel để quay lại chỉnh.`;
+   if(!confirm(msg))return toast('Đã huỷ – hãy chỉnh lại khoảng cách / caption');r=await post('/api/post',{...body,confirm:true})}
+  toast(`✅ Đã xếp ${r.n} bài vào hàng đăng${r.split?(r.mode==='split'?' (chia: mỗi video đăng 1 lần)':' (xoay vòng)'):''}${r.idle?` – ${r.idle} Page không có video`:''}`);ST.counts.scheduled=(ST.counts.scheduled||0)+r.n;kpis()})}
+function vgapUI(){const k=chipVal('kind')[0],show=['reel','video','story'].includes(k)&&FILES.length>1;$('vgapbox').style.display=show?'':'none';if(!show)return;
+ const nv=FILES.length,np=Math.max(1,picked('pk-compose').length),m=chipVal('vmode')[0];
+ $('vmodehint').textContent=m==='split'
+  ?`${nv} video → ${Math.min(nv,np)} Page, tổng ${nv} bài. Video 1 → Page 1, video 2 → Page 2…${nv>np?` (dư video thì chia tiếp vòng 2, các video trên cùng 1 Page cách nhau ${$('cvgap').value} phút)`:''}${nv<np?` – ${np-nv} Page không có video lần này`:''}.`
+  :`${nv} video × ${np} Page = ${nv*np} bài (${nv} đợt, mỗi đợt các Page đăng video khác nhau). Đăng dày – cân nhắc kỹ.`}
+
+/* ---------- queue ---------- */
+const fmt=t=>t?new Date(t*1000).toLocaleString('vi',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+const STV={scheduled:'Chờ đăng',running:'Đang đăng',done:'Đã đăng',failed:'Lỗi',cancelled:'Đã huỷ',checking:'⏳ Chờ Facebook xác nhận',unknown:'❓ Chưa xác định',paused:'⏸ Tạm dừng'};const KV={text:'Bài viết',photo:'Ảnh',album:'Album',video:'Video',reel:'Reels',story:'Story'};
+async function loadQueue(){const r=await get('/api/posts?status='+qFilter+(qBulk?'&bulk_id='+qBulk:''));const qb=$('qbulk');qb.style.display=qBulk?'':'none';qb.textContent='📦 Chiến dịch #'+qBulk+' ✕';
+ $('qtb').innerHTML=r.posts.map(p=>`<tr><td><input type="checkbox" class="qchk" value="${p.id}"></td><td class="small">${fmt(['scheduled','paused'].includes(p.status)?p.run_at:p.done_at||p.run_at)}</td><td>${esc(p.page_name||p.page_id)}</td><td><span class="tag ${p.platform}">${p.platform.toUpperCase()}</span> ${KV[p.kind]||p.kind}${p.nfiles?' · '+p.nfiles+' file':''}${p.source!=='manual'?' <span class="tag">'+p.source+'</span>':''}</td><td class="small">${p.video?`<span style="color:var(--acc3)">🎬 ${esc(p.video)}</span> `:''}${esc(p.text)}</td><td><span class="tag ${p.status}">${STV[p.status]||p.status}</span>${p.status==='scheduled'&&p.page_status==='token_error'?' <span class="tag failed">⏸ chờ token</span>':''}${p.status==='scheduled'&&p.page_paused>Date.now()/1000?' <span class="tag">⏸ Page tạm chặn</span>':''}${p.error?`<div class="err small">${esc(p.error)}</div>`:''}${p.result&&p.status==='done'?`<div class="small"><a target="_blank" href="${esc(p.reel_link||('https://facebook.com/'+p.result))}" style="color:var(--mut)">${esc(p.result)}</a></div>`:''}${p.reel_job?` <a class="small" style="cursor:pointer;color:var(--acc)" onclick="reelDetail(${p.reel_job})">🎞 Chi tiết Reels</a>`:''}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">Trống</td></tr>'}
+async function qAct(action){const ids=[...document.querySelectorAll('.qchk:checked')].map(c=>+c.value);if(action!=='clear_done'&&!ids.length)return toast('Chưa tick bài nào',1);const r=await post('/api/posts/action',{action,ids});if(r.skipped&&r.skipped.length)toast('Không đăng lại (tránh trùng):\n'+r.skipped.join('\n'),1);loadQueue()}
+
+/* ---------- Phiên bản Graph API ---------- */
+let GV={};
+async function gvLoad(){GV=await get('/api/graph/versions');const cur=GV.versions.find(x=>x.v===GV.current);
+ $('gv-cur').textContent='Đang dùng '+GV.current;$('gv-curnote').textContent=cur?`(ra ${cur.released}${cur.until!=='—'?', hết hỗ trợ '+cur.until:''})`:'';
+ $('gv-sel').innerHTML=GV.versions.map(x=>`<option value="${x.v}">${x.v} – ra ${x.released}${x.v===GV.current?' (đang dùng)':''}</option>`).join('');
+ const t=GV.last_test||{};$('gv-sel').value=(t.version&&t.version!==GV.current)?t.version:GV.versions[0].v;gvShow();
+ $('gv-rb').innerHTML=GV.prev&&GV.prev!==GV.current?`<button class="btn sm sec fit" onclick="gvRollback(this)">↩ Quay lại ${esc(GV.prev)}</button>`:''}
+function gvShow(){const v=$('gv-sel').value,x=GV.versions.find(y=>y.v===v)||{},t=GV.last_test||{};
+ $('gv-note').textContent=[x.note,x.until&&x.until!=='—'?'Hết hỗ trợ: '+x.until:''].filter(Boolean).join(' · ');
+ const fresh=t.version===v&&Date.now()/1000-t.at<3600;$('gv-res').innerHTML=t.version===v?gvRes(t):'';
+ $('gv-sw').disabled=v===GV.current||!(fresh&&t.ok);$('gv-sw').textContent=v===GV.current?'Đang dùng':'Chuyển sang '+v}
+function gvRes(t){const ic={ok:'✅',fail:'❌',skip:'➖',info:'ℹ️'};
+ return `<div class="small mut">Kiểm tra trên Page <b>${esc(t.page)}</b> lúc ${new Date(t.at*1000).toLocaleTimeString('vi')}: ${t.ok?'<b class="okc">ĐẠT</b>':t.inconclusive?'<b style="color:var(--warn)">chưa kết luận được (mạng/Facebook đang chặn API)</b>':'<b class="err">có lỗi</b>'}</div>`
+ +t.results.map(r=>`<div class="${r.status}">${ic[r.status]} ${esc(r.name)} <span class="small mut">— ${esc(r.detail||'')}${r.ms?' · '+r.ms+' ms':''}</span></div>`).join('')}
+async function gvTest(b){await busy(b,async()=>{const t=await post('/api/graph/test',{version:$('gv-sel').value});GV.last_test=t;gvShow();
+ toast(t.ok?`✅ ${t.version} hoạt động bình thường – có thể chuyển`:`Có mục lỗi khi thử ${t.version} – xem chi tiết`,!t.ok)})}
+async function gvSwitch(b){const v=$('gv-sel').value;if(!confirm(`Chuyển SuperPage sang Graph API ${v}?\nMọi lệnh đăng/đọc từ giờ dùng ${v}. Có thể quay lại ${GV.current} bất cứ lúc nào.`))return;
+ await busy(b,async()=>{await post('/api/graph/switch',{version:v});toast('Đã chuyển sang '+v+'. Hãy đăng thử 1 bài để kiểm chứng.');gvLoad()})}
+async function gvRollback(b){await busy(b,async()=>{await post('/api/graph/switch',{version:GV.prev,rollback:true});toast('Đã quay lại '+GV.prev);gvLoad()})}
+
+/* ---------- Reels ---------- */
+let REELS=[],RPREV={},rFilter='',rTimer=null;
+const STEPS=['UPLOADING','UPLOADED','PUBLISHING','PROCESSING','PUBLISHED'];
+const fsz=b=>b>1048576?(b/1048576).toFixed(1)+' MB':b>1024?(b/1024).toFixed(0)+' KB':(b||0)+' B';
+const dur=s=>{s=Math.max(0,Math.floor(s));return s<60?s+' giây':s<3600?Math.floor(s/60)+' phút '+(s%60)+'s':Math.floor(s/3600)+' giờ '+Math.floor(s%3600/60)+' phút'};
+chips('rf',0,()=>{rFilter=chipVal('rf')[0];renderReels()});
+function stepBar(j){const idx={WAITING:-1,UPLOADING:0,UPLOADED:1,PUBLISHING:2,PROCESSING:3,PUBLISHED:5,UNKNOWN:2,FAILED:-2}[j.state];
+ let at=idx;if(j.state==='FAILED')at=j.finish_sent?3:(j.uploaded_at?1:0);
+ return '<div class="steps" title="Tải lên → FB nhận → Xuất bản → Xử lý → Xong">'+STEPS.map((s,i)=>{let c='';
+  if(j.state==='PUBLISHED'||i<at)c='ok';else if(i===at)c=j.state==='FAILED'?'bad':j.state==='UNKNOWN'?'unk':'cur';return `<i class="${c}"></i>`}).join('')+'</div>'}
+function reelProgress(j,now){let h=stepBar(j);
+ if(j.state==='UPLOADING'&&j.file_size){const pc=Math.min(100,Math.round(j.bytes_sent*100/j.file_size));h+=`<div class="bar"><b style="width:${pc}%"></b></div><div class="small mut">Tải lên ${pc}% · ${fsz(j.bytes_sent)} / ${fsz(j.file_size)}</div>`}
+ else if(j.state==='UPLOADING')h+='<div class="small mut">Đang tải lên…</div>';
+ else if(['PUBLISHING','PROCESSING','UNKNOWN'].includes(j.state)&&j.finish_at){h+=`<div class="small mut">Chờ Facebook: <b style="color:var(--txt)">${dur(now-j.finish_at)}</b>${j.progress?` · xử lý ${j.progress}%`:''}${j.next_check>now?` · kiểm tra lại sau ${dur(j.next_check-now)}`:''}</div>`;
+  if(j.progress)h+=`<div class="bar"><b style="width:${j.progress}%"></b></div>`}
+ else if(j.state==='PUBLISHED'&&j.started_at&&j.published_at)h+=`<div class="small mut">Hoàn tất sau ${dur(j.published_at-j.started_at)}</div>`;
+ else if(j.state==='WAITING')h+='<div class="small mut">Chờ tới giờ đăng</div>';return h}
+function reelRow(j,now){const acts=[];
+ if(j.state==='PUBLISHED'&&j.link)acts.push(`<a class="btn sm fit" href="${esc(j.link)}" target="_blank" title="${j.link_from_api?'Link do Facebook cung cấp':'Link dựng từ video ID (API chưa trả link)'}">↗ Mở bài</a>`);
+ if(['UNKNOWN','PUBLISHING','PROCESSING'].includes(j.state))acts.push(`<button class="btn sm ${j.state==='UNKNOWN'?'':'sec'} fit" onclick="reelCheck(${j.id},this)">🔄 Kiểm tra lại</button>`);
+ acts.push(`<button class="btn sm sec fit" onclick="reelDetail(${j.id})">📋 Chi tiết</button>`);
+ return `<tr><td><b>${esc(j.video_name)}</b><div class="small mut">${fsz(j.file_size)} · tác vụ #${j.id}</div></td><td>${esc(j.page_name)}</td><td>${reelProgress(j,now)}</td>
+ <td><span class="tag st-${j.state}">${esc(j.state_vn)}</span>${j.busy?' <span class="small mut">⚙️</span>':''}${j.warn?`<div class="warnbox">⚠️ ${esc(j.warn)}</div>`:''}${j.error_msg&&j.state!=='PUBLISHED'?`<div class="err small">${esc(j.error_vn)}: ${esc(j.error_msg.slice(0,160))}</div>`:''}${j.fb_video_id?`<div class="small mut">Video ID ${esc(j.fb_video_id)}</div>`:''}</td>
+ <td><div class="row" style="gap:6px;justify-content:flex-end">${acts.join('')}</div></td></tr>`}
+function renderReels(){const now=Math.floor(Date.now()/1000)+(window.RSKEW||0);
+ const rows=REELS.filter(j=>!rFilter||(rFilter==='active'?['WAITING','UPLOADING','UPLOADED','PUBLISHING','PROCESSING'].includes(j.state):j.state===rFilter));
+ $('rtbody').innerHTML=rows.map(j=>reelRow(j,now)).join('')||'<tr><td colspan="5" class="mut">Chưa có Reels nào. Đăng Reels ở mục ✍️ Đăng bài.</td></tr>'}
+function reelCounts(c){const act=['WAITING','UPLOADING','UPLOADED','PUBLISHING','PROCESSING'].reduce((a,k)=>a+(c[k]||0),0)-(c.WAITING||0);
+ $('rk-act').textContent=act;$('rk-unk').textContent=c.UNKNOWN||0;$('rk-pub').textContent=c.PUBLISHED||0;$('rk-fail').textContent=c.FAILED||0;
+ const b=$('reelbadge'),n=act+(c.UNKNOWN||0);b.style.display=n?'':'none';b.textContent=n;b.className='tag '+(c.UNKNOWN?'unknown':'running')}
+function reelNotify(items){const first=!Object.keys(RPREV).length;items.forEach(j=>{const o=RPREV[j.id];
+  if(!first&&o&&o!==j.state){if(j.state==='PUBLISHED')toast(`✅ Facebook xác nhận đã xuất bản: ${j.video_name} → ${j.page_name}`);
+   else if(j.state==='FAILED')toast(`❌ Reels thất bại: ${j.video_name} → ${j.page_name}\n${j.error_vn}: ${(j.error_msg||'').slice(0,140)}`,1);
+   else if(j.state==='UNKNOWN')toast(`❓ Chưa xác định kết quả: ${j.video_name} → ${j.page_name}. Tool sẽ kiểm tra lại, không đăng lại.`,1)}
+  RPREV[j.id]=j.state})}
+async function loadReels(){try{const r=await get('/api/reels');window.RSKEW=r.now-Math.floor(Date.now()/1000);REELS=r.items;reelNotify(r.items);reelCounts(r.counts||{});
+ if($('s-reels').classList.contains('on')){renderReels();$('r-upd').textContent='Cập nhật '+new Date().toLocaleTimeString('vi')}}catch(e){}
+ clearTimeout(rTimer);const live=REELS.some(j=>['UPLOADING','UPLOADED','PUBLISHING','PROCESSING'].includes(j.state)||j.busy);
+ rTimer=setTimeout(loadReels,$('s-reels').classList.contains('on')&&live?2000:15000)}
+async function reelCheck(id,b){await busy(b,async()=>{const r=await post(`/api/reels/${id}/check`);toast(r.state==='PUBLISHED'?'✅ Facebook xác nhận đã xuất bản':r.state==='FAILED'?'❌ Facebook báo lỗi – xem chi tiết':'Trạng thái: '+r.job.state_vn,r.state==='FAILED');await loadReels();if($('rmodal').style.display!=='none')reelDetail(id)})}
+async function reelGiveUp(id){if(!confirm('Bạn đã mở Page và chắc chắn video KHÔNG xuất hiện?\nTool sẽ kiểm tra lần cuối, nếu vẫn không thấy thì đánh dấu Thất bại để bạn có thể Đăng lại.'))return;
+ const r=await post(`/api/reels/${id}/giveup`);toast('Đã đánh dấu thất bại – có thể bấm "Đăng lại" ở Lịch đăng');loadReels();reelDetail(id)}
+const tfull=t=>t?new Date(t*1000).toLocaleString('vi'):'—';
+async function reelDetail(id){const j=(await get('/api/reels/'+id)).job;const now=Math.floor(Date.now()/1000);
+ const fb=j.fb_status||{},ph=(n)=>fb[n]?`${n.replace('_phase','')}: <b>${esc(fb[n].status||'?')}</b>${fb[n].publish_status?' / '+esc(fb[n].publish_status):''}`:'';
+ $('rmodal-c').innerHTML=`<div class="row"><h2 style="margin:0">🎞 ${esc(j.video_name)}</h2><button class="btn sm sec fit" onclick="$('rmodal').style.display='none'">✕ Đóng</button></div>
+ <div style="margin:10px 0">${stepBar(j)}<span class="tag st-${j.state}">${esc(j.state_vn)}</span>${j.warn?`<div class="warnbox">⚠️ ${esc(j.warn)}</div>`:''}</div>
+ <div class="kv"><div>Fanpage</div><div>${esc(j.page_name)}</div><div>Tên video</div><div>${esc(j.video_name)} (${fsz(j.file_size)})</div>
+  <div>Mã tác vụ</div><div>#${j.id} · ${esc(j.job_key)} · bài lịch #${j.post_id}</div>
+  <div>Facebook Video ID</div><div>${esc(j.fb_video_id||'—')}${j.fb_post_id?' · Post ID '+esc(j.fb_post_id):''}</div>
+  <div>Link bài</div><div>${j.link?`<a href="${esc(j.link)}" target="_blank" style="color:var(--acc)">${esc(j.link)}</a>${j.link_from_api?'':' <span class="mut small">(dựng từ video ID – API chưa trả link)</span>'}`:'—'}</div>
+  <div>Bắt đầu upload</div><div>${tfull(j.started_at)}</div><div>Upload xong</div><div>${tfull(j.uploaded_at)}</div>
+  <div>Gửi yêu cầu xuất bản</div><div>${tfull(j.finish_at)}${j.finish_count>1?` (đã gửi ${j.finish_count} lần cho cùng video)`:''}</div>
+  <div>Xuất bản thành công</div><div>${tfull(j.published_at)}</div>
+  <div>Trạng thái Facebook</div><div class="small">${esc(fb.video_status||'—')} ${[ph('uploading_phase'),ph('processing_phase'),ph('publishing_phase')].filter(Boolean).join(' · ')}</div>
+  <div>Số lần kiểm tra</div><div>${j.checks}${j.next_check>now?' · lần tới sau '+dur(j.next_check-now):''} · phiên upload: ${j.sessions}</div>
+  ${j.error_msg?`<div>Lỗi</div><div class="err">${esc(j.error_vn)}${j.error_code?' ['+esc(j.error_code)+']':''}: ${esc(j.error_msg)}</div>`:''}</div>
+ <div class="row" style="margin-top:12px">${j.link&&j.state==='PUBLISHED'?`<a class="btn fit" href="${esc(j.link)}" target="_blank">↗ Mở bài trên Facebook</a>`:''}
+  ${['UNKNOWN','PUBLISHING','PROCESSING'].includes(j.state)?`<button class="btn fit" onclick="reelCheck(${j.id},this)">🔄 Kiểm tra lại trạng thái</button>`:''}
+  ${j.state==='UNKNOWN'?`<button class="btn red fit" onclick="reelGiveUp(${j.id})">Video không lên – đánh dấu thất bại</button>`:''}<span></span></div>
+ <h2 style="margin-top:18px">Lịch sử</h2><div class="tl">${j.events.map(e=>`<div><span class="mut small">${tfull(e.at)}</span> <span class="tag st-${e.state}">${esc(e.state)}</span> ${esc(e.msg)}</div>`).join('')}</div>
+ <details style="margin-top:12px"><summary class="mut small" style="cursor:pointer">Phản hồi gốc của Facebook (để gửi hỗ trợ)</summary><pre class="small" style="white-space:pre-wrap;color:#e9dccf">${esc(JSON.stringify(fb,null,2))}</pre></details>`;
+ $('rmodal').style.display=''}
+
+/* ---------- campaigns ---------- */
+function renderCampaigns(){$('cp-list').innerHTML=ST.campaigns.map(c=>{const n=JSON.parse(c.page_ids||'[]').length;return `<div class="cm"><div class="row"><div><b>${esc(c.name)}</b> ${c.active?'<span class="tag done">Đang chạy</span>':'<span class="tag">Tạm dừng</span>'}<div class="meta">${esc(c.times)} · ${n} Page · ${c.platform.toUpperCase()}${c.with_image?' · có ảnh AI':''}</div><div class="small mut">${esc(c.topic.slice(0,140))}</div></div>
+ <button class="btn sm sec fit" onclick="editCampaign(${c.id})">Sửa</button><button class="btn sm fit" onclick="post('/api/campaigns/run',{id:${c.id}}).then(()=>toast('Đang chạy – xem Nhật ký & Lịch đăng'))">▶ Chạy ngay</button><button class="btn sm red fit" onclick="if(confirm('Xoá chiến dịch?'))post('/api/campaigns/delete',{id:${c.id}}).then(load)">✕</button></div></div>`}).join('')||'<p class="mut">Chưa có chiến dịch.</p>'}
+function editCampaign(id){const c=ST.campaigns.find(x=>x.id===id);$('cp-id').value=c.id;$('cp-name').value=c.name;$('cp-topic').value=c.topic;$('cp-style').value=c.style;$('cp-plat').value=c.platform;$('cp-times').value=c.times;$('cp-img').checked=!!c.with_image;$('cp-active').checked=!!c.active;picker('pk-cp',JSON.parse(c.page_ids||'[]'));$('cp-title').textContent='Sửa chiến dịch'}
+function resetCampaign(){['cp-id','cp-name','cp-topic'].forEach(i=>$(i).value='');$('cp-title').textContent='Tạo chiến dịch';picker('pk-cp',[])}
+async function saveCampaign(){const ids=picked('pk-cp');if(!ids.length)return toast('Chọn Page',1);if(!$('cp-topic').value.trim())return toast('Nhập chủ đề',1);
+ await post('/api/campaigns',{id:$('cp-id').value||null,name:$('cp-name').value,topic:$('cp-topic').value,style:$('cp-style').value,platform:$('cp-plat').value,times:$('cp-times').value,with_image:$('cp-img').checked,active:$('cp-active').checked,page_ids:ids});toast('Đã lưu');resetCampaign();load()}
+
+/* ---------- comments ---------- */
+function renderRules(){$('r-page').innerHTML='<option value="*">Tất cả Page</option>'+ST.pages.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ $('rtb').innerHTML=ST.rules.map(r=>`<tr><td>${esc(r.keywords)}</td><td class="small">${r.page_id==='*'?'Tất cả':esc((ST.pages.find(p=>p.id===r.page_id)||{}).name||r.page_id)}</td><td class="small">${r.reply?'💬 '+esc(r.reply.slice(0,60)):''}${r.hide?' 🙈 Ẩn':''}${r.active?'':' (tắt)'}</td><td>${r.hits}</td><td><button class="btn sm sec" onclick="editRule(${r.id})">Sửa</button> <button class="btn sm red" onclick="post('/api/rules/delete',{id:${r.id}}).then(load)">✕</button></td></tr>`).join('')||'<tr><td colspan="5" class="mut">Chưa có luật.</td></tr>'}
+function editRule(id){const r=ST.rules.find(x=>x.id===id);$('r-id').value=r.id;$('r-kw').value=r.keywords;$('r-page').value=r.page_id;$('r-reply').value=r.reply;$('r-hide').checked=!!r.hide}
+async function saveRule(){if(!$('r-kw').value.trim())return toast('Nhập từ khoá',1);await post('/api/rules',{id:$('r-id').value||null,keywords:$('r-kw').value,page_id:$('r-page').value,reply:$('r-reply').value,hide:$('r-hide').checked});['r-id','r-kw','r-reply'].forEach(i=>$(i).value='');$('r-hide').checked=false;toast('Đã lưu luật');load()}
+async function saveSet(d){await post('/api/settings',d);toast('Đã lưu');load()}
+async function loadInbox(b){await busy(b,async()=>{INBOX=(await post('/api/comments/inbox',{n_posts:$('ib-n').value})).items;renderInbox()})}
+function renderInbox(){const q=($('ib-q').value||'').toLowerCase();const rows=INBOX.filter(c=>(c.text+' '+c.who+' '+c.page).toLowerCase().includes(q));
+ $('inbox').innerHTML=rows.map((c,i)=>`<div class="cm" style="${c.hidden?'opacity:.5':''}"><div class="meta"><b style="color:var(--txt)">${esc(c.who)}</b> · ${esc(c.page)} · ${new Date(c.time).toLocaleString('vi')} ${c.hidden?'· đã ẩn':''}</div><div class="tx">${esc(c.text)}</div><div class="meta">↳ <a target="_blank" href="${esc(c.link)}" style="color:var(--mut)">${esc(c.post||'(bài viết)')}</a></div>
+ <div class="row" style="margin-top:6px"><input id="rp${i}" placeholder="Trả lời…" onkeydown="if(event.key==='Enter')reply(${INBOX.indexOf(c)},'rp${i}')"><button class="btn sm fit" onclick="reply(${INBOX.indexOf(c)},'rp${i}')">Gửi</button><button class="btn sm sec fit" onclick="hideC(${INBOX.indexOf(c)})">${c.hidden?'Hiện':'Ẩn'}</button></div></div>`).join('')||'<p class="mut">Không có bình luận.</p>'}
+async function reply(i,inp){const c=INBOX[i],t=$(inp).value.trim();if(!t)return;await post('/api/comments/reply',{id:c.id,page_id:c.page_id,ig:c.ig,text:t});$(inp).value='';toast('Đã trả lời')}
+async function hideC(i){const c=INBOX[i];await post('/api/comments/hide',{id:c.id,page_id:c.page_id,ig:c.ig,hide:!c.hidden});c.hidden=!c.hidden;renderInbox()}
+async function aiComments(b){const ctx=$('sd-ctx').value.trim();if(!ctx)return toast('Nhập chủ đề',1);await busy(b,async()=>{const r=await post('/api/ai/comments',{context:ctx,n:10});$('sd-c').value=r.items.join('\n')})}
+async function seed(b){await busy(b,async()=>{await post('/api/comments/seed',{page_ids:picked('pk-seed'),comments:$('sd-c').value,n_posts:$('sd-n').value,per_post:$('sd-per').value,delay:$('sd-d').value,include_ig:$('sd-ig').checked});toast('Đang rải bình luận – xem tiến trình ở Nhật ký')})}
+
+/* ---------- bulk ---------- */
+async function bulk(t,b){const ids=picked('pk-bulk');if(!ids.length)return toast('Chọn Page ở khung dưới',1);
+ const d=t==='img'?{kind:chipVal('bk-kind')[0],files:BKFILES.map(f=>f.path),ai_prompt:BKFILES.length?'':$('bk-ai').value}:{kind:'bio',about:$('bk-about').value,ai_bio:$('bk-aibio').checked,keyword:$('bk-kw').value};
+ if(!confirm(`Cập nhật cho ${ids.length} Page?`))return;await busy(b,async()=>{await post('/api/bulk',{...d,page_ids:ids});toast('Đang chạy – xem Nhật ký')})}
+
+/* ---------- report / settings / logs ---------- */
+async function loadReport(){$('rep-tb').innerHTML='<tr><td colspan="6" class="mut">⏳ Đang lấy số liệu…</td></tr>';const r=await get('/api/report?hours='+$('rep-h').value);
+ r.rows.sort((a,b)=>(b.reactions+b.comments)-(a.reactions+a.comments));
+ $('rep-tb').innerHTML=r.rows.map(x=>`<tr><td>${esc(x.name)}${x.error?`<div class="err small">${esc(x.error)}</div>`:''}</td><td>${(x.followers||0).toLocaleString('vi')}</td><td>${x.posts}</td><td>${x.reactions.toLocaleString('vi')}</td><td>${x.comments.toLocaleString('vi')}</td><td>${x.shares.toLocaleString('vi')}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">Chưa có Page.</td></tr>'}
+async function saveSettings(){const d={};document.querySelectorAll('[data-k]').forEach(i=>d[i.dataset.k]=i.value.trim());await post('/api/settings',d);toast('Đã lưu cài đặt');load()}
+async function saveTg(){await post('/api/settings',{tg_token:$('tg-token').value.trim(),tg_chat_ids:$('tg-chat').value.trim(),tg_report_time:$('tg-time').value.trim(),tg_notify:$('tg-notify').value});toast('Đã lưu');load()}
+async function pollLog(){try{const r=await get('/api/logs?since='+logN);if(r.items.length){const L=$('log'),bottom=L.scrollTop+L.clientHeight>=L.scrollHeight-30;
+ r.items.forEach(e=>{const d=document.createElement('div');if(e.lv==='err')d.className='err';else if(LOGERR)d.style.display='none';d.textContent=e.t;L.appendChild(d);logN=e.n});while(L.childNodes.length>1500)L.firstChild.remove();if(bottom)L.scrollTop=L.scrollHeight}}catch(e){}}
+setInterval(()=>{if(LIC&&LIC.ok)pollLog()},1500);
+const now=new Date(Date.now()+3600e3-new Date().getTimezoneOffset()*60e3);$('cat').value=now.toISOString().slice(0,16);
+/* ---------- 📦 Chia video hàng loạt ---------- */
+let BV={seed:null,scan:null,ok:false},qBulk='';
+const PRESET={safe:{gap:240,jit:20,perday:4},std:{gap:120,jit:10,perday:8},fast:{gap:60,jit:5,perday:14}};
+chips('bv-kind',0,bvStale);chips('bv-plat',1,bvStale);
+chips('bv-stag',0,()=>{$('bv-stagbox').style.display=chipVal('bv-stag')[0]==='manual'?'':'none';bvStale()});
+chips('bv-preset',0,()=>{const p=PRESET[chipVal('bv-preset')[0]];$('bv-gap').value=p.gap;$('bv-jit').value=p.jit;$('bv-perday').value=p.perday;bvStale()});
+$('bv-name').addEventListener('input',bvCname);
+$('s-bulkv').addEventListener('input',e=>{if(['bv-name','bv-note','bv-ai-topic','bv-q','bv-reuse'].includes(e.target.id))return;if(e.target.id==='bv-folder')BV.scan=null;bvStale()});
+function bvStale(){BV.ok=false;$('bv-create').disabled=true;if($('bv-prevcard').style.display!=='none')$('bv-prev').style.opacity=.45;bvHint()}
+function bvBody(){const st=$('bv-start').value;return{folder:$('bv-folder').value.trim(),recursive:$('bv-rec').checked,page_ids:picked('pk-bulkv'),
+ platforms:chipVal('bv-plat'),kind:chipVal('bv-kind')[0],caption:$('bv-cap').value,first_comments:$('bv-first').value,suffix:$('bv-sfx').checked,suffix_pool:$('bv-pool').value,suffix_max:$('bv-sfxmax').value,use_sidecar:$('bv-side').checked,
+ start:st?Math.floor(new Date(st).getTime()/1000):null,gap_min:$('bv-gap').value,jitter_min:$('bv-jit').value,per_day:$('bv-perday').value,
+ win_from:$('bv-wf').value,win_to:$('bv-wt').value,stagger:chipVal('bv-stag')[0],stagger_sec:$('bv-stags').value,
+ append:$('bv-append').checked,skip_bad:$('bv-skip').checked,shuffle:$('bv-shuf').checked,seed:BV.seed}}
+const dur2=s=>{s=Math.round(s);if(s<3600)return Math.round(s/60)+' phút';if(s<86400)return (s/3600).toFixed(s<36000?1:0).replace('.0','')+' giờ';return (s/86400).toFixed(1).replace('.0','')+' ngày'};
+function bvHint(){const nv=BV.scan?BV.scan.count:0,np=picked('pk-bulkv').length,g=+$('bv-gap').value||0,pd=+$('bv-perday').value||0;
+ const [h1,m1]=($('bv-wf').value||'0:0').split(':').map(Number),[h2,m2]=($('bv-wt').value||'0:0').split(':').map(Number);
+ let win=(h2*60+m2)-(h1*60+m1);if(win<=0)win=1440;
+ if(!nv||!np||!g){$('bv-hint').innerHTML='Quét thư mục + chọn Page để xem ước tính. <b>Gợi ý an toàn:</b> 2–4 giờ/video/Page, 4–8 video/Page/ngày, khung 07:00–23:00.';return}
+ const per=Math.ceil(nv/np),perDay=Math.max(1,Math.min(pd||1e9,Math.floor(win/g)+1)),days=Math.ceil(per/perDay),rate=np*60/g;
+ $('bv-hint').innerHTML=`<b>${nv}</b> video ÷ <b>${np}</b> Page ≈ <b>${per}</b> video/Page · mỗi Page ~<b>${perDay}</b> video/ngày → xong trong khoảng <b>${days}</b> ngày.<br>Toàn dàn ~<b>${rate.toFixed(0)}</b> video/giờ (cứ ~${dur2(3600/rate)} lên 1 video)${np>1&&chipVal('bv-stag')[0]==='auto'?`, các Page lệch nhau ${dur2(g*60/np)}`:''}.`
+  +(g<48&&chipVal('bv-kind')[0]==='reel'?'<br><span class="err">⚠️ Dưới 48 phút/video có thể chạm giới hạn 30 Reels/Page/ngày của Meta.</span>':'')}
+async function bvPick(b){await busy(b,async()=>{const r=await post('/api/bulkv/pick_folder');if(r.folder){$('bv-folder').value=r.folder;await bvScan()}})}
+async function bvScan(b){const f=$('bv-folder').value.trim();if(!f)return toast('Nhập hoặc chọn thư mục video',1);
+ await busy(b,async()=>{const r=await post('/api/bulkv/scan',{folder:f,recursive:$('bv-rec').checked});BV.scan=r;$('bv-folder').value=r.folder;
+  $('bv-scan').innerHTML=`✅ <b style="color:var(--txt)">${r.count.toLocaleString('vi')} video</b> · ${(r.total_mb/1024).toFixed(r.total_mb>10240?0:1)} GB${r.sidecars?` · <b>${r.sidecars}</b> video có caption .txt`:''}
+   <div class="vlist">${r.items.map(v=>`${v.caption?'📝':'🎬'} ${esc(v.name)} <span style="opacity:.6">${v.mb} MB</span>`).join('<br>')}${r.count>r.items.length?`<br>… và ${r.count-r.items.length} video nữa`:''}</div>`;bvStale()})}
+async function bvAiCap(b){const t=$('bv-ai-topic').value.trim();if(!t)return toast('Nhập chủ đề cho AI',1);
+ await busy(b,async()=>{const r=await post('/api/ai/write',{topic:t+'. Viết caption ngắn cho video Reels, dùng spintax {a|b|c} ở câu mở đầu và câu kêu gọi để mỗi video một bản khác nhau.',style:'ban_hang',length:'ngắn (30-60 chữ)'});
+  $('bv-cap').value=r.text||'';bvStale()})}
+async function bvPreview(b){const d=bvBody();if(!d.folder)return toast('Chọn thư mục video',1);if(!d.page_ids.length)return toast('Chọn Page',1);
+ if(d.platforms.includes('ig')&&d.kind==='video')d.kind='reel';
+ await busy(b,async()=>{const r=await post('/api/bulkv/preview',d);BV.seed=r.seed;BV.ok=true;BV.last=r;
+  const vc=r.videocheck;bvCname();$('bv-prevcard').style.display='';$('bv-prev').style.opacity=1;$('bv-create').disabled=false;
+  $('bv-prev').innerHTML=`<div class="bvstat"><div><b>${r.n_posts.toLocaleString('vi')}</b><span>bài sẽ đăng</span></div><div><b>${r.n_pages}</b><span>Page · ${r.per_page_min===r.per_page_max?r.per_page_min:r.per_page_min+'–'+r.per_page_max} video/Page</span></div>
+   <div><b>${r.n_days}</b><span>ngày · tới ${fmt(r.last)}</span></div><div><b>${r.peak_per_hour}</b><span>video/giờ lúc cao điểm${r.mbps?` · ~${r.mbps} Mbps`:''}</span></div></div>
+  <div class="small">Bắt đầu <b>${tfull(r.first)}</b> → kết thúc <b>${tfull(r.last)}</b>${r.stagger_sec&&r.n_pages>1?` · các Page lệch nhau ${dur2(r.stagger_sec)}`:''} · tối đa ${r.max_per_day_all} video/ngày toàn dàn.</div>
+  <div class="small" style="margin-top:4px">Kiểm tra video: ✅ ${vc.ok} đạt · ⚠️ ${vc.warn} nên xem lại · ❌ ${vc.error} lỗi${r.skipped_bad?` → <b>bỏ qua ${r.skipped_bad} video lỗi</b>`:''}</div>
+  ${vc.errors.length?`<details class="small"><summary style="cursor:pointer;color:var(--bad)">Xem video lỗi</summary>${vc.errors.map(e=>`<div>❌ ${esc(e.name)}: ${esc(e.msg)}</div>`).join('')}</details>`:''}
+  ${r.warnings.length?`<ul class="warnlist">${r.warnings.map(w=>`<li>⚠️ ${esc(w)}</li>`).join('')}</ul>`:'<div class="small okc" style="margin:8px 0">✅ Không có cảnh báo – lịch đăng an toàn.</div>'}
+  <label>Từng Page</label><div class="scroll"><table><thead><tr><th>Page</th><th>Nền tảng</th><th>Số video</th><th>Video đầu</th><th>Video cuối</th><th>Nhiều nhất/ngày</th></tr></thead><tbody>
+  ${r.rows.map(x=>`<tr><td>${esc(x.name)}</td><td><span class="tag ${x.platform}">${x.platform.toUpperCase()}</span></td><td>${x.n}</td><td>${fmt(x.first)}</td><td>${fmt(x.last)}</td><td>${x.max_day}</td></tr>`).join('')}</tbody></table></div>
+  <label>${Math.min(60,r.n_posts)} bài đầu tiên</label><div class="scroll" style="max-height:220px"><table><thead><tr><th>Giờ</th><th>Page</th><th>Video</th><th>Caption</th></tr></thead><tbody>
+  ${r.sample.map(x=>`<tr><td>${fmt(x.at)}</td><td>${esc(x.page)} <span class="tag ${x.platform}">${x.platform.toUpperCase()}</span></td><td>${esc(x.video)}</td><td class="mut">${esc(x.caption)}</td></tr>`).join('')}</tbody></table></div>`})}
+async function bvCreate(b){if(!BV.ok)return toast('Bấm "Xem trước kế hoạch" lại sau khi đổi thiết lập',1);const r0=BV.last;
+ if(!confirm(`Tạo chiến dịch "${$('bv-name').value.trim()||'(tên tự đặt)'}": ${r0.n_posts} bài cho ${r0.n_pages} Page, từ ${tfull(r0.first)} đến ${tfull(r0.last)}?\n\nSuperPage phải đang mở thì bài mới được đăng.`))return;
+ await busy(b,async()=>{const d=bvBody();if(d.platforms.includes('ig')&&d.kind==='video')d.kind='reel';
+  const r=await post('/api/bulkv/create',{...d,name:$('bv-name').value,note:$('bv-note').value});toast(`✅ Đã tạo chiến dịch #${r.id}: ${r.n} bài, xong lúc ${fmt(r.last)}`);
+  BV.ok=false;BV.seed=null;$('bv-create').disabled=true;$('bv-prevcard').style.display='none';$('bv-name').value='';$('bv-note').value='';$('bv-reuse').value='';ST.counts.scheduled=(ST.counts.scheduled||0)+r.n;kpis();bvLoad()})}
+const BVS={active:'▶ Đang chạy',paused:'⏸ Tạm dừng',cancelled:'✖ Đã huỷ',done:'🏁 Hoàn tất'};
+async function bvLoad(){let r;const q=($('bv-q')||{}).value||'';try{r=await get('/api/bulkv?q='+encodeURIComponent(q))}catch(e){return}
+ $('bv-upd').textContent='Cập nhật '+new Date().toLocaleTimeString('vi');BV.items=r.items;
+ if(!q){const sel=$('bv-reuse'),cur=sel.value;sel.innerHTML='<option value="">— Chiến dịch mới, tự cài đặt —</option>'+r.items.map(c=>`<option value="${c.id}">#${c.id} ${esc(c.name)}${c.note?' · '+esc(c.note.slice(0,40)):''}</option>`).join('');sel.value=cur}
+ $('bv-list').innerHTML=r.items.map(c=>{const n=c.n_posts||1,k=c.counts,dn=k.done||0,fl=k.failed||0,wait=(k.scheduled||0)+(k.paused||0),run=(k.running||0)+(k.checking||0),pc=Math.round(dn*100/n);
+  const acts=[];if(c.status==='active')acts.push(`<button class="btn sm sec fit" onclick="bvAct(${c.id},'pause')">⏸ Tạm dừng</button>`,`<button class="btn sm sec fit" onclick="bvAct(${c.id},'replan')" title="Xếp lại lịch còn lại từ bây giờ, giữ khoảng cách">↻ Xếp lại từ bây giờ</button>`);
+  if(c.status==='paused')acts.push(`<button class="btn sm fit" onclick="bvAct(${c.id},'resume')">▶ Tiếp tục</button>`);
+  acts.push(`<button class="btn sm sec fit" onclick="qBulk=${c.id};document.querySelector('nav a[data-t=queue]').click()">🗓 Xem lịch</button>`);
+  if(dn||wait)acts.push(`<button class="btn sm fit" onclick="rcOpen(${c.id})" title="Sửa caption cả bài đã đăng lẫn chưa đăng">📝 Sửa caption</button>`);
+  acts.push(`<button class="btn sm sec fit" onclick="bvRn(${c.id})" title="Đổi tên / ghi chú">✏️</button>`,`<button class="btn sm sec fit" onclick="bvReuse(null,${c.id})" title="Đặt chiến dịch mới với cài đặt y hệt">⧉</button>`);
+  if(['active','paused'].includes(c.status))acts.push(`<button class="btn sm red fit" onclick="bvAct(${c.id},'cancel')">✖ Huỷ</button>`);else acts.push(`<button class="btn sm red fit" onclick="bvAct(${c.id},'delete')">🗑 Xoá</button>`);
+  return `<div class="bvc"><div class="row"><div><b>#${c.id} ${esc(c.name)}</b> <span class="tag ${c.status==='active'?'active':c.status==='done'?'done':'paused'}">${BVS[c.status]||c.status}</span>
+   ${c.note?`<div class="small" style="color:var(--acc2)">📝 ${esc(c.note)}</div>`:''}
+   <div class="small mut">${c.source==='excel'?'📑 Excel · ':''}${c.n_videos} video → ${c.n_pages} Page · ${c.platforms.map(p=>p.toUpperCase()).join('+')} ${c.kind==='reel'?'Reels':'Video'} · ${c.gap_min} phút/video${c.jitter_min?` (+0–${c.jitter_min}′)`:''}${c.per_day?` · ≤${c.per_day}/ngày`:''}${c.window?` · ${c.window}`:''}</div></div>
+   <div class="row fit" style="gap:6px">${acts.join('')}</div></div>
+   <div class="bar" style="margin-top:8px"><b style="width:${pc}%"></b></div>
+   <div class="small mut">✅ <b style="color:var(--txt)">${dn}</b>/${c.n_posts} đã đăng (${pc}%) · ⏳ ${wait} chờ${run?` · ⚙️ ${run} đang đăng/chờ FB`:''}${fl?` · <span class="err">❌ ${fl} lỗi</span>`:''}${c.next?` · bài tới: <b style="color:var(--txt)">${fmt(c.next)}</b>`:''}${c.end?` · xong ~${fmt(c.end)}`:''}${c.late_avg_sec>60?` · trễ TB ${dur2(c.late_avg_sec)}`:''}</div>${rcLine(c)}</div>`}).join('')||'<p class="mut">Chưa có chiến dịch. Làm theo bước 1 → 5 ở trên.</p>'}
+async function bvAct(id,a){const msg={cancel:'Huỷ chiến dịch? Bài đã đăng giữ nguyên, bài chưa đăng sẽ bị huỷ.',delete:'Xoá chiến dịch khỏi danh sách?',replan:'Xếp lại lịch còn lại từ bây giờ (giữ khoảng cách)?'}[a];
+ if(msg&&!confirm(msg))return;await post('/api/bulkv/action',{id,action:a});toast('Đã cập nhật chiến dịch');bvLoad()}
+function bvStartIn(m){const t=new Date(Date.now()+m*60e3-new Date().getTimezoneOffset()*60e3);$('bv-start').value=t.toISOString().slice(0,16)}
+bvStartIn(10);
+function bvCname(){const n=$('bv-name').value.trim();$('bv-cname').innerHTML=n?`Chiến dịch: <b style="color:var(--txt)">${esc(n)}</b>`:'<span class="mut">Chưa đặt tên – tool tự đặt theo tên thư mục (đặt ở ô 🎯 Đặt chiến dịch phía trên)</span>'}
+bvCname();
+/* ---------- 🎯 Đặt chiến dịch: dùng lại cài đặt, đổi tên ---------- */
+function setChips(id,vals){const el=$(id);el.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',vals.includes(c.dataset.v)));if(!el.querySelector('.on'))el.querySelector('.chip').classList.add('on')}
+async function bvReuse(b,id){id=id||+$('bv-reuse').value;if(!id)return toast('Chọn chiến dịch cũ để dùng lại cài đặt',1);
+ await busy(b,async()=>{const r=await get('/api/bulkv/reuse?id='+id),s=r.settings||{};
+  $('bv-reuse').value=String(id);$('bv-name').value=r.name+' (đợt mới)';$('bv-note').value=r.note||'';bvCname();
+  if(r.folder)$('bv-folder').value=r.folder;if(s.recursive!==undefined)$('bv-rec').checked=!!s.recursive;
+  setChips('bv-kind',[s.kind||r.kind||'reel']);setChips('bv-plat',s.platforms||r.platforms||['fb']);
+  if(s.caption!==undefined)$('bv-cap').value=s.caption;if(s.suffix!==undefined){$('bv-sfx').checked=!!s.suffix;$('bv-sfxbox').style.display=s.suffix?'':'none'}
+  if(s.suffix_pool)$('bv-pool').value=s.suffix_pool;if(s.suffix_max)$('bv-sfxmax').value=String(s.suffix_max);if(s.use_sidecar!==undefined)$('bv-side').checked=!!s.use_sidecar;
+  if(s.first_comments)$('bv-first').value=s.first_comments.join('\n');
+  $('bv-preset').querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  if(s.gap_min)$('bv-gap').value=s.gap_min;if(s.jitter_min!==undefined)$('bv-jit').value=s.jitter_min;if(s.per_day!==undefined)$('bv-perday').value=s.per_day;
+  $('bv-wf').value=s.win_from||'';$('bv-wt').value=s.win_to||'';
+  if(s.stagger){setChips('bv-stag',[s.stagger]);$('bv-stagbox').style.display=s.stagger==='manual'?'':'none';if(s.stagger_sec!==undefined)$('bv-stags').value=s.stagger_sec}
+  ['append','shuffle','skip_bad'].forEach(k=>{if(s[k]!==undefined)$({append:'bv-append',shuffle:'bv-shuf',skip_bad:'bv-skip'}[k]).checked=!!s[k]});
+  picker('pk-bulkv',r.page_ids);bvStartIn(10);BV.seed=null;BV.scan=null;bvStale();
+  document.querySelector('main').scrollTop=0;
+  toast(`Đã điền cài đặt của chiến dịch #${id}${r.page_ids.length?` (${r.page_ids.length} Page)`:''} – đổi thư mục video nếu cần rồi bấm Quét → Xem trước`);
+  if(r.folder)bvScan().catch(()=>{})})}
+function bvRn(id){const c=(BV.items||[]).find(x=>x.id===id);if(!c)return;$('rn-id').value=id;$('rn-name').value=c.name;$('rn-note').value=c.note||'';$('bvrn').style.display='flex';$('rn-name').focus()}
+async function bvRename(b){await busy(b,async()=>{await post('/api/bulkv/action',{id:+$('rn-id').value,action:'rename',name:$('rn-name').value,note:$('rn-note').value});$('bvrn').style.display='none';toast('Đã lưu');bvLoad()})}
+/* ---------- 📝 Sửa caption hàng loạt theo chiến dịch ---------- */
+const RCS={running:'⚙️ Đang sửa',done:'✅ Xong',stopped:'⏸ Đã dừng'};
+let RC={id:0,seed:null,timer:null};
+function rcLine(c){const e=c.last_edit;if(!e)return'';const n=e.ok+e.fail+e.skip;
+ return `<div class="small" style="margin-top:4px">📝 Sửa caption (${esc(e.mode_vn)}): <b>${RCS[e.status]||e.status}</b> · ✅ ${e.ok}${e.total?'/'+e.total:''} bài đã đăng${e.pending?` · 📅 ${e.pending} bài chưa đăng`:''}${e.skip?` · ⏭ ${e.skip}`:''}${e.fail?` · <span class="err">❌ ${e.fail}</span>`:''}${e.status==='running'&&e.total?` (${Math.round(n*100/e.total)}%)`:''} <a style="cursor:pointer" onclick="rcOpen(${c.id})">chi tiết</a></div>`}
+async function rcOpen(id){const c=(BV.items||[]).find(x=>x.id===id);if(!c)return;RC={id,seed:null,timer:null};
+ $('rc-title').textContent=`📝 Sửa caption – #${id} ${c.name}`;$('rc-prev').innerHTML='';$('rc-go').disabled=true;
+ ['rc-find','rc-repl','rc-app'].forEach(i=>$(i).value='');$('rc-pool').value=$('bv-pool').value;
+ try{const r=await get('/api/bulkv/reuse?id='+id);$('rc-cap').value=(r.settings||{}).caption||''}catch(e){$('rc-cap').value=''}
+ $('rcmodal').style.display='flex';rcJobs()}
+function rcClose(){$('rcmodal').style.display='none';clearTimeout(RC.timer);RC.timer=null;bvLoad()}
+chips('rc-mode',0,()=>{const m=chipVal('rc-mode')[0];['replace','find','append'].forEach(k=>$('rc-b-'+k).style.display=k===m?'':'none');rcStale()});
+['rc-cap','rc-find','rc-repl','rc-app','rc-pool','rc-sfxmax','rc-sfx','rc-done','rc-pend'].forEach(i=>$(i).addEventListener('input',rcStale));
+['rc-sfx','rc-done','rc-pend','rc-sfxmax'].forEach(i=>$(i).addEventListener('change',rcStale));
+function rcStale(){$('rc-go').disabled=true;RC.seed=null;if($('rc-prev').innerHTML)$('rc-prev').style.opacity=.45}
+function rcBody(){return{id:RC.id,mode:chipVal('rc-mode')[0],caption:$('rc-cap').value,find:$('rc-find').value,repl:$('rc-repl').value,append:$('rc-app').value,
+ suffix:$('rc-sfx').checked,suffix_pool:$('rc-pool').value,suffix_max:$('rc-sfxmax').value,done:$('rc-done').checked,pending:$('rc-pend').checked,seed:RC.seed}}
+async function rcPreview(b){await busy(b,async()=>{const r=await post('/api/recap/preview',rcBody());RC.seed=r.seed;RC.last=r;$('rc-prev').style.opacity=1;
+ const nd=r.done,np=r.pending;$('rc-go').disabled=!(r.match_done||r.match_pending||(r.done&&chipVal('rc-mode')[0]!=='replace'));
+ $('rc-prev').innerHTML=`<div class="bvstat"><div><b>${nd}</b><span>bài đã đăng sẽ được xử lý${chipVal('rc-mode')[0]==='find'?` · ~${r.match_done} khớp`:''}</span></div><div><b>${r.match_pending}</b><span>bài chưa đăng sẽ đổi caption</span></div><div><b>${nd?dur2(Math.max(60,r.eta_sec)):'0'}</b><span>thời gian ước tính</span></div></div>
+ ${r.warnings.length?`<ul class="warnlist">${r.warnings.map(w=>`<li>⚠️ ${esc(w)}</li>`).join('')}</ul>`:''}
+ ${r.samples.length?`<label>Ví dụ (${esc(r.mode_vn)})</label><div class="scroll" style="max-height:300px"><table><thead><tr><th>Page</th><th>Caption hiện tại</th><th>Caption mới</th></tr></thead><tbody>${r.samples.map(x=>`<tr><td>${esc(x.page)}<div class="small mut">${x.state==='done'?'đã đăng':'chưa đăng'}</div></td><td class="mut"><pre style="white-space:pre-wrap;margin:0">${esc(x.old)}</pre></td><td><pre style="white-space:pre-wrap;margin:0">${esc(x.new)}</pre></td></tr>`).join('')}</tbody></table></div>`:'<p class="mut small">Không có bài nào cần sửa với thiết lập này.</p>'}`})}
+async function rcStart(b){const r0=RC.last||{};if(!confirm(`Bắt đầu sửa caption?\n\n• ${r0.done||0} bài đã đăng: sửa thẳng trên Facebook\n• ${r0.match_pending||0} bài chưa đăng: sửa trong lịch\n\nTool chạy nền, cứ ~1 giây sửa 1 bài, xen kẽ các Page. Có thể bấm Dừng bất cứ lúc nào.`))return;
+ await busy(b,async()=>{await post('/api/recap/start',rcBody());toast('Đã bắt đầu sửa caption – theo dõi tiến độ bên dưới');$('rc-go').disabled=true;rcJobs()})}
+async function rcAct(job,a){await post('/api/recap/action',{job,action:a});toast(a==='stop'?'Đang dừng…':'Đã chạy tiếp');setTimeout(rcJobs,800)}
+async function rcJobs(){clearTimeout(RC.timer);if($('rcmodal').style.display==='none')return;let r;try{r=await get('/api/recap/jobs?id='+RC.id)}catch(e){return}
+ $('rc-jobs').innerHTML=r.items.map(j=>{const n=j.ok+j.fail+j.skip,pc=j.total?Math.round(n*100/j.total):100;
+  return `<div class="bvc"><div class="row" style="align-items:center"><div><b>${esc(j.mode_vn)}</b> <span class="tag ${j.status==='running'?'active':j.status==='done'?'done':'paused'}">${RCS[j.status]||j.status}</span> <span class="small mut">${tfull(j.created)}</span>
+   <div class="small mut" style="white-space:pre-wrap">${esc(j.what)}</div></div>
+   <div class="row fit" style="gap:6px">${j.status==='running'?`<button class="btn sm red fit" onclick="rcAct(${j.id},'stop')">⏹ Dừng</button>`:j.status==='stopped'?`<button class="btn sm fit" onclick="rcAct(${j.id},'resume')">▶ Chạy tiếp</button>`:''}</div></div>
+   ${j.total?`<div class="bar" style="margin-top:6px"><b style="width:${pc}%"></b></div>`:''}
+   <div class="small mut">✅ ${j.ok}${j.total?'/'+j.total:''} bài đã đăng đã sửa${j.pending?` · 📅 ${j.pending} bài chưa đăng đã đổi`:''}${j.skip?` · ⏭ ${j.skip} bỏ qua (không cần sửa)`:''}${j.fail?` · <span class="err">❌ ${j.fail} lỗi</span>`:''}${j.msg?`<br>${esc(j.msg)}`:''}</div>
+   ${j.errors.length?`<details class="small"><summary style="cursor:pointer;color:var(--bad)">Xem lỗi</summary>${j.errors.map(e=>`<div>❌ ${esc(e.page)} · ${esc(e.id||'')}: ${esc(e.msg)}</div>`).join('')}</details>`:''}</div>`}).join('')||'<p class="mut small">Chưa sửa lần nào.</p>';
+ if(r.running)RC.timer=setTimeout(rcJobs,2500)}
+
+/* ---------- 🔤 Hậu tố chống trùng ---------- */
+async function sfxDemo(srcId,poolId,maxId,outId,b){const t=$(srcId).value.trim();if(!t)return toast('Nhập caption trước',1);
+ const r=await post('/api/caption/preview',{text:t,pool:poolId?$(poolId).value:'',max:maxId?$(maxId).value:2,n:3});
+ $(outId).innerHTML='<div class="sfxdemo">'+r.items.map((x,i)=>`<div class="small mut">Bản ${i+1}</div><pre>${esc(x)}</pre>`).join('')+'</div>'}
+$('bv-sfx').onchange=()=>{$('bv-sfxbox').style.display=$('bv-sfx').checked?'':'none';bvStale()};
+get('/api/caption/pool').then(r=>{if(!$('bv-pool').value)$('bv-pool').value=r.pool}).catch(()=>{});
+
+/* ---------- 📈 Đo lường ---------- */
+let STA={metric:'views',by:'page',sort:'engage',dir:-1,data:null,timer:null};
+try{const v=localStorage.getItem('sp_st_sort');if(v){const[k,d]=v.split(':');STA.sort=k;STA.dir=+d}}catch(e){}
+const STM=[['views','Lượt xem','👁'],['reach','Người xem','👥'],['engage','Tương tác','💬'],['video','Lượt xem video','🎬'],['net','Follow ròng','➕'],['followers','Tổng follow','⭐'],['posts','Bài đăng (FB)','📝'],['tool_done','SuperPage đã đăng','🚀']];
+const nf=v=>(v||0).toLocaleString('vi');
+const sn=v=>{v=v||0;const a=Math.abs(v);return a>=1e6?(v/1e6).toFixed(1).replace('.0','')+'tr':a>=1e4?(v/1e3).toFixed(1).replace('.0','')+'k':nf(v)};
+chips('st-gran',0,stLoad);chips('st-by',0,()=>{STA.by=chipVal('st-by')[0];stLoad()});
+function stScopes(){const el=$('st-scope'),cur=el.value||'all',gs=[...new Set(ST.pages.map(p=>p.grp).filter(Boolean))].sort();
+ el.innerHTML=`<option value="all">🌐 Tất cả Page (${ST.pages.filter(p=>p.enabled).length})</option>`+(gs.length?`<optgroup label="Nhóm Page">${gs.map(g=>`<option value="group:${esc(g)}">📁 ${esc(g)} (${ST.pages.filter(p=>p.grp===g&&p.enabled).length})</option>`).join('')}</optgroup>`:'')
+  +`<optgroup label="Từng Page">${ST.pages.map(p=>`<option value="page:${p.id}">${esc(p.name)}</option>`).join('')}</optgroup>`;
+ el.value=[...el.options].some(o=>o.value===cur)?cur:'all'}
+async function stLoad(){if(!$('st-scope').options.length)stScopes();let r;
+ try{r=await get(`/api/stats?scope=${encodeURIComponent($('st-scope').value)}&gran=${chipVal('st-gran')[0]}&by=${STA.by}`)}catch(e){return}
+ STA.data=r;stRender();clearTimeout(STA.timer);if($('s-stats').classList.contains('on'))STA.timer=setTimeout(stLoad,r.progress.running?3000:20000)}
+function stRender(){const r=STA.data,P={day:['Hôm nay','hôm qua'],week:['Tuần này','tuần trước'],month:['Tháng này','tháng trước']}[r.gran];
+ const pg=r.progress,ago=r.last?Math.round((r.now-r.last)/60):null;
+ $('st-status').innerHTML=pg.running?`⏳ Đang lấy số liệu ${pg.done}/${pg.total} Page…`:r.last?`<span class="live"></span>Cập nhật ${ago<1?'vừa xong':ago+' phút trước'}${r.auto?` · tự cập nhật mỗi ${r.poll_min} phút`:' · tự cập nhật đang TẮT'}`:'Chưa có số liệu – bấm "Cập nhật ngay"';
+ $('st-warn').innerHTML=(!r.collected&&r.n_pages?`<div class="help" style="margin-bottom:12px">Chưa lấy số liệu cho ${r.n_pages} Page này. Bấm <b>⟳ Cập nhật ngay</b> – lần đầu tool lấy lại 90 ngày, mất khoảng 1–3 phút với 100 Page.</div>`:'')
+  +(r.n_errors?`<details class="card" style="border-color:var(--warn);padding:10px 14px"><summary style="cursor:pointer;color:var(--warn)">⚠️ ${r.n_errors} Page không lấy được số liệu</summary>${r.errors.map(e=>`<div class="small">• ${esc(e.name)}: ${esc(e.error)}</div>`).join('')}</details>`:'');
+ $('st-kpi').innerHTML=STM.map(([k,l,ic])=>{const x=r.kpi[k]||{value:0},d=x.delta;
+  const dt=d==null?`<span class="mut">— ${P[1]}: ${sn(x.prev)}</span>`:`<span class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d)}%</span> <span class="mut">so với ${r.like_for_like?'cùng kỳ '+P[1]:P[1]}</span>`;
+  const v=x.pending?'<span class="mut" style="font-size:20px">⏳</span>':(x.est||x.partial?'≈':'')+(k==='net'&&x.value>0?'+'+nf(x.value):nf(x.value));
+  const dd=x.pending||x.partial?`<span class="mut" title="Facebook chốt số liệu Page theo ngày giờ Mỹ – thường có vào chiều hôm sau (giờ VN)">${x.partial?'Facebook đang tính dở':'Facebook chưa chốt số '+P[0].toLowerCase()} · ${P[1]}: ${sn(x.prev)}</span>`:dt+(x.est?' <span class="tagest" title="Tạm tính từ số liệu từng bài / follow đọc trực tiếp. Facebook chốt số chính thức sau ~1 ngày, tool sẽ tự thay.">tạm tính</span>':'');
+  return `<div class="k2 ${STA.metric===k?'on':''}" onclick="STA.metric='${k}';stRender()"><div class="l">${ic} ${l} · ${P[0]}</div><div class="n">${v}</div><div class="d">${k==='tool_done'&&r.kpi.tool_failed.value?`<span class="dn">❌ ${r.kpi.tool_failed.value} lỗi</span> · `:''}${k==='followers'?'<span class="mut">đọc trực tiếp từ Facebook</span>':dd}</div></div>`}).join('');
+ const lab=(STM.find(m=>m[0]===STA.metric)||[])[1];const sc=$('st-scope');
+ $('st-ctitle').textContent=`${lab} theo ${({day:'ngày',week:'tuần',month:'tháng'})[r.gran]} – ${sc.options[sc.selectedIndex].text.replace(/^[🌐📁] /,'')}`;
+ $('st-crange').textContent=`${r.labels[0]} → ${r.labels[r.labels.length-1]}`;
+ stChart($('st-chart'),r.labels,r.series.map(s=>s[STA.metric]||0),STA.metric==='followers');
+ $('st-cur').textContent=`(${P[0].toLowerCase()} · ${r.ranges[r.ranges.length-1][0].split('-').reverse().slice(0,2).join('/')}${r.gran!=='day'?' → '+r.ranges[r.ranges.length-1][1].split('-').reverse().slice(0,2).join('/'):''})`;
+ stTable()}
+const STC=[['name','Page'],['followers','Follow'],['views','Lượt xem'],['reach','Người xem'],['engage','Tương tác'],['video','Xem video'],['net','Follow ròng'],['posts','Bài FB'],['interactions','Cảm xúc+BL+Chia sẻ'],['tool_done','SuperPage đăng'],['last_post','Đăng gần nhất'],['next_post','Sắp đăng']];
+function stTable(){const r=STA.data;if(!r)return;const q=($('st-q').value||'').toLowerCase();
+ $('st-th').innerHTML='<tr>'+STC.map(([k,l])=>`<th class="${STA.sort===k?'on':''}" onclick="stSort('${k}')">${k==='name'&&STA.by==='group'?'Nhóm':l}${STA.sort===k?(STA.dir<0?' ▾':' ▴'):''}</th>`).join('')+'</tr>';
+ const sel=$('st-sort'),cur=STA.sort+':'+STA.dir;if(sel&&[...sel.options].some(o=>o.value===cur))sel.value=cur;else if(sel)sel.selectedIndex=-1;
+ const rows=r.rows.filter(x=>(x.name||'').toLowerCase().includes(q)).sort(stCmp);
+ $('st-tb').innerHTML=rows.map(x=>`<tr class="cl" onclick="stDrill('${STA.by==='group'?'group:':'page:'}${esc(x.key)}')"><td>${STA.by==='group'?`📁 <b>${esc(x.name)}</b> <span class="mut small">${x.n_pages} Page</span>`:`<div class="row" style="gap:8px;flex-wrap:nowrap"><img class="av fit" src="${esc(x.picture||'')}" onerror="this.style.visibility='hidden'"><span>${esc(x.name)}</span></div>`}</td>
+  <td>${nf(x.followers)}</td><td>${stCell(x,'views','<b>','</b>')}${x.trend!=null&&!stPend('views',x)?` <span class="small ${x.trend>=0?'up':'dn'}">${x.trend>=0?'▲':'▼'}${Math.abs(x.trend)}%</span>`:''}</td><td>${stCell(x,'reach')}</td><td>${stCell(x,'engage')}</td><td>${stCell(x,'video')}</td>
+  <td class="${x.net>0?'up':x.net<0?'dn':''}">${(x.est||[]).includes('net')?'≈':''}${x.net>0?'+':''}${nf(x.net)}</td><td>${nf(x.posts)}</td><td>${nf(x.interactions)}</td><td>${nf(x.tool_done)}${x.tool_failed?` <span class="dn small">❌${x.tool_failed}</span>`:''}</td>
+  <td class="small" title="${x.last_post?tfull(x.last_post):''}">${x.last_post?ago(x.last_post):'<span class="mut">chưa có</span>'}</td><td class="small" title="${x.next_post?tfull(x.next_post):''}">${x.next_post?fmt(x.next_post):'<span class="mut">—</span>'}</td></tr>`).join('')||`<tr><td colspan="${STC.length}" class="mut">Chưa có dữ liệu.</td></tr>`}
+function stPend(k,x){const r=STA.data;return r&&(r.pending||[]).includes(k)&&!(x.est||[]).includes(k)}
+function stCell(x,k,a='',b=''){if(stPend(k,x))return x[k]?`<span class="mut" title="Facebook đang tính dở (ngày giờ Mỹ)">≈${nf(x[k])}</span>`:'<span class="mut" title="Facebook chưa chốt số liệu hôm nay">⏳</span>';return a+((x.est||[]).includes(k)?'<span title="Tạm tính">≈</span>':'')+nf(x[k])+b}
+function stSort(k){STA.dir=STA.sort===k?-STA.dir:(['name','next_post'].includes(k)?1:-1);STA.sort=k;stSaveSort();stTable()}
+function stSortPick(v){const[k,d]=v.split(':');STA.sort=k;STA.dir=+d;stSaveSort();stTable()}
+function stSaveSort(){try{localStorage.setItem('sp_st_sort',STA.sort+':'+STA.dir)}catch(e){}}
+/* So sánh: tên theo tiếng Việt; ô trống (chưa đăng / chưa có lịch / chưa có Δ%) luôn xếp cuối,
+   riêng "Lâu chưa đăng nhất" thì Page CHƯA TỪNG đăng lên đầu. Hoà nhau → xếp theo tương tác rồi tên. */
+function stCmp(a,b){const k=STA.sort,d=STA.dir,va=a[k],vb=b[k];
+ if(k==='name')return (a.name||'').localeCompare(b.name||'','vi',{numeric:true,sensitivity:'base'})*d;
+ const na=va==null||(k==='last_post'&&!va),nb=vb==null||(k==='last_post'&&!vb);
+ if(na||nb){if(na&&nb)return tie(a,b);const first=(k==='last_post'&&d>0);return (na?-1:1)*(first?1:-1)}
+ return (va-vb)*d||tie(a,b)}
+const tie=(a,b)=>(b.engage-a.engage)||(b.interactions-a.interactions)||(a.name||'').localeCompare(b.name||'','vi',{numeric:true});
+function ago(t){const s=Math.max(0,Date.now()/1000-t);return s<60?'vừa xong':s<3600?Math.floor(s/60)+' phút trước':s<86400?Math.floor(s/3600)+' giờ trước':s<86400*30?Math.floor(s/86400)+' ngày trước':fmt(t)}
+function stDrill(v){const el=$('st-scope');if(![...el.options].some(o=>o.value===v))return;el.value=v;if(v.startsWith('group:')){STA.by='page';$('st-by').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.v==='page'))}document.querySelector('main').scrollTop=0;stLoad()}
+async function stRefresh(b){await busy(b,async()=>{const r=await post('/api/stats/refresh',{scope:$('st-scope').value});toast(r.running?'Đang cập nhật rồi – chờ chút nhé':`Đang lấy số liệu ${r.n} Page…`);setTimeout(stLoad,800)})}
+/* Biểu đồ cột (1 chuỗi số liệu – tên ở tiêu đề, không cần chú thích). Tổng follow → đường. */
+function stChart(box,labels,vals,asLine){const W=box.clientWidth||800,H=box.clientHeight||260,L=52,R=12,T=14,B=28,iw=W-L-R,ih=H-T-B,n=vals.length;
+ let mx=Math.max(0,...vals),mn=Math.min(0,...vals);if(asLine){const nz=vals.filter(v=>v>0);mn=nz.length?Math.min(...nz)*0.98:0;mx=Math.max(mx,mn+1)}if(mx===mn)mx=mn+1;
+ const step=(()=>{const raw=(mx-mn)/4,p=Math.pow(10,Math.floor(Math.log10(raw||1))),f=raw/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p})();
+ const y0=Math.floor(mn/step)*step,y1=Math.ceil(mx/step)*step,Y=v=>T+ih-(v-y0)/(y1-y0||1)*ih,bw=iw/n,base=Y(Math.max(0,y0));
+ let g='';for(let v=y0;v<=y1+1e-9;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#26262b" stroke-width="1"/><text x="${L-8}" y="${Y(v)+4}" fill="#7d7d86" font-size="11" text-anchor="end">${sn(v)}</text>`;
+ const every=Math.ceil(n/(iw/52));let xl='';labels.forEach((l,i)=>{if((n-1-i)%every===0)xl+=`<text x="${L+bw*i+bw/2}" y="${H-8}" fill="#7d7d86" font-size="11" text-anchor="middle">${esc(l)}</text>`});
+ let m='';if(asLine){const pts=vals.map((v,i)=>[L+bw*i+bw/2,Y(v)]);m=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#FF7A00" stroke-width="2" stroke-linejoin="round"/>`+pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#FF7A00" stroke="#141416" stroke-width="2" data-i="${i}" class="dot"/>`).join('')}
+ else vals.forEach((v,i)=>{const w=Math.max(2,bw*0.64-2),x=L+bw*i+(bw-w)/2,y=Y(Math.max(v,0)),h=Math.abs(Y(v)-base),r=Math.min(4,w/2,h);if(!h)return;
+  m+=v>=0?`<path d="M${x},${base} v${-(h-r)} q0,${-r} ${r},${-r} h${w-2*r} q${r},0 ${r},${r} v${h-r} z" fill="${i===n-1?'#FF7A00':'#C25E0A'}" class="bar" data-i="${i}"/>`:`<rect x="${x}" y="${base}" width="${w}" height="${h}" rx="2" fill="#8a3b3b" class="bar" data-i="${i}"/>`});
+ const last=vals[n-1];const lab=asLine?'':`<text x="${L+bw*(n-1)+bw/2}" y="${Math.min(Y(Math.max(last,0)),base)-6}" fill="#F4F4F5" font-size="12" font-weight="700" text-anchor="middle">${last?sn(last):''}</text>`;
+ const hit=vals.map((v,i)=>`<rect x="${L+bw*i}" y="${T}" width="${bw}" height="${ih}" fill="transparent" data-i="${i}" class="hit"/>`).join('');
+ box.querySelector('svg')?.remove();box.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}<line x1="${L}" x2="${W-R}" y1="${base}" y2="${base}" stroke="#3a3a40"/>${m}${lab}${xl}<line class="cross" x1="0" x2="0" y1="${T}" y2="${T+ih}" stroke="#55555c" stroke-dasharray="3 3" style="display:none"/>${hit}</svg>`);
+ const tip=box.querySelector('.tip'),svg=box.querySelector('svg'),cross=svg.querySelector('.cross');
+ svg.querySelectorAll('.hit').forEach(h=>{h.onmouseenter=()=>{const i=+h.dataset.i,cx=L+bw*i+bw/2;tip.innerHTML=`${esc(labels[i])}<br><b>${nf(vals[i])}</b>`;tip.style.display='block';
+   tip.style.left=Math.min(W-tip.offsetWidth-4,Math.max(0,cx-tip.offsetWidth/2))+'px';tip.style.top=Math.max(0,Y(Math.max(vals[i],0))-tip.offsetHeight-10)+'px';
+   if(asLine){cross.setAttribute('x1',cx);cross.setAttribute('x2',cx);cross.style.display=''}svg.querySelectorAll('.bar').forEach(b=>b.style.opacity=b.dataset.i==i?1:.55)};
+  h.onmouseleave=()=>{tip.style.display='none';cross.style.display='none';svg.querySelectorAll('.bar').forEach(b=>b.style.opacity=1)}})}
+window.addEventListener('resize',()=>{if(STA.data&&$('s-stats').classList.contains('on'))stRender()});
+
+/* ---------- 🌐 Proxy ---------- */
+chips('px-mode',0);
+const pxSel=()=>[...document.querySelectorAll('.pxchk:checked')].map(c=>+c.value);
+async function pxLoad(){let r;try{r=await get('/api/proxies')}catch(e){return}const it=r.items;$('px-n').textContent=it.length;
+ const ok=it.filter(x=>x.status==='ok').length,bad=it.filter(x=>x.status==='bad').length;
+ $('px-sum').innerHTML=`🟢 ${ok} sống · 🔴 ${bad} lỗi · ${r.pages_with}/${r.pages_total} Page có proxy${r.checking?' · ⏳ đang kiểm tra…':''}${r.held&&r.held.posts?` · <span class="err">⏸ ${r.held.posts} bài của ${r.held.pages} Page đang bị giữ vì proxy chết – đổi proxy cho các Page đó (Chia proxy → Chỉ dùng proxy đang sống)</span>`:''}`;
+ const SV={ok:'<span class="tag done">🟢 Sống</span>',bad:'<span class="tag failed">🔴 Lỗi</span>',new:'<span class="tag">⏳ Chưa kiểm tra</span>'};
+ $('px-tb').innerHTML=it.map(x=>`<tr style="${x.enabled?'':'opacity:.5'}"><td><input type="checkbox" class="pxchk" value="${x.id}"></td><td><code>${esc(x.label)}</code>${x.enabled?'':' <span class="tag">tắt</span>'}</td>
+  <td>${SV[x.status]||x.status}${x.error?`<div class="err small">${esc(x.error)}</div>`:''}</td><td>${x.latency?x.latency+' ms':'—'}</td><td>${esc(x.exit_ip||'—')}</td><td>${x.n_pages}${x.n_tokens?`<div class="small mut">${x.n_tokens} token</div>`:''}</td><td class="small mut">${x.checked?fmt(x.checked):'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="mut">Chưa có proxy.</td></tr>';
+ if(r.checking&&$('s-proxy').classList.contains('on'))setTimeout(pxLoad,2500)}
+async function pxAdd(b){const t=$('px-text').value.trim();if(!t)return toast('Dán danh sách proxy',1);
+ await busy(b,async()=>{const r=await post('/api/proxies/add',{text:t});$('px-addmsg').innerHTML=`Đã thêm <b>${r.added}</b>${r.dup?`, bỏ ${r.dup} trùng`:''}${r.errors.length?`<div class="err">${r.errors.map(esc).join('<br>')}</div>`:''}`;
+  if(r.added)$('px-text').value='';load();setTimeout(pxLoad,300);setTimeout(pxLoad,4000)})}
+async function pxAct(a,ids,b){if(['delete','disable','enable'].includes(a)&&!ids.length)return toast('Chưa tick proxy nào',1);
+ await busy(b,async()=>{await post('/api/proxies/action',{action:a,ids});toast(a==='check'?'Đang kiểm tra proxy…':'Đã cập nhật');await load();pxLoad();if(a==='check')setTimeout(pxLoad,1500)})}
+async function pxAssign(b){const ids=picked('pk-proxy');if(!ids.length)return toast('Chọn Page',1);
+ await busy(b,async()=>{const r=await post('/api/proxies/action',{action:'assign',page_ids:ids,mode:chipVal('px-mode')[0],only_ok:$('px-okonly').checked});
+  $('px-amsg').innerHTML=`✅ Đã gán proxy cho <b>${r.assigned}</b> Page · ${r.proxies} proxy, mỗi proxy ${r.min===r.max?r.min:r.min+'–'+r.max} Page`;await load();pxLoad()})}
+async function pxUnassign(){const ids=picked('pk-proxy');if(!ids.length)return toast('Chọn Page',1);if(!confirm(`Bỏ proxy khỏi ${ids.length} Page? Các Page này sẽ đăng bằng mạng thường.`))return;
+ await post('/api/proxies/action',{action:'unassign',page_ids:ids});toast('Đã bỏ proxy');await load();pxLoad()}
+/* ---------- 🔑 Gắn proxy cho token ---------- */
+async function acLoad(){let r;try{r=await get('/api/accounts')}catch(e){return}const it=r.items;$('ac-n').textContent=it.length;$('ac-auto').checked=!!r.auto;
+ const withp=it.filter(a=>a.proxy_id).length;$('ac-sum').innerHTML=it.length?`${withp}/${it.length} token có proxy`:'';
+ const sel=new Set([...document.querySelectorAll('.acchk:checked')].map(c=>+c.value));
+ $('ac-tb').innerHTML=it.map(a=>`<tr><td><input type="checkbox" class="acchk" value="${a.id}" ${sel.has(a.id)?'checked':''}></td>
+  <td><b>${esc(a.name||'Token')}</b>${a.uid?` <span class="mut small">ID ${esc(a.uid)}</span>`:''}<div class="small mut mono">${esc(a.token_mask)}</div></td>
+  <td>${a.pages_now||0}</td>
+  <td>${a.proxy_id?`<span class="small ${a.proxy_status==='bad'?'err':''}">${a.proxy_status==='bad'?'🔴':a.proxy_status==='ok'?'🟢':'⏳'} ${esc((a.proxy_label||'#'+a.proxy_id).replace(/^\w+:\/\/([^@]*@)?/,''))}</span>${a.proxy_enabled?'':' <span class="mut small">(đang tắt)</span>'}`:'<span class="mut small">— mạng thường</span>'}</td>
+  <td>${a.status==='ok'?'<span class="tag done">Đã đồng bộ</span>':a.status==='error'?`<span class="tag failed" title="${esc(a.error)}">Lỗi</span> <span class="small err">${esc((a.error||'').slice(0,80))}</span>`:'<span class="tag">Chưa đồng bộ</span> <span class="small mut">bấm 🔄 Đồng bộ</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">Chưa có token nào – nạp token ở mục Fanpage.</td></tr>'}
+function acSel(){return [...document.querySelectorAll('.acchk:checked')].map(c=>+c.value)}
+async function acAssign(b){const ids=acSel();if(!ids.length)return toast('Tick chọn token (ô đầu bảng = chọn tất cả)',1);
+ await busy(b,async()=>{const r=await post('/api/accounts/action',{action:'assign',ids,mode:chipVal('ac-mode')[0],only_ok:$('ac-okonly').checked,override:$('ac-over').checked});
+  $('ac-msg').innerHTML=`✅ Đã gắn proxy cho <b>${r.assigned}</b> token · ${r.proxies} proxy, mỗi proxy ${r.min===r.max?r.min:r.min+'–'+r.max} token · <b>${r.pages}</b> Page dùng proxy theo token`;await load();acLoad();pxLoad()})}
+async function acAct(a,b){const ids=acSel();if(!ids.length)return toast('Chọn token',1);
+ if(a==='unassign'&&!confirm(`Bỏ proxy khỏi ${ids.length} token? Các Page đang dùng proxy theo token này sẽ đăng bằng mạng thường.`))return;
+ if(a==='delete'){const np=ids.reduce((s,id)=>s+(+(document.querySelector(`.acchk[value="${id}"]`).closest('tr').children[2].textContent)||0),0);
+  if(!confirm(`Xoá ${ids.length} token VÀ TOÀN BỘ Page của các token này${np?` (${np} Page)`:''}?\n\n• Page bị xoá khỏi SuperPage, bài CHƯA ĐĂNG của các Page đó bị huỷ.\n• Bài đã đăng trên Facebook không bị ảnh hưởng.\n• Token chưa đồng bộ: tool hỏi Facebook danh sách Page của token rồi mới xoá.\n• Page cũng thuộc token khác (chưa xoá) được giữ lại.`))return;
+  await busy(b,async()=>{const r=await post('/api/accounts/action',{action:'delete',ids});
+   toast(`Đã xoá ${r.tokens} token + ${r.pages} Page`);if(r.unknown&&r.unknown.length)toast(`Không đọc được danh sách Page của: ${r.unknown.join(', ')} (token hết hạn?) – xoá Page đó ở mục Fanpage`,1);
+   await load();acLoad();pxLoad()});return}
+ await post('/api/accounts/action',{action:a,ids});toast('Đã xong');await load();acLoad();pxLoad()}
+async function acAuto(on){await post('/api/accounts/action',{action:'auto',on});toast(on?'Token nạp mới sẽ tự được gắn proxy':'Đã tắt tự gắn proxy cho token mới')}
+async function acSync(b){await busy(b,async()=>{const r=await post('/api/pages/refresh',{});toast(`Đã đồng bộ: ${r.added} Page`);(r.msgs||[]).filter(m=>m.startsWith('❌')).slice(0,3).forEach(m=>toast(m,1));await load();acLoad();pxLoad()})}
+function proxyCell(p){if(!p.proxy_id)return '<span class="mut small">—</span>';const x=(ST.proxies||[]).find(y=>y.id===p.proxy_id);if(!x)return '<span class="mut small">—</span>';
+ return `<span class="small ${x.status==='bad'?'err':''}" title="${esc(x.label)}">${x.status==='bad'?'🔴':x.status==='ok'?'🟢':'⏳'} ${esc(x.label.replace(/^\w+:\/\/([^@]*@)?/,''))}${p.proxy_src==='token'?' <span class="mut">· theo token</span>':''}</span>`}
+
+
+/* ---------- 🩺 Báo lỗi Fanpage ---------- */
+const DGC={app:'🧩 App die',token:'🔑 Token tài khoản die',bm:'🏢 BM die',page:'📄 Lỗi riêng Page',perm:'⚠️ Thiếu quyền',net:'❓ Chưa xác định',other:'❓ Lỗi khác'};
+const DGS={dead:'DIE',ok:'Sống',warn:'Cảnh báo',unknown:'Chưa rõ','':'Chưa kiểm tra'};
+let DG=null,DGT=null;
+function goTab(t){const a=document.querySelector(`nav a[data-t="${t}"]`);if(a)a.click()}
+function dgSt(s){return `<span class="dgs ${s||'unknown'}">${s==='dead'?'🔴':s==='ok'?'🟢':s==='warn'?'🟠':'⚪'} ${DGS[s||'']}</span>`}
+function dgAgo(t){if(!t)return 'chưa kiểm tra lần nào';const m=Math.round((Date.now()/1000-t)/60);return m<1?'vừa xong':m<60?m+' phút trước':m<1440?Math.round(m/60)+' giờ trước':fmt(t)}
+function dgBadge(){const d=ST&&ST.diag;if(!d)return;const n=d.apps_dead+d.tokens_dead+d.bms_dead+d.pages_dead,b=$('dgbadge');b.style.display=n?'':'none';b.textContent=n;b.title=`${d.apps_dead} App · ${d.tokens_dead} token · ${d.bms_dead} BM · ${d.pages_dead} Page die`}
+chips('dg-pf',0,()=>DG&&dgPages());
+async function dgLoad(){let r;try{r=DG=await get('/api/diag')}catch(e){return}const s=r.summary,pr=r.progress;
+ $('dg-auto').checked=r.auto;$('dg-every').value=String(r.every_h);
+ $('dg-last').innerHTML=`Lần kiểm tra gần nhất: <b>${dgAgo(s.last)}</b>`;
+ const run=pr.running;$('dg-run').disabled=run;$('dg-prog').style.display=run?'':'none';
+ if(run)$('dg-prog').innerHTML=`<span class="live"></span>${esc(pr.step)}… ${pr.done}/${pr.total}`;
+ const k=(lbl,dead,tot,extra,anchor)=>`<div class="k2 ${tot?(dead?'bad':'good'):''}" onclick="document.getElementById('${anchor}').scrollIntoView({behavior:'smooth'})"><div class="l">${lbl}</div><div class="n">${dead?dead+' die':(tot?'Ổn':'—')}</div><div class="d">${tot?`${tot} ${extra}`:'chưa có dữ liệu'}</div></div>`;
+ $('dg-kpi').innerHTML=k('🧩 Ứng dụng (App)',s.apps_dead,s.apps,'App','dg-apps')+k('🔑 Token tài khoản',s.tokens_dead,s.tokens,'token','dg-toks')+k('🏢 BM',s.bms_dead,s.bms,'BM','dg-bms')+k('📄 Page',s.pages_dead,s.pages,`Page${s.pages_warn?` · ${s.pages_warn} cảnh báo`:''}`,'dg-pages');
+ $('dg-apps').innerHTML=r.apps.map(x=>`<tr class="${x.status}"><td><b>${esc(x.name||'(không tên)')}</b><div class="small mut mono">ID ${esc(x.id)}</div></td><td>${dgSt(x.status)}</td><td class="small">${esc(x.reason||'')}${x.code?` <span class="mut">[${esc(x.code)}]</span>`:''}${x.status==='dead'?'<div class="fix">→ Tạo App mới ở developers.facebook.com, lấy token mới bằng App mới rồi nạp lại</div>':''}</td><td>${x.n_tokens}</td><td>${x.n_pages}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">Chưa có dữ liệu – bấm 🩺 Kiểm tra ngay.</td></tr>';
+ $('dg-toks').innerHTML=r.accounts.map(a=>`<tr class="${a.dg_status}"><td><b>${esc(a.name||'Token')}</b>${a.uid?` <span class="mut small">ID ${esc(a.uid)}</span>`:''}<div class="small mut mono">${esc(a.token_mask||'')}</div></td><td class="small">${esc(a.app_name||'')}${a.app_id?`<div class="mut mono">${esc(a.app_id)}</div>`:''}</td><td>${dgSt(a.dg_status)}${a.dg_expires?`<div class="small mut">hạn ${new Date(a.dg_expires*1000).toLocaleDateString('vi')}</div>`:''}</td><td class="small">${esc(a.dg_reason||'')}${a.dg_code?` <span class="mut">[${esc(a.dg_code)}]</span>`:''}${a.dg_status==='dead'||a.dg_status==='warn'?`<div class="fix">→ ${esc(dgFix(a.dg_reason))}</div>`:''}</td><td>${a.n_pages}${a.n_dead?` <span class="err">(${a.n_dead} lỗi)</span>`:''}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">Chưa có token nào.</td></tr>';
+ $('dg-bms').innerHTML=r.bms.map(x=>`<tr class="${x.status}"><td><b>${esc(x.name||'(không đọc được tên)')}</b><div class="small mut mono">ID ${esc(x.id)}</div></td><td>${dgSt(x.status)}</td><td class="small">${esc(x.reason||'')}${x.code?` <span class="mut">[${esc(x.code)}]</span>`:''}${x.status==='dead'?'<div class="fix">→ Kháng nghị ở business.facebook.com → Business Support Home, hoặc chuyển Page sang BM khác</div>':''}</td><td>${x.n_pages}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">Chưa thấy BM nào (Page cá nhân, hoặc chưa kiểm tra).</td></tr>';
+ dgPages();if(ST){ST.diag=s;dgBadge()}
+ clearTimeout(DGT);if(run&&$('s-diag').classList.contains('on'))DGT=setTimeout(dgLoad,2000)}
+function dgFix(r){r=(r||'').toLowerCase();
+ if(r.includes('checkpoint'))return 'Đăng nhập facebook.com bằng tài khoản này, xác minh xong rồi lấy token mới, dán vào Fanpage → Nạp Page';
+ if(r.includes('mật khẩu'))return 'Đăng nhập lại, lấy token mới, dán vào Fanpage → Nạp Page';
+ if(r.includes('vô hiệu')||r.includes('khoá'))return 'Kháng nghị tài khoản, hoặc thêm admin khác cho Page rồi nạp token của admin đó';
+ if(r.includes('thiếu quyền'))return 'Tạo lại token và tick đủ quyền';
+ if(r.includes('sắp hết hạn'))return 'Lấy token mới trước khi hết hạn';
+ if(r.includes('app'))return 'Tạo App mới, lấy token mới bằng App mới';
+ if(r.includes('quản trị'))return 'Cấp lại quyền quản trị Page cho tài khoản rồi nạp lại token';
+ return 'Lấy token mới, dán vào Fanpage → Nạp Page'}
+function dgPages(){const f=chipVal('dg-pf')[0]||'';let ps=DG.pages;
+ if(f)ps=ps.filter(p=>f==='other'?!['app','token','bm','page'].includes(p.dg_cause):p.dg_cause===f);
+ const ord={dead:0,warn:1,unknown:2};ps=[...ps].sort((a,b)=>(ord[a.dg_status]-ord[b.dg_status])||(a.name||'').localeCompare(b.name||'','vi',{numeric:true}));
+ $('dg-pn').textContent=DG.pages.length;
+ $('dg-pages').innerHTML=ps.map(p=>`<tr class="${p.dg_status}"><td><a href="https://facebook.com/${p.id}" target="_blank" style="color:var(--txt)"><b>${esc(p.name)}</b></a><div class="small mut">${p.id}${p.grp?' · 📁 '+esc(p.grp):''}</div></td><td>${dgSt(p.dg_status)}<div class="small" style="margin-top:3px">${esc(DGC[p.dg_cause]||'')}</div></td><td class="small">${esc(p.dg_reason||'')}${p.dg_code?` <span class="mut">[${esc(p.dg_code)}]</span>`:''}${p.dg_fix?`<div class="fix">→ ${esc(p.dg_fix)}</div>`:''}</td><td class="small">${esc(p.acc_name||'—')}</td><td class="small">${p.biz_id?esc(p.biz_name||p.biz_id):'<span class="mut">—</span>'}</td></tr>`).join('')||`<tr><td colspan="5" class="mut">${DG.checked_pages?'✅ Không có Page nào lỗi.':'Chưa kiểm tra – bấm 🩺 Kiểm tra ngay.'}</td></tr>`}
+async function dgRun(b){await busy(b,async()=>{await post('/api/diag/run',{});toast('Đang kiểm tra App / token / BM / Page…');setTimeout(dgLoad,600)})}
+async function dgSet(){await post('/api/diag/settings',{auto:$('dg-auto').checked,every_h:+$('dg-every').value});toast('Đã lưu')}
+async function dgExport(b){await busy(b,async()=>{const r=await post('/api/diag/export',{});toast('Đã xuất: '+r.path)})}
+/* ---------- 📑 Excel ---------- */
+let XL={path:null,ok:false};
+chips('xl-kind',0,xlStale);chips('xl-plat',1,xlStale);chips('xl-spread',0,()=>{xlStale();xlHint()});
+chips('xl-smode',0,()=>{$('xl-atbox').style.display=chipVal('xl-smode')[0]==='at'?'':'none';xlStale();xlHint()});
+chips('xl-gapc',0,()=>{const v=chipVal('xl-gapc')[0];$('xl-gapbox').style.display=v==='x'?'':'none';if(v!=='x')$('xl-gap').value=v;xlStale();xlHint()});
+function xlHint(){const g=+$('xl-gap').value||120,np=picked('pk-excel').length,now=chipVal('xl-smode')[0]==='now';
+ const st=now?'ngay khi bấm "Bắt đầu đăng"':($('xl-start').value?new Date($('xl-start').value).toLocaleString('vi',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'giờ hẹn');
+ const gs=g%60?g+' phút':(g/60)+' tiếng',same=chipVal('xl-spread')[0]==='same';
+ $('xl-hint').innerHTML=`Bắt đầu <b>${st}</b>, mỗi Page đăng <b>1 video / ${gs}</b> theo đúng thứ tự dòng trong file.`
+  +(np>1?(same?` ${np} Page đăng cùng lúc (tool tải lên tối đa vài video song song).`:` ${np} Page được rải đều: Page sau đăng sau Page trước khoảng <b>${Math.max(1,Math.round(g/np))} phút</b>, không dồn cục.`):'')
+  +` Chỉ đăng trong khung ${$('xl-wf').value||'00:00'}–${$('xl-wt').value||'24:00'}.`}
+async function xlPick(b){await busy(b,async()=>{const r=await post('/api/bulkv/pick_folder');if(r.folder){$('xl-base').value=r.folder;xlStale()}})}
+$('s-excel').addEventListener('input',e=>{if(e.target.id!=='xl-name')xlStale()});
+function xlStale(){XL.ok=false;$('xl-create').disabled=true;$('xl-prev').style.opacity=.45;if(typeof xlHint==='function')xlHint()}
+(()=>{const t=new Date(Date.now()+10*60e3-new Date().getTimezoneOffset()*60e3);$('xl-start').value=t.toISOString().slice(0,16)})();
+async function xlTemplate(b){const ids=picked('pk-excel');if(!ids.length)return toast('Chọn Page ở bước 1 trước khi xuất file mẫu',1);
+ await busy(b,async()=>{const r=await post('/api/excel/template',{page_ids:ids,per_page:$('xl-perpage').value});toast(`Đã tạo file mẫu cho ${r.n_pages} Page (${r.n_rows} dòng sẵn) và mở bằng Excel:\n${r.path}`)})}
+async function xlUpload(i){if(!i.files.length)return;const f=(await up(i))[0];XL.path=f.path;$('xl-fname').innerHTML=`📄 <b style="color:var(--txt)">${esc(f.name)}</b> – bấm "Kiểm tra file" (sửa file thì chọn lại file)`;xlStale()}
+function xlBody(){const st=$('xl-start').value;return{path:XL.path,base_folder:$('xl-base').value.trim(),start_mode:chipVal('xl-smode')[0],spread:chipVal('xl-spread')[0],kind:chipVal('xl-kind')[0],platforms:chipVal('xl-plat'),
+ caption:$('xl-cap').value,suffix:$('xl-sfx').checked,suffix_pool:($('bv-pool')||{}).value||'',first_comments:$('xl-first').value,
+ start:st?Math.floor(new Date(st).getTime()/1000):null,gap_min:$('xl-gap').value,jitter_min:$('xl-jit').value,per_day:$('xl-perday').value,
+ win_from:$('xl-wf').value,win_to:$('xl-wt').value,page_ids:picked('pk-excel'),skip_invalid:$('xl-skipinv').checked,skip_bad:$('xl-skipbad').checked,append:$('xl-append').checked,seed:XL.seed}}
+async function xlPreview(b){if(!XL.path)return toast('Chọn file Excel trước',1);
+ await busy(b,async()=>{const r=await post('/api/excel/preview',xlBody());XL.seed=r.seed;XL.ok=!r.blocked&&r.n_posts>0;XL.last=r;
+  $('xl-prevcard').style.display='';$('xl-prev').style.opacity=1;$('xl-create').disabled=!XL.ok;
+  $('xl-prev').innerHTML=`<div class="bvstat"><div><b>${r.ok_rows}</b><span>/ ${r.total_rows} dòng hợp lệ${r.blank_rows?` · bỏ qua ${r.blank_rows} dòng chưa điền video`:''}</span></div><div><b style="color:${r.n_bad?'var(--bad)':'var(--ok)'}">${r.n_bad}</b><span>dòng lỗi${r.blocked?' – đang chặn tạo lịch':''}</span></div>
+   <div><b>${r.n_posts}</b><span>bài · ${r.n_pages||0} Page</span></div><div><b>${r.n_days||0}</b><span>ngày${r.last?' · tới '+fmt(r.last):''}</span></div></div>
+   ${r.first?`<div class="small">Bài đầu <b>${tfull(r.first)}</b> → bài cuối <b>${tfull(r.last)}</b></div>`:''}
+   ${r.warnings.length?`<ul class="warnlist">${r.warnings.map(w=>`<li>⚠️ ${esc(w)}</li>`).join('')}</ul>`:''}
+   ${r.n_bad?`<label style="color:var(--bad)">Dòng lỗi (sửa trong file rồi chọn lại file)</label><div class="scroll" style="max-height:220px"><table><thead><tr><th>Dòng</th><th>Page</th><th>Video</th><th>Lỗi</th></tr></thead><tbody>${r.bad_rows.map(x=>`<tr><td>${x.row}</td><td>${esc(x.page)}</td><td class="small">${esc(x.video.split(/[\\/]/).pop())}</td><td class="err small">${esc(x.error)}</td></tr>`).join('')}</tbody></table></div>`:''}
+   ${r.sample&&r.sample.length?`<label>${r.sample.length} bài đầu tiên</label><div class="scroll" style="max-height:240px"><table><thead><tr><th>Giờ</th><th>Page</th><th>Video</th><th>Caption</th></tr></thead><tbody>${r.sample.map(x=>`<tr><td>${fmt(x.at)}</td><td>${esc(x.page)} <span class="tag ${x.platform}">${x.platform.toUpperCase()}</span></td><td>${esc(x.video)}</td><td class="mut">${esc(x.caption)}</td></tr>`).join('')}</tbody></table></div>`:''}`})}
+async function xlCreate(b){if(!XL.ok)return toast('Bấm "Kiểm tra file" lại sau khi đổi thiết lập',1);const r0=XL.last;
+ if(!confirm(`Bắt đầu đăng ${r0.n_posts} video cho ${r0.n_pages} Page${chipVal('xl-smode')[0]==='now'?' ngay bây giờ':''}?${r0.n_bad?`\n(Bỏ qua ${r0.n_bad} dòng lỗi)`:''}\n\nSuperPage phải đang mở thì video mới được đăng.`))return;
+ await busy(b,async()=>{const r=await post('/api/excel/create',{...xlBody(),name:$('xl-name').value});toast(`✅ Đã bắt đầu chiến dịch #${r.id}: ${r.n} video, video đầu lúc ${fmt(r.first)}. Theo dõi ở 📦 Chia video hàng loạt → Chiến dịch hoặc 🗓 Lịch đăng.`);
+  XL.ok=false;XL.seed=null;$('xl-create').disabled=true;$('xl-prevcard').style.display='none';ST.counts.scheduled=(ST.counts.scheduled||0)+r.n;kpis()})}
+
+/* ---------- 🧯 Báo lỗi ---------- */
+let LOGERR=false;
+async function exportErrors(b){await busy(b,async()=>{const r=await post('/api/errors/export');toast(`Đã tạo file báo lỗi (${r.n_failed} bài lỗi) và mở bằng Notepad:\n${r.path}\nGửi file này cho Claude.`)})}
+function logFilter(on){LOGERR=on;document.querySelectorAll('#log div').forEach(d=>d.style.display=on&&!d.classList.contains('err')?'none':'');document.querySelectorAll('#logf .chip').forEach(c=>c.classList.toggle('on',(c.dataset.v==='err')===on))}
+
+/* ---------- 🔑 Bản quyền ---------- */
+let LIC=null,BOOTED=false;
+function licText(l){if(!l||!l.ok)return'🔒 Chưa kích hoạt';const i=l.info||{};return i.lifetime?'🔑 Bản quyền: vĩnh viễn':`🔑 Bản quyền: còn ${i.days} ngày`}
+function licBadge(){const b=$('licbadge');if(!b||!LIC)return;b.textContent=licText(LIC);const i=LIC.info||{};const soon=LIC.ok&&!i.lifetime&&i.days<=5;b.className='licbadge'+(soon||!LIC.ok?' warn':'');
+ const w=$('licwarn');if(w){w.style.display=soon?'':'none';if(soon)w.innerHTML=`<b>⏰ Key SuperPage còn ${i.days} ngày</b> (hết hạn ${new Date(i.exp*1000).toLocaleDateString('vi')}). <a style="cursor:pointer" onclick="showLicense('',true)">Gia hạn ngay</a> – hết hạn tool sẽ tạm dừng đăng bài.`}}
+function showLicense(msg,renew){const ov=$('licov');ov.style.display='flex';$('lic-mid').textContent=(LIC&&LIC.machine_id)||'…';
+ const m=$('lic-msg');m.style.display=msg?'':'none';m.textContent=String(msg||'').replace(/^🔑\s*/,'');
+ const can=renew&&LIC&&LIC.ok;$('lic-close').style.display=can?'':'none';$('lic-title').textContent=can?'Gia hạn / nhập key mới':'Kích hoạt bản quyền';
+ $('lic-cur').textContent=LIC&&LIC.ok?licText(LIC)+((LIC.info||{}).lifetime?'':` · hết hạn ${new Date(LIC.info.exp*1000).toLocaleDateString('vi')}`):''}
+function hideLicense(){$('licov').style.display='none'}
+async function licCopy(b){const t=$('lic-mid').textContent.trim();try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+ const o=b.innerHTML;b.innerHTML='✅ Đã copy';setTimeout(()=>b.innerHTML=o,1500)}
+async function licBot(b){await busy(b,async()=>{await post('/api/license/open_bot');toast('Đã mở bot @mmoappstore_bot trong trình duyệt / Telegram')})}
+async function licActivate(b){const k=$('lic-key').value.trim();if(!k)return toast('Dán key vào ô trước',1);
+ await busy(b,async()=>{const r=await fetch('/api/license/activate',{method:'POST',headers:{'Content-Type':'application/json',...H},body:JSON.stringify({key:k})});const j=await r.json();
+  if(j.error){const m=$('lic-msg');m.style.display='';m.textContent=j.error;return}
+  LIC=j;licBadge();$('lic-key').value='';hideLicense();toast('✅ Kích hoạt thành công – '+licText(j).replace('🔑 Bản quyền: ',''));if(!BOOTED)startApp()})}
+async function licCheck(){try{const l=await (await fetch('/api/license/status',{headers:H})).json();LIC=l;licBadge();if(!l.ok)showLicense(l.msg)}catch(e){}}
+function startApp(){BOOTED=true;load();pollLog();loadReels();gvLoad();if(window.proInit)proInit()}
+async function boot(){await licCheck();if(LIC&&LIC.ok)startApp()}
+setInterval(licCheck,600000);
+
+boot();
+</script></body></html>

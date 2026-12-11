@@ -1,0 +1,41 @@
+# ===== Dữ liệu cá nhân – KHÔNG BAO GIỜ đưa lên GitHub =====
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+license.key
+.sp_state
+*.key
+*.pem
+.env
+.env.*
+backups/
+nhat_ky*.txt
+console.txt
+loi*.txt
+Ban_gui_khach/
+_ban_cu/
+HUONG_DAN.txt
+HUONG_DAN_KHACH.txt
+
+# ===== Môi trường & sản phẩm build =====
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+release/
+*.spec
+*.exe
+*.zip
+
+# ===== Công cụ / hệ điều hành =====
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
