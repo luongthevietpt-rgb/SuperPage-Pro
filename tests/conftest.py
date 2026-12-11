@@ -229,6 +229,8 @@ def fresh_db():
     db.put("safe_mode", "0")  # Pro: bộ lọc Đăng an toàn tắt trong test cũ (có test riêng ở test_pro.py)
     db.put("rt_last", int(time.time()))  # không tự đo realtime nền
     db.put("update_auto", "0")  # không gọi GitHub trong test
+    from core import safety
+    safety._mem["acct"].clear()  # bộ nhớ giãn cách theo tài khoản không được rò giữa các test
     engine._last.update(daily=today, tick=0, comments=0)
     yield
     for _ in range(100):  # chờ các bài đang đăng dở ở luồng nền xong rồi mới sang test sau
