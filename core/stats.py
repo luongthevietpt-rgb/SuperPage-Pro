@@ -357,6 +357,21 @@ def _realtime(ids, d0, d1):
                     m = out.setdefault((pid, d.isoformat()), {"views": 0, "engage": 0})
                     m["follows"], m["unfollows"] = max(net, 0), max(-net, 0)
         d += timedelta(days=1)
+    # Pro: số đo Realtime 5 phút (phần tăng thêm từng bài, đo liên tục cả ngày) – không cần mốc của ngày hôm trước
+    # → dùng khi lớn hơn (VD ngày đầu sau khi xoá/nạp lại dữ liệu, cách tính trên chỉ có bài đăng trong ngày).
+    rt = {}
+    for r in db.q(f"""SELECT page_id, slot, views, reactions, comments, shares, fdelta FROM rt_slots
+                      WHERE page_id IN ({_in(ids)}) AND slot>=? AND slot<?""",
+                  tuple(ids) + (_midnight(d0), _midnight(d1 + timedelta(days=1)))):
+        a = rt.setdefault((r["page_id"], _local_day(r["slot"])), [0, 0, 0])
+        a[0] += int(r["views"] or 0)
+        a[1] += int(r["reactions"] or 0) + int(r["comments"] or 0) + int(r["shares"] or 0)
+        a[2] += int(r["fdelta"] or 0)
+    for key, (v, e, f) in rt.items():
+        m = out.setdefault(key, {"views": 0, "engage": 0})
+        m["views"], m["engage"] = max(m.get("views", 0), v), max(m.get("engage", 0), e)
+        if f and not (m.get("follows") or m.get("unfollows")):
+            m["follows"], m["unfollows"] = max(f, 0), max(-f, 0)
     return out
 
 

@@ -177,3 +177,25 @@ def test_collect_snapshots_post_metrics_per_day(pages, fake):
     stats.collect_all(engine.usable_pages(), "test")
     r = db.q("SELECT * FROM stats_post_daily WHERE post_id='p1_5'", one=True)
     assert r and r["day"] == date.today().isoformat() and r["reactions"] == 7
+
+
+def test_today_uses_realtime_slots_when_no_baseline(client):
+    """Pro: vừa xoá / nạp lại dữ liệu → chưa có mốc từng bài của hôm qua; Đo lường lấy số Realtime 5 phút đã đo."""
+    db.x("INSERT INTO pages(id,name,token,enabled,followers) VALUES('r1','R1','',1,620)")
+    today = date.today()
+    _put("r1", today.isoformat(), views=0, reach=0, engage=0, video=0, follows=0, unfollows=0)  # Facebook chưa chốt
+    # bài cũ: chỉ có ảnh chụp hôm nay → cách tính cũ không tính được
+    db.x("INSERT INTO stats_posts(id,page_id,created,day,views) VALUES('O','r1',?,?,9000)",
+         (_mid(today) - 5 * 86400, (today - timedelta(days=5)).isoformat()))
+    db.x("INSERT INTO stats_post_daily(post_id,page_id,day,views,reactions,comments,shares) VALUES('O','r1',?,9000,10,0,0)",
+         (today.isoformat(),))
+    for i, (v, r, f) in enumerate([(1200, 30, 2), (800, 10, -1), (2000, 40, 3)]):
+        db.x("INSERT INTO rt_slots(page_id,slot,views,reactions,comments,shares,followers,fdelta,new_posts) "
+             "VALUES('r1',?,?,?,1,1,620,?,0)", (_mid(today) + 300 * (i + 1), v, r, f))
+    # slot của hôm qua không được cộng vào hôm nay
+    db.x("INSERT INTO rt_slots(page_id,slot,views,reactions,comments,shares,followers,fdelta,new_posts) "
+         "VALUES('r1',?,99999,0,0,0,620,0,0)", (_mid(today) - 300,))
+    k = client.get("/api/stats?scope=page:r1&gran=day").json["kpi"]
+    assert k["views"]["value"] == 4000 and k["views"]["est"]
+    assert k["engage"]["value"] == 86 and k["engage"]["est"]
+    assert k["net"]["value"] == 4 and k["net"]["est"]

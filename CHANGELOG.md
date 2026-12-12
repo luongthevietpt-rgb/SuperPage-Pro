@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 3.0.1
+
+**Sửa lỗi**
+- Đo lường: số "hôm nay" (lượt xem, tương tác, follow ròng) bị thấp bất thường (VD ≈46 trong khi Realtime đo được hàng chục nghìn) khi chưa có mốc số liệu từng bài của hôm qua – thường gặp ngày đầu tiên sau khi cài mới / xoá dữ liệu. Giờ Đo lường dùng luôn số Realtime 5 phút đã đo trong ngày, lấy số lớn hơn giữa các cách tính; số chính thức của Facebook vẫn thay thế khi đã chốt.
+
 ## 3.0.0 – SuperPage Pro
 
 Nâng cấp từ SuperPage 2.3.0 (dùng chung dữ liệu, key bản quyền cũ vẫn dùng được).
