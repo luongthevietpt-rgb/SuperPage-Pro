@@ -172,7 +172,15 @@
 <ol>
  <li>Chat <code>@BotFather</code> → <code>/newbot</code> → lấy token bot → mục <b>Telegram</b> → dán → Lưu.</li>
  <li>Nhắn <code>/id</code> cho bot để lấy Chat ID → điền vào ô <b>ID người được phép điều khiển</b> → Lưu → <b>Gửi thử</b>.</li>
- <li>Bot báo cáo hằng ngày, báo khi Page/token die, khi có bản cập nhật; có bàn phím lệnh: báo cáo, danh sách Page, lịch chờ, đăng bài (phải xác nhận), kiểm tra token…</li>
+ <li>Nhắn <code>/menu</code> (hoặc bấm <b>🏠 Bảng điều khiển</b>) để mở <b>bảng điều khiển</b>. Mỗi nút đổi màn hình ngay trong tin nhắn đó:
+  <b>⚡ Realtime</b> (lượt xem 5/60 phút, biểu đồ mini, top Page, nút Đo ngay) · <b>📈 Đo lường</b> (hôm nay, tuần này) ·
+  <b>🗓 Lịch đăng</b> (bài sắp đăng, bài lỗi, <b>Tạm dừng / Tiếp tục</b> toàn bộ lịch, <b>Đăng lại bài lỗi 24h</b>) ·
+  <b>📄 Page</b> (xếp theo lượt xem, lọc theo nhóm, xem chi tiết và <b>bật/tắt</b> từng Page) · <b>🩺 Sức khoẻ</b> ·
+  <b>🛡 Đăng an toàn</b> (đổi mức) · <b>💬 Bình luận</b> · <b>⚙️ Tác vụ nền</b> · <b>🔔 Thông báo</b> · <b>⬆️ Cập nhật</b> (tải & cài bản mới từ xa).</li>
+ <li><b>Đăng bài / AI đăng</b> từ Telegram: gửi nội dung → chọn <b>🌐 Tất cả</b> hoặc <b>📁 một nhóm Page</b> → bấm <b>✅ Xác nhận</b> trong 2 phút. Không xác nhận thì không đăng.</li>
+ <li><b>Tạm dừng lịch</b> (nút ở bot, lệnh <code>/tamdung</code>, hoặc bấm ô <b>Lịch đăng</b> trên thanh trên cùng của app): không bài nào được đăng, lịch giữ nguyên. Khi <b>Tiếp tục</b>, bài đã quá giờ được giãn đều lại, không đăng dồn một lúc.</li>
+ <li><b>Thông báo tự động</b>: báo cáo hằng ngày (kèm số Realtime), bài đăng lỗi, Page/token die, bản cập nhật mới, và <b>🔥 Page đang bùng view</b> khi lượt xem 60 phút vượt ngưỡng bạn đặt (ô ngưỡng ở mục Telegram hoặc màn 🔔 Thông báo của bot; mỗi Page tối đa 1 lần / 6 giờ). Đổi giờ báo cáo: <code>/baocaogio 21:30</code>.</li>
+ <li>An toàn: chỉ ID trong ô <b>ID người được phép</b> mới bấm nút / ra lệnh được, kể cả khi bot nằm trong nhóm chat.</li>
 </ol>
 
 <h2 id="g-data">18. Xoá App / token / Page (xoá sạch)</h2>

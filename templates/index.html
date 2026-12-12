@@ -41,7 +41,7 @@
 </nav>
 <div class="shell">
 <header class="topbar"><div class="crumb"><span id="tb-grp">Tổng quan</span> / <b id="tb-title">Tổng quan</b></div><div class="sp"></div>
- <span class="pill" id="tb-sched" title="Bộ lập lịch đăng bài"><span class="dot"></span><span>…</span></span>
+ <span class="pill" id="tb-sched" title="Bộ lập lịch đăng bài – bấm để tạm dừng / tiếp tục toàn bộ lịch đăng" style="cursor:pointer" onclick="proPause()"><span class="dot"></span><span>…</span></span>
  <span class="pill" id="tb-safe" style="cursor:pointer" onclick="goTab('safe')" title="Đăng an toàn"><span class="dot"></span><span>Đăng an toàn</span></span>
  <span class="pill" id="tb-rt" style="cursor:pointer" onclick="goTab('rt')" title="Realtime 5 phút"><span class="dot"></span><span>Realtime</span></span>
  <span class="pill upd" id="tb-upd" style="display:none" onclick="goTab('update')"><span>⬆️ Có bản mới</span></span>
@@ -505,7 +505,7 @@
 
 <!-- TELEGRAM -->
 <section class="pane" id="s-tele">
- <h1>Bot Telegram</h1><p class="sub">Ra lệnh cho SuperPage từ điện thoại và nhận báo cáo tương tác tự động.</p>
+ <h1>Bot Telegram</h1><p class="sub">Bảng điều khiển SuperPage Pro trên điện thoại và nhận báo cáo tương tác tự động.</p>
  <div class="grid g2">
  <div class="card"><h2>Kết nối</h2>
   <div class="help"><ol><li>Mở Telegram, chat với <b>@BotFather</b> → gõ <code>/newbot</code> → đặt tên → nhận <b>token</b>.</li>
@@ -514,19 +514,27 @@
   <label>ID người được phép điều khiển (nhiều ID cách nhau dấu phẩy – nhắn /id cho bot để lấy)</label><input id="tg-chat">
   <div class="row"><div><label>Gửi báo cáo hằng ngày lúc</label><input id="tg-time" placeholder="21:30"></div>
    <div><label>Báo khi đăng lỗi</label><select id="tg-notify"><option value="1">Có</option><option value="0">Không</option></select></div></div>
+  <label>🔥 Báo "Page đang bùng view" khi lượt xem 60 phút ≥ (0 = tắt; mỗi Page tối đa 1 lần / 6 giờ)</label><input id="tg-rtalert" type="number" min="0" step="1000" placeholder="VD: 10000">
   <div class="row" style="margin-top:12px"><button class="btn" onclick="saveTg()">💾 Lưu</button><button class="btn sec" onclick="saveTg().then(()=>post('/api/telegram/test')).then(()=>toast('Đã gửi tin thử'))">Gửi tin thử</button><button class="btn sec" onclick="post('/api/telegram/report').then(()=>toast('Đang gửi báo cáo…'))">Gửi báo cáo ngay</button><span></span></div>
  </div>
- <div class="card"><h2>Lệnh điều khiển</h2><pre class="small" style="white-space:pre-wrap;color:#e9dccf">/baocao – báo cáo tương tác 24h tất cả Page
-/baocao7 – báo cáo 7 ngày
-/pages – danh sách Page
-/lich – bài đang chờ đăng
-/dang &lt;nội dung&gt; – đăng lên tất cả Page (gõ /xacnhan để chắc chắn)
-/ai &lt;chủ đề&gt; – AI viết bài (xem trước)
-/aidang &lt;chủ đề&gt; – AI viết + tạo ảnh + đăng tất cả Page (cần /xacnhan)
-/token – kiểm tra hạn token
-/binhluan – quét & trả lời bình luận ngay
-/batauto, /tatauto – bật/tắt tự trả lời bình luận
-/id – xem Chat ID</pre></div>
+ <div class="card"><h2>Bảng điều khiển trên Telegram</h2>
+  <p class="small">Nhắn <code>/menu</code> (hoặc bấm <b>🏠 Bảng điều khiển</b> ở bàn phím bot). Bảng gồm các <b>nút bấm</b> – bấm là màn hình đổi ngay trong tin nhắn, không gửi thêm tin rác:</p>
+  <ul class="small" style="line-height:1.7;margin:6px 0 10px 18px">
+   <li><b>🏠 Tổng quan</b>: lịch đăng chạy/dừng, số Page hoạt động, bài chờ, đã đăng/lỗi hôm nay, lượt xem 60 phút, Page die, bản cập nhật.</li>
+   <li><b>⚡ Realtime</b>: lượt xem 5 phút / 60 phút / hôm nay, biểu đồ mini ▁▃▆█, top Page nổi bật, nút <i>Đo ngay</i>.</li>
+   <li><b>📈 Đo lường</b>: số hôm nay và tuần này so với kỳ trước.</li>
+   <li><b>🗓 Lịch đăng</b>: bài sắp đăng, bài lỗi, <i>⏸ Tạm dừng / ▶️ Tiếp tục toàn bộ lịch</i>, <i>🔁 Đăng lại bài lỗi 24h</i>.</li>
+   <li><b>📄 Page</b>: danh sách theo lượt xem, lọc theo nhóm, xem chi tiết từng Page và <i>bật/tắt Page</i>.</li>
+   <li><b>🩺 Sức khoẻ</b>, <b>🛡 Đăng an toàn</b> (đổi mức Cẩn thận/Cân bằng/Nhanh), <b>💬 Bình luận</b>, <b>⚙️ Tác vụ nền</b>, <b>🔔 Thông báo</b>, <b>⬆️ Cập nhật</b>.</li>
+   <li><b>✍️ Đăng bài / 🤖 AI đăng</b>: chọn đăng lên <i>tất cả</i> hay <i>1 nhóm Page</i>, luôn phải bấm ✅ Xác nhận.</li>
+  </ul>
+  <pre class="small" style="white-space:pre-wrap;color:#e9dccf">/menu – bảng điều khiển · /rt – realtime · /thongke – đo lường
+/baocao, /baocao7 – báo cáo 24h / 7 ngày · /lich – lịch đăng
+/tamdung, /tieptuc – dừng / chạy lại toàn bộ lịch đăng
+/pages – danh sách Page · /tim &lt;tên&gt; – tìm Page
+/dang &lt;nội dung&gt; · /aidang &lt;chủ đề&gt; · /ai &lt;chủ đề&gt;
+/suckhoe · /token · /antoan · /binhluan · /batauto, /tatauto
+/thongbao · /baocaogio 21:30 · /capnhat · /id</pre></div>
  </div>
 </section>
 
@@ -596,7 +604,7 @@ async function load(){ST=await get('/api/state');const s=ST.settings;
  document.querySelectorAll('[data-k]').forEach(i=>i.value=i.hasAttribute('data-secret')?'':(s[i.dataset.k]??''));
  document.querySelectorAll('[data-secret]').forEach(secretUI);
  $('c-auto').checked=s.comment_auto==='1';$('c-poll').value=s.comment_poll_min;$('c-scan').value=s.comment_posts_scan;
- $('tg-chat').value=s.tg_chat_ids;$('tg-time').value=s.tg_report_time;$('tg-notify').value=s.tg_notify;
+ $('tg-chat').value=s.tg_chat_ids;$('tg-time').value=s.tg_report_time;$('tg-notify').value=s.tg_notify;$('tg-rtalert').value=+s.tg_rt_alert||'';
  if(!$('cgap').value)$('cgap').value=s.delay_between_pages;
  renderPages();if($('st-scope'))stScopes();['pk-compose','pk-cp','pk-seed','pk-bulk','pk-bulkv','pk-proxy','pk-excel','pk-aiimg'].forEach(id=>picker(id));if(window.proAfterLoad)proAfterLoad();renderRules();renderCampaigns();kpis();health();apiBlockBanner();dgBadge()}
 function kpis(){const en=ST.pages.filter(p=>p.enabled);$('k-pages').textContent=en.length;$('k-ig').textContent=en.filter(p=>p.ig_id).length;
@@ -834,7 +842,7 @@ async function loadReport(){$('rep-tb').innerHTML='<tr><td colspan="6" class="mu
  r.rows.sort((a,b)=>(b.reactions+b.comments)-(a.reactions+a.comments));
  $('rep-tb').innerHTML=r.rows.map(x=>`<tr><td>${esc(x.name)}${x.error?`<div class="err small">${esc(x.error)}</div>`:''}</td><td>${(x.followers||0).toLocaleString('vi')}</td><td>${x.posts}</td><td>${x.reactions.toLocaleString('vi')}</td><td>${x.comments.toLocaleString('vi')}</td><td>${x.shares.toLocaleString('vi')}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">Chưa có Page.</td></tr>'}
 async function saveSettings(){const d={};document.querySelectorAll('[data-k]').forEach(i=>d[i.dataset.k]=i.value.trim());await post('/api/settings',d);toast('Đã lưu cài đặt');load()}
-async function saveTg(){await post('/api/settings',{tg_token:$('tg-token').value.trim(),tg_chat_ids:$('tg-chat').value.trim(),tg_report_time:$('tg-time').value.trim(),tg_notify:$('tg-notify').value});toast('Đã lưu');load()}
+async function saveTg(){await post('/api/settings',{tg_token:$('tg-token').value.trim(),tg_chat_ids:$('tg-chat').value.trim(),tg_report_time:$('tg-time').value.trim(),tg_notify:$('tg-notify').value,tg_rt_alert:String(Math.max(0,parseInt($('tg-rtalert').value)||0))});toast('Đã lưu');load()}
 async function pollLog(){try{const r=await get('/api/logs?since='+logN);if(r.items.length){const L=$('log'),bottom=L.scrollTop+L.clientHeight>=L.scrollHeight-30;
  r.items.forEach(e=>{const d=document.createElement('div');if(e.lv==='err')d.className='err';else if(LOGERR)d.style.display='none';d.textContent=e.t;L.appendChild(d);logN=e.n});while(L.childNodes.length>1500)L.firstChild.remove();if(bottom)L.scrollTop=L.scrollHeight}}catch(e){}}
 setInterval(()=>{if(LIC&&LIC.ok)pollLog()},1500);

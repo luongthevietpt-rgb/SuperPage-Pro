@@ -24,10 +24,19 @@ function proPills() {
   if (typeof ST === 'undefined' || !ST.settings || !ST.counts) return;
   const lt = +ST.settings.last_tick || 0, age = Date.now() / 1000 - lt, s = $('tb-sched');
   const ok = lt && age < 90 && !ST.settings.api_blocked;
-  s.className = 'pill ' + (ST.settings.api_blocked ? 'bad' : ok ? 'ok' : 'bad');
-  s.lastElementChild.textContent = ST.settings.api_blocked ? 'FB chặn API' : ok ? `Lịch đăng · ${ST.counts.scheduled || 0} chờ` : 'Lịch đăng dừng';
+  const pz = ST.settings.sched_paused === '1';
+  s.className = 'pill ' + (ST.settings.api_blocked ? 'bad' : pz ? 'warn' : ok ? 'ok' : 'bad');
+  s.lastElementChild.textContent = ST.settings.api_blocked ? 'FB chặn API' : pz ? `⏸ Lịch TẠM DỪNG · ${ST.counts.scheduled || 0} chờ`
+    : ok ? `Lịch đăng · ${ST.counts.scheduled || 0} chờ` : 'Lịch đăng dừng';
   const f = $('tb-safe'); f.className = 'pill ' + (ST.settings.safe_mode === '1' ? 'ok' : 'warn');
   f.lastElementChild.textContent = ST.settings.safe_mode === '1' ? 'Đăng an toàn' : 'An toàn: TẮT';
+}
+async function proPause() {
+  const pz = ST.settings.sched_paused === '1';
+  if (!pz && !confirm('Tạm dừng TOÀN BỘ lịch đăng?\n\nKhông bài nào được đăng cho tới khi bấm lại để tiếp tục. Lịch đã hẹn giữ nguyên.')) return;
+  await post('/api/sched/pause', {paused: !pz});
+  toast(pz ? '▶ Đã tiếp tục lịch đăng – bài quá giờ được giãn đều lại' : '⏸ Đã tạm dừng toàn bộ lịch đăng');
+  load();
 }
 async function proRtPill() {
   try {const r = await get('/api/rt?hours=1'); const p = $('tb-rt');

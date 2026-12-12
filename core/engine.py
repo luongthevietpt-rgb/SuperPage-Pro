@@ -78,6 +78,18 @@ SPAM_PAUSE = 6 * 3600
 BLOCK_RECHECK = 3600  # 1 giờ thử kết nối lại 1 lần
 
 
+def paused():
+    """Người dùng bấm "Tạm dừng toàn bộ lịch đăng" (giao diện / Telegram) → không đăng bài nào, lịch giữ nguyên."""
+    return db.get("sched_paused") == "1"
+
+
+def set_paused(on, by=""):
+    db.put("sched_paused", "1" if on else "0")
+    log(("⏸ Đã TẠM DỪNG toàn bộ lịch đăng" if on else "▶ Đã TIẾP TỤC lịch đăng") + (f" ({by})" if by else ""))
+    if not on:
+        respace_overdue("vừa tiếp tục sau khi tạm dừng")
+
+
 def api_blocked():
     return bool(db.get("api_blocked"))
 
@@ -660,7 +672,19 @@ def report_text(hours=24):
              f"Pages: {len(rows)} | Follow: {tot['followers']:,}",
              f"Bài đăng mới: {tot['posts']} | ❤️ {tot['reactions']:,} | 💬 {tot['comments']:,} | 🔁 {tot['shares']:,}",
              f"Tool đăng: ✅ {cnt.get('done', 0)}  ❌ {cnt.get('failed', 0)}  ⏳ chờ {pending}",
-             "", "Top page:"]
+             ""]
+    try:
+        rt = realtime.report("all", 24)
+        if rt.get("last"):
+            lines += [f"⚡ Realtime hôm nay: 👁 {rt['today']['views']:,} lượt xem · 💬 {rt['today']['eng']:,} tương tác · "
+                      f"➕ {rt['today']['fdelta']:+,} follow · 📝 {rt['today']['new_posts']} bài mới"]
+            top = [t for t in rt["top"][:3] if t["views"]]
+            if top:
+                lines.append("🔥 Nổi bật 60 phút qua: " + ", ".join(f"{t['name'][:22]} ({t['views']:,})" for t in top))
+            lines.append("")
+    except Exception:  # noqa – báo cáo vẫn gửi được khi phần realtime lỗi
+        pass
+    lines.append("Top page:")
     for r in rows[:15]:
         lines.append(f"• {r['name'][:28]}: {r['followers']:,} follow, {r['posts']} bài, ❤️{r['reactions']} 💬{r['comments']}"
                      + (f" ⚠️{r['error'][:40]}" if r["error"] else ""))
@@ -680,6 +704,8 @@ OVERDUE = 300
 
 def respace_overdue(reason=""):
     """Bài quá hạn > 5 phút (tắt máy, máy ngủ, Page vừa được mở lại…) → giãn đều lại, không đăng dồn."""
+    if paused():  # đang tạm dừng toàn bộ: giữ nguyên, khi bấm Tiếp tục mới giãn lại 1 lần
+        return 0
     now = int(time.time())
     # Bài thuộc chiến dịch chia video được bulk.catch_up() xếp lại riêng theo từng Page (giữ khoảng cách)
     rows = db.q("""SELECT p.id FROM posts p LEFT JOIN pages g ON g.id=p.page_id
@@ -772,7 +798,7 @@ def _tick():
         _step("giãn bài", lambda: respace_overdue("máy ngủ/treo"))
     _last["tick"] = now
     db.put("last_tick", now)
-    if not api_blocked():
+    if not api_blocked() and not paused():
         _step("chiến dịch chia video", lambda: bulk.catch_up(now))
     _step("giãn bài", respace_overdue)
 
@@ -785,7 +811,7 @@ def _tick():
     _step("kiểm tra chặn API", blocked)
 
     def posts():
-        if api_blocked():
+        if api_blocked() or paused():
             return
         due = db.q("""SELECT p.* FROM posts p LEFT JOIN pages g ON g.id=p.page_id
                       WHERE p.status='scheduled' AND p.run_at<=?

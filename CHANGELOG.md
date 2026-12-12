@@ -1,5 +1,22 @@
 # Nhật ký thay đổi
 
+## 3.1.0
+
+**Bảng điều khiển Telegram mới**
+- `/menu` (nút 🏠 Bảng điều khiển): bảng điều khiển bằng nút bấm. Bấm nút là màn hình đổi ngay trong tin nhắn đó, không gửi thêm tin rác.
+- ⚡ Realtime trên điện thoại: lượt xem 5 phút / 60 phút / hôm nay, biểu đồ mini ▁▃▆█, top Page nổi bật, nút Đo ngay.
+- 📈 Đo lường: số hôm nay và tuần này so với kỳ trước.
+- 🗓 Lịch đăng: bài sắp đăng, bài lỗi, **Tạm dừng / Tiếp tục toàn bộ lịch đăng**, **Đăng lại bài lỗi 24h** (có xác nhận; Reels có thể đã lên Facebook thì tự bỏ qua).
+- 📄 Page: xếp theo lượt xem 60 phút, lọc theo nhóm, xem chi tiết từng Page, bật/tắt Page; `/tim <tên>` để tìm Page.
+- 🩺 Sức khoẻ (App / token / BM / Page die, nút Kiểm tra ngay), 🛡 Đăng an toàn (bật/tắt, đổi mức), 💬 Bình luận, ⚙️ Tác vụ nền (chia video, Hồ sơ Page, ảnh AI), ⬆️ Cập nhật (kiểm tra, tải, cài từ xa).
+- Đăng bài / AI đăng: chọn đăng lên **tất cả** hoặc **một nhóm Page**, luôn phải bấm ✅ Xác nhận.
+- 🔔 Thông báo mới: **Page đang bùng view** khi lượt xem 60 phút vượt ngưỡng (mỗi Page tối đa 1 lần / 6 giờ). Báo cáo hằng ngày có thêm số Realtime. Đổi giờ báo cáo bằng `/baocaogio 21:30`.
+- Chỉ ID được phép mới bấm nút được, kể cả khi bot nằm trong nhóm chat.
+
+**App máy tính**
+- Bấm ô **Lịch đăng** trên thanh trên cùng để tạm dừng / tiếp tục toàn bộ lịch đăng. Khi tiếp tục, bài quá giờ được giãn đều lại, không đăng dồn.
+- Mục Telegram có ô đặt ngưỡng báo bùng view; hướng dẫn sử dụng cập nhật theo bảng điều khiển mới.
+
 ## 3.0.1
 
 **Sửa lỗi**

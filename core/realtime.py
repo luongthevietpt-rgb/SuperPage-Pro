@@ -9,6 +9,7 @@ Cách SuperPage Pro đo gần thời gian thực:
   • Follow: chênh lệch số follow giữa 2 lần đọc.
 Lần đọc đầu tiên chỉ lấy mốc (chưa có số tăng). Số liệu giữ 8 ngày (đủ xem 7 ngày theo từng khung 5 phút / giờ).
 """
+import json
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -112,6 +113,38 @@ def collect_page(pg, now=None):
     return True
 
 
+_alert_hooks = []  # bot Telegram đăng ký hàm gửi tin vào đây
+ALERT_EVERY = 6 * 3600  # mỗi Page báo tối đa 1 lần / 6 giờ
+
+
+def check_alerts(now=None):
+    """Page có lượt xem 60 phút qua ≥ ngưỡng (Cài đặt Telegram → 🔔 Thông báo) → gửi 1 tin "🔥 Page đang bùng view"."""
+    th = int(db.get("tg_rt_alert") or 0)
+    if th <= 0 or not _alert_hooks:
+        return []
+    now = int(now or time.time())
+    rows = db.q("""SELECT s.page_id, SUM(s.views) v, g.name FROM rt_slots s JOIN pages g ON g.id=s.page_id
+                   WHERE s.slot>=? GROUP BY s.page_id HAVING v>=? ORDER BY v DESC""", (now - 3600, th))
+    try:
+        sent = {k: v for k, v in json.loads(db.get("rt_alerted") or "{}").items() if now - v < 86400}
+    except ValueError:
+        sent = {}
+    hot = [r for r in rows if now - int(sent.get(r["page_id"]) or 0) >= ALERT_EVERY]
+    if not hot:
+        return []
+    for r in hot:
+        sent[r["page_id"]] = now
+    db.put("rt_alerted", json.dumps(sent))
+    msg = f"🔥 Page đang bùng view (≥ {th:,} lượt xem / 60 phút):\n" + "\n".join(
+        f"• {r['name']}: {int(r['v']):,} lượt xem" for r in hot[:15])
+    for h in list(_alert_hooks):
+        try:
+            h(msg)
+        except Exception:  # noqa
+            pass
+    return hot
+
+
 def collect_all(pages, reason="tự động"):
     with _lock:
         if _prog["running"]:
@@ -133,6 +166,10 @@ def collect_all(pages, reason="tự động"):
             list(ex.map(one, pages))
         db.put("rt_last", now)
         _prune(now)
+        try:
+            check_alerts(now)
+        except Exception as e:  # noqa – cảnh báo lỗi không được làm hỏng lượt đo
+            log(f"⚡ Cảnh báo realtime lỗi: {e}", "err")
         if reason != "tự động":
             log(f"⚡ Realtime ({reason}): {len(pages)} Page, {_prog['errors']} lỗi")
         return True

@@ -1203,14 +1203,7 @@ def rt_settings():
 # ---------------- 🛡 Đăng an toàn (Pro) ----------------
 SAFE_KEYS = ("safe_mode", "safe_quiet", "safe_page_gap_min", "safe_max_day", "safe_max_video_day", "safe_account_gap_sec",
              "safe_jitter_pct", "safe_warmup_days", "safe_link_day", "safe_spam_hours", "safe_profile_gap_h")
-SAFE_PRESETS = {
-    "can_than": {"safe_page_gap_min": "60", "safe_max_day": "5", "safe_max_video_day": "3", "safe_account_gap_sec": "180",
-                 "safe_jitter_pct": "30", "safe_warmup_days": "14", "safe_link_day": "2", "safe_spam_hours": "24"},
-    "can_bang": {"safe_page_gap_min": "30", "safe_max_day": "8", "safe_max_video_day": "5", "safe_account_gap_sec": "60",
-                 "safe_jitter_pct": "20", "safe_warmup_days": "7", "safe_link_day": "3", "safe_spam_hours": "12"},
-    "nhanh": {"safe_page_gap_min": "15", "safe_max_day": "15", "safe_max_video_day": "8", "safe_account_gap_sec": "20",
-              "safe_jitter_pct": "10", "safe_warmup_days": "3", "safe_link_day": "5", "safe_spam_hours": "6"},
-}
+SAFE_PRESETS = safety.PRESETS
 
 
 @app.get("/api/safety")
@@ -1300,6 +1293,12 @@ def logs():
 def tg_test():
     telegram.send("✅ SuperPage đã kết nối Telegram thành công!\n\n" + telegram.HELP)
     return jsonify(ok=True)
+
+
+@app.post("/api/sched/pause")
+def sched_pause():
+    engine.set_paused(bool(J().get("paused")), "giao diện")
+    return jsonify(ok=True, paused=engine.paused())
 
 
 @app.post("/api/telegram/report")

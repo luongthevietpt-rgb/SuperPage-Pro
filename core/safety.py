@@ -47,6 +47,17 @@ def _i(k, d):
         return d
 
 
+# 3 mức có sẵn (giao diện + bot Telegram)
+PRESETS = {
+    "can_than": {"safe_page_gap_min": "60", "safe_max_day": "5", "safe_max_video_day": "3", "safe_account_gap_sec": "180",
+                 "safe_jitter_pct": "30", "safe_warmup_days": "14", "safe_link_day": "2", "safe_spam_hours": "24"},
+    "can_bang": {"safe_page_gap_min": "30", "safe_max_day": "8", "safe_max_video_day": "5", "safe_account_gap_sec": "60",
+                 "safe_jitter_pct": "20", "safe_warmup_days": "7", "safe_link_day": "3", "safe_spam_hours": "12"},
+    "nhanh": {"safe_page_gap_min": "15", "safe_max_day": "15", "safe_max_video_day": "8", "safe_account_gap_sec": "20",
+              "safe_jitter_pct": "10", "safe_warmup_days": "3", "safe_link_day": "5", "safe_spam_hours": "6"},
+}
+
+
 def conf():
     return {"on": db.get("safe_mode") == "1", "quiet": db.get("safe_quiet") or "",
             "page_gap": _i("safe_page_gap_min", 30) * 60, "max_day": _i("safe_max_day", 8),
