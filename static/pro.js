@@ -18,8 +18,29 @@ const isOn = id => $(id) && $(id).classList.contains('on');
 /* ================= khung chung: breadcrumb + pill trạng thái ================= */
 function proCrumb(a) {let g = a.previousElementSibling; while (g && !g.classList.contains('grp')) g = g.previousElementSibling;
   $('tb-grp').textContent = g ? g.textContent : ''; $('tb-title').textContent = [...a.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim()}
+const fmtB = b => b >= 1073741824 ? (b / 1073741824).toFixed(2) + ' GB' : (b / 1048576).toFixed(1) + ' MB';
+async function vcSave(el) {
+  if (el.dataset.k === 'video_autodel' && el.value === '1' && !confirm('Bật tự xoá video đã đăng xong?\n\nTừ giờ, video của bài đăng xong sẽ bị ' +
+      (ST.settings.video_autodel_mode === 'permanent' ? 'XOÁ VĨNH VIỄN' : 'chuyển vào Thùng rác') + ' khỏi thư mục trên máy.\nVideo của bài đã đăng trước đây không bị đụng tới.')) {el.value = '0'; return}
+  if (el.dataset.k === 'video_autodel_mode' && el.value === 'permanent' && !confirm('Xoá VĨNH VIỄN (không vào Thùng rác, không khôi phục được)?')) {el.value = 'trash'; return}
+  await post('/api/settings', {[el.dataset.k]: el.value}); toast('Đã lưu'); await load(); vcLoad();
+}
+async function vcLoad() {
+  try {
+    const s = await get('/api/videoclean');
+    $('vc-stat').innerHTML = (s.on ? `<span class="tag ok">ĐANG BẬT</span> từ ${s.since ? new Date(s.since * 1000).toLocaleString('vi-VN') : 'bây giờ'} · `
+      : '<span class="tag">TẮT</span> · ') + `Đã xoá <b>${n0(s.count)}</b> video, giải phóng <b>${fmtB(s.bytes)}</b>` +
+      (s.waiting ? ` · <b>${n0(s.waiting)}</b> video chờ các Page khác đăng xong` : '');
+    $('vc-list').innerHTML = s.recent.map(r => `<div>${new Date(r.at * 1000).toLocaleString('vi-VN')} · ${r.how === 'trash' ? '♻️' : '🗑'} ${esc(r.path)} (${fmtB(r.size)})</div>`).join('');
+  } catch (e) {}
+}
+function vcHint() {
+  const on = ST.settings && ST.settings.video_autodel === '1';
+  $('bv-vc').innerHTML = on ? '🗑 <b>Tự xoá video đã đăng xong: BẬT</b> (' + (ST.settings.video_autodel_mode === 'permanent' ? 'xoá vĩnh viễn' : 'vào Thùng rác') + ') – đổi ở Cài đặt.'
+    : '<span class="mut">🗑 Tự xoá video đã đăng xong: tắt (bật ở Cài đặt).</span>';
+}
 const PRO_LOAD = {rt: () => {rtScopes(); rtLoad()}, safe: () => sfLoad(), aiimg: () => {aiEst(); aiLoad()},
-  data: () => dtLoad(), update: () => upLoad(), bulk: () => {pfBatches(); pfJobs()}};
+  data: () => dtLoad(), update: () => upLoad(), settings: () => vcLoad(), bulkv: () => vcHint(), bulk: () => {pfBatches(); pfJobs()}};
 function proPills() {
   if (typeof ST === 'undefined' || !ST.settings || !ST.counts) return;
   const lt = +ST.settings.last_tick || 0, age = Date.now() / 1000 - lt, s = $('tb-sched');

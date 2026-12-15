@@ -37,7 +37,7 @@ echo [3/6] Dong goi SuperPagePro.exe v%VER% (1-3 phut)...
   --hidden-import core.caption --hidden-import core.proxy --hidden-import core.excel --hidden-import core.license ^
   --hidden-import core.ed25519_pure --hidden-import core.recaption --hidden-import core.accounts --hidden-import core.diag ^
   --hidden-import core.version --hidden-import core.purge --hidden-import core.imgprep --hidden-import core.profile ^
-  --hidden-import core.imagegen --hidden-import core.realtime --hidden-import core.safety --hidden-import core.updater ^
+  --hidden-import core.imagegen --hidden-import core.realtime --hidden-import core.safety --hidden-import core.updater --hidden-import core.videoclean ^
   --collect-all webview app.py >>"%LOG%" 2>&1 || goto fail
 if exist "release" rmdir /S /Q "release"
 mkdir "release\app"

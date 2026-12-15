@@ -8,7 +8,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
-from . import ai, bulk, db, diag, graph, proxy, realtime, reels, safety, stats
+from . import ai, bulk, db, diag, graph, proxy, realtime, reels, safety, stats, videoclean
 from .log import log, redact
 
 KIND_VN = {"text": "Bài viết", "photo": "Ảnh", "album": "Album", "video": "Video", "reel": "Reels", "story": "Story"}
@@ -853,6 +853,7 @@ def _tick():
             _pool.submit(reels.watch)
     _step("theo dõi Reels", reel_watch)
     _step("chiến dịch AI", _check_campaigns)
+    _step("xoá video đã đăng", lambda: videoclean.sweep(now))
 
     def bulk_done():
         for name, ok, bad in bulk.finish_check():

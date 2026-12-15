@@ -1295,6 +1295,12 @@ def tg_test():
     return jsonify(ok=True)
 
 
+@app.get("/api/videoclean")
+def videoclean_status():
+    from core import videoclean
+    return jsonify(videoclean.status())
+
+
 @app.post("/api/sched/pause")
 def sched_pause():
     engine.set_paused(bool(J().get("paused")), "giao diện")

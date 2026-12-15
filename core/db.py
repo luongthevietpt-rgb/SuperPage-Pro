@@ -70,7 +70,8 @@ DEFAULTS = {
     "safe_mode": "1", "safe_quiet": "01:00-05:30", "safe_page_gap_min": "30", "safe_max_day": "8",
     "safe_max_video_day": "5", "safe_account_gap_sec": "60", "safe_jitter_pct": "20", "safe_warmup_days": "7",
     "safe_link_day": "3", "safe_spam_hours": "12", "safe_profile_gap_h": "24",
-    "update_auto": "1", "sched_paused": "0", "tg_rt_alert": "0", "update_channel": "stable",
+    "update_auto": "1", "sched_paused": "0", "tg_rt_alert": "0",
+    "video_autodel": "0", "video_autodel_mode": "trash", "video_autodel_txt": "1", "update_channel": "stable",
     "profile_delay_min": "8", "profile_delay_max": "20",
 }
 

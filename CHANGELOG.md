@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 3.2.0
+
+**Mới: 🗑 Tự xoá video đã đăng xong** (bật/tắt ở Cài đặt, mặc định tắt)
+- Video của bài đã đăng xong được xoá khỏi thư mục trên máy để giải phóng ổ cứng. Áp dụng cho Đăng bài, Chia video hàng loạt, Excel, Reels.
+- An toàn: chỉ xoá video của bài đăng xong **sau khi bật**; 1 video dùng cho nhiều Page chỉ bị xoá khi **mọi** bài dùng nó đã đăng xong hoặc đã huỷ; còn bài chờ / đang đăng / tạm dừng / lỗi thì giữ video. Ảnh và link không bao giờ bị xoá.
+- Chọn **Chuyển vào Thùng rác** (mặc định, khôi phục được) hoặc **Xoá vĩnh viễn**; tuỳ chọn xoá kèm file caption `.txt` cùng tên.
+- Thẻ cài đặt hiện số video đã xoá, dung lượng đã giải phóng, video đang chờ các Page khác đăng xong và danh sách gần nhất. Mỗi lần xoá ghi vào Nhật ký.
+
 ## 3.1.0
 
 **Bảng điều khiển Telegram mới**

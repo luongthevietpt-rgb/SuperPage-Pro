@@ -71,7 +71,8 @@
 
 <!-- CHIA VIDEO HÀNG LOẠT -->
 <section class="pane" id="s-bulkv">
- <h1>Chia video hàng loạt</h1><p class="sub">Ví dụ 1000 video + 100 Page → mỗi Page đúng 10 video, mỗi video chỉ đăng 1 lần. <b>SuperPage tự đăng theo lịch</b> (không dùng hẹn giờ của Facebook) – cần để SuperPage mở.</p>
+ <h1>Chia video hàng loạt</h1><p class="sub">Ví dụ 1000 video + 100 Page → mỗi Page đúng 10 video, mỗi video chỉ đăng 1 lần. <b>SuperPage tự đăng theo lịch</b> (không dùng hẹn giờ của Facebook) – cần để SuperPage mở.
+  <span id="bv-vc" class="small"></span></p>
  <div class="card"><h2>🎯 Đặt chiến dịch</h2>
   <div class="row"><div><label>Tên chiến dịch</label><input id="bv-name" maxlength="120" placeholder="VD: Nồi chiên 5L – đợt 1 (để trống: tool tự đặt theo tên thư mục)"></div>
    <div><label>Ghi chú (sản phẩm, link affiliate, khách hàng…)</label><input id="bv-note" maxlength="500" placeholder="VD: Shopee – link aff tháng 11, KOC A"></div></div>
@@ -562,6 +563,19 @@
   <div class="row"><div><label>Model viết bài</label><input data-k="gemini_model"></div><div><label>Model tạo ảnh</label><input data-k="gemini_image_model"></div></div>
   <label>OpenAI API key</label><input data-k="openai_key" type="password" data-secret autocomplete="off">
   <div class="row"><div><label>Base URL</label><input data-k="openai_base"></div><div><label>Model viết</label><input data-k="openai_model"></div><div><label>Model ảnh</label><input data-k="openai_image_model"></div></div>
+ </div>
+ <div class="card" id="vc-card"><h2>🗑 Tự xoá video đã đăng xong</h2>
+  <p class="small mut" style="margin:0 0 6px">Giải phóng ổ cứng: video đăng xong được xoá khỏi thư mục trên máy (Facebook vẫn giữ bài đã đăng).</p>
+  <div class="row"><div><label>Tự xoá video đã đăng xong</label><select data-k="video_autodel" id="vc-on" onchange="vcSave(this)"><option value="0">Tắt</option><option value="1">Bật</option></select></div>
+   <div><label>Cách xoá</label><select data-k="video_autodel_mode" onchange="vcSave(this)"><option value="trash">Chuyển vào Thùng rác (khôi phục được)</option><option value="permanent">Xoá vĩnh viễn</option></select></div>
+   <div><label>Xoá kèm file caption .txt cùng tên</label><select data-k="video_autodel_txt" onchange="vcSave(this)"><option value="1">Có</option><option value="0">Không</option></select></div></div>
+  <div class="help small" style="margin-top:8px"><ul style="margin:0 0 0 16px;line-height:1.6">
+   <li>Chỉ xoá video của bài <b>đăng xong sau khi bật</b> – video của bài cũ không bị đụng tới.</li>
+   <li>1 video dùng cho nhiều Page: chỉ xoá khi <b>mọi</b> bài dùng video đó đã đăng xong (hoặc đã huỷ).</li>
+   <li>Còn bài <b>chờ đăng, đang đăng, tạm dừng hoặc lỗi</b> (có thể bấm đăng lại) → giữ video, tự kiểm tra lại sau.</li>
+   <li>Kiểm tra mỗi 5 phút, xoá sau khi đăng xong ít nhất 2 phút. Mỗi lần xoá ghi vào Nhật ký.</li></ul></div>
+  <div class="small" id="vc-stat" style="margin-top:8px"></div>
+  <div id="vc-list" class="small mut" style="margin-top:4px;max-height:160px;overflow:auto"></div>
  </div></div>
  <button class="btn" onclick="saveSettings()">💾 Lưu cài đặt</button> <button class="btn sec" onclick="post('/api/open',{})">📂 Mở thư mục dữ liệu</button>
 </section>
